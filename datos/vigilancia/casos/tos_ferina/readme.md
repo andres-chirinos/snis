@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Tos ferina"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 302, 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "inmunoprevenible"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Tos ferina
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 302, 302a.

@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Cólera"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2008, 2010-2013, 2016, 2018-2024. Fuente: SNIS, formularios 302, 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "diarreica"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2013.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2024_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Cólera
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2008, 2010-2013, 2016, 2018-2024. Fuente: SNIS, formularios 302, 302a.

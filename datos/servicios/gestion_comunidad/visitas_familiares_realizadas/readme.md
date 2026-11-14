@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Visitas familiares realizadas"
+description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "gestion_comunidad"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Visitas familiares realizadas
 
 Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a.

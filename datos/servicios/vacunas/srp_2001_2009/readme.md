@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Vacuna SRP (sarampión, rubéola y parotiditis) (2001-2009)"
+description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2009. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "vacunas"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Vacuna SRP (sarampión, rubéola y parotiditis) (2001-2009)
 
 Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2009. Fuente: SNIS, formularios 301.

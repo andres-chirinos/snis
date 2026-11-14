@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Muerte en menores de 5 años por desnutrición aguda grave"
+description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "defunciones"
+  - "perinatal e infantil"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Muerte en menores de 5 años por desnutrición aguda grave
 
 Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a.

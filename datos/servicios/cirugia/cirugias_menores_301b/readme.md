@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Cirugias menores (formulario 301b)"
+description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301b."
+status: active
+tags:
+  - "servicios"
+  - "cirugia"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2023.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Cirugias menores (formulario 301b)
 
 Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301b.

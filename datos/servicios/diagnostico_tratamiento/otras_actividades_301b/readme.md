@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Otras actividades (formulario 301b)"
+description: "Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
+status: active
+tags:
+  - "servicios"
+  - "diagnostico_tratamiento"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Otras actividades (formulario 301b)
 
 Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.

@@ -12,10 +12,11 @@ import importlib.util
 import json
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 
 import pandas as pd
 
-from comun import CLASIFICACIONES, DATOS, DESCARGA, INTERMEDIOS, REFERENCIAS, SOAPS, conectar
+from comun import CLASIFICACIONES, DATOS, DESCARGA, INTERMEDIOS, RAIZ, REFERENCIAS, SOAPS, conectar
 import conceptos
 import conceptos_servicios
 from poblacion import CORRECCIONES
@@ -75,6 +76,42 @@ SEMANALES = ("302", "302a")
 def comillas(texto: str) -> str:
     """La documentación usa comillas rectas: «Sueros» -> "Sueros"."""
     return texto.replace("«", '"').replace("»", '"')
+
+
+def yaml_str(texto: str) -> str:
+    """Serializa una cadena para YAML usando comillas dobles válidas (subconjunto JSON)."""
+    return json.dumps(comillas(texto), ensure_ascii=False)
+
+
+def okf_frontmatter_dataset(h: dict, resumen_texto: str, fuentes: list[str]) -> list[str]:
+    """Genera el bloque YAML frontmatter OKF v0.2 para un dataset."""
+    tags = [h["dominio"], h["clasificacion"]]
+    if h.get("tema"):
+        tags.append(h["tema"])
+    lineas = [
+        "---",
+        "type: dataset",
+        f"title: {yaml_str(h['nombre'])}",
+        f"description: {yaml_str(resumen_texto)}",
+        "status: active",
+        "tags:",
+        *[f"  - {yaml_str(t)}" for t in tags],
+        "skos:",
+        "  - http://www.wikidata.org/entity/Q12147",
+        "contracts:",
+        "  - type: frictionless",
+        "    path: datapackage.json",
+    ]
+    if fuentes:
+        lineas.append("sources:")
+        lineas.extend(f"  - {yaml_str(f)}" for f in fuentes)
+    lineas += [
+        "generated:",
+        '  by: "process:construccion/p05_documentacion.py"',
+        "---",
+        "",
+    ]
+    return lineas
 
 
 def miles(n) -> str:
@@ -411,7 +448,10 @@ class Documentador:
 
     def readme(self, h: dict, advertencias, procedencia, correcciones) -> str:
         v, ruta = h["valor"], f"datos/{h['dominio']}/{h['clasificacion']}/{h['dataset']}/datos.parquet"
-        lineas = [f"# {h['nombre']}", "", self.resumen(h), "", "## Qué es", ""]
+        resumen_texto = self.resumen(h)
+        fuentes = [f"https://estadisticas.minsalud.gob.bo/Reportes_{'Vigilancia' if h['dominio'] == 'vigilancia' else 'Servicios'}/"]
+        lineas = okf_frontmatter_dataset(h, resumen_texto, fuentes)
+        lineas += [f"# {h['nombre']}", "", resumen_texto, "", "## Qué es", ""]
         lineas += ["| | |", "| --- | --- |", f"| Gestiones | {rangos(h['gestiones'])} |",
                    f"| Periodicidad | {h['periodicidad']} |", f"| Municipios con registros | {h['municipios']} |",
                    f"| Desagregación | {self.desagregacion(h)} |", f"| Filas | {miles(h['filas'])} |", ""]
@@ -481,6 +521,7 @@ class Documentador:
         self.catalogo.append({**{k: h[k] for k in ("dominio", "clasificacion", "dataset", "nombre", "tema", "periodicidad")},
                               "gestiones": rangos(h["gestiones"]), "desagregacion": self.desagregacion(h),
                               "formularios": ", ".join(sorted(h["series"].formulario.unique())),
+                              "resumen": comillas(self.resumen(h)),
                               **dict(zip(["comentario", "relacionados"], self.comentario(h, advertencias)))})
 
 
@@ -493,6 +534,8 @@ def main() -> None:
     catalogo.to_parquet(INTERMEDIOS / "catalogo.parquet", index=False)
     escribir_catalogo(catalogo)
     escribir_municipios(doc.con)
+    escribir_indice_okf(catalogo)
+    escribir_llms_txt(catalogo)
     print(f"{len(catalogo)} datasets documentados")
 
 
@@ -510,9 +553,32 @@ def escribir_municipios(con) -> None:
                               "schema": {"fields": [{"name": c, "type": "string", "description": d} for c, d in campos],
                                          "primaryKey": ["municipio_codigo"]}}]}
     (ruta / "datapackage.json").write_text(json.dumps(paquete, ensure_ascii=False, indent=2) + "\n")
-    l = ["# Municipios", "", f"Código y nombre de los {n} municipios de los {departamentos} departamentos, según el padrón de "
-         "establecimientos de salud del SNIS. Sirve para unir los datasets con otras fuentes por municipio o para "
-         "completar municipios sin registros.", "", "## Cómo utilizar", "", "| Columna | Descripción |", "| --- | --- |"]
+    desc_mun = (f"Código y nombre de los {n} municipios de los {departamentos} departamentos, según el padrón de "
+                "establecimientos de salud del SNIS.")
+    l = [
+        "---",
+        "type: dataset",
+        'title: "Municipios"',
+        f"description: {yaml_str(desc_mun)}",
+        "status: active",
+        "tags:",
+        '  - "referencias"',
+        '  - "municipios"',
+        '  - "bolivia"',
+        "skos:",
+        "  - http://www.wikidata.org/entity/Q151885",
+        "contracts:",
+        "  - type: frictionless",
+        "    path: datapackage.json",
+        "sources:",
+        '  - "../../descarga/dimensiones/establecimientos/"',
+        "generated:",
+        '  by: "process:construccion/p05_documentacion.py"',
+        "---",
+        "",
+        "# Municipios", "", f"{desc_mun} Sirve para unir los datasets con otras fuentes por municipio o para "
+        "completar municipios sin registros.", "", "## Cómo utilizar", "", "| Columna | Descripción |", "| --- | --- |",
+    ]
     l += [f"| `{c}` | {d} |" for c, d in campos]
     l += ["", "```sql", "-- Casos de tos ferina de 2024 por provincia", "select m.provincia_codigo, sum(c.casos) as casos",
           "from 'datos/vigilancia/casos/tos_ferina/datos.parquet' c",
@@ -526,7 +592,22 @@ def escribir_municipios(con) -> None:
 
 def escribir_catalogo(catalogo: pd.DataFrame) -> None:
     n = len(catalogo)
-    l = ["# Datos del SNIS de Bolivia", "",
+    l = [
+        "---",
+        "type: dcat:Catalog",
+        'title: "Datos del SNIS de Bolivia"',
+        f'description: "Catálogo de {n} datasets con las estadísticas del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025)."',
+        "status: active",
+        "tags:",
+        '  - "snis"',
+        '  - "bolivia"',
+        '  - "salud"',
+        '  - "catalogo"',
+        "generated:",
+        '  by: "process:construccion/p05_documentacion.py"',
+        "---",
+        "",
+        "# Datos del SNIS de Bolivia", "",
          f"{n} datasets con las estadísticas del Sistema Nacional de Información en Salud (SNIS) del Ministerio de "
          "Salud y Deportes, de 2001 a 2025, por municipio. Cada dataset es una carpeta con tres archivos:", "",
          "- `datos.parquet`: los datos;", "- `readme.md`: qué contiene, cómo usarlo y de dónde viene;",
@@ -565,6 +646,80 @@ def escribir_catalogo(catalogo: pd.DataFrame) -> None:
           "dataset dice cuáles se aplicaron. Lista completa:", ""]
     l += [f"- {texto}" for texto in CORRECCIONES.values()] + [""]
     (DATOS / "README.md").write_text(comillas("\n".join(l)))
+
+
+def escribir_indice_okf(catalogo: pd.DataFrame) -> None:
+    n = len(catalogo)
+    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    l = [
+        "---",
+        "type: dcat:Catalog",
+        "id: snis-bolivia",
+        'title: "Estadísticas del SNIS de Bolivia (2001-2025)"',
+        f'description: "Catálogo OKF v0.2 de {n} datasets de vigilancia epidemiológica y producción de servicios del Sistema Nacional de Información en Salud (SNIS) de Bolivia."',
+        "conformsTo: https://openknowledge.org/okf/v0.2",
+        "status: active",
+        "spatial:",
+        "  country: BO",
+        "temporal:",
+        '  start: "2001-01-01T00:00:00Z"',
+        '  end: "2025-12-31T23:59:59Z"',
+        "tags:",
+        '  - "snis"',
+        '  - "bolivia"',
+        '  - "salud-publica"',
+        '  - "vigilancia-epidemiologica"',
+        "generated:",
+        '  by: "process:construccion/p05_documentacion.py"',
+        f'  at: "{ahora}"',
+        "---",
+        "",
+        "# Estadísticas del SNIS de Bolivia (Índice OKF v0.2)",
+        "",
+        f"Índice maestro compatible con **Open Knowledge Format (OKF v0.2)** para {n} datasets del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025).",
+        "",
+        "## Navegación Principal",
+        "",
+        "| Recurso | Tipo | Descripción | Ruta |",
+        "| :--- | :--- | :--- | :--- |",
+        "| Visión general | `documentation` | Introducción y guía rápida de reproducción | [README.md](README.md) |",
+        f"| Catálogo de datos | `dcat:Catalog` | Índice completo y convenciones de {n} datasets | [datos/README.md](datos/README.md) |",
+        "| Municipios (SNIS) | `dataset` | Tabla de referencia de códigos municipales | [referencias/municipios/readme.md](referencias/municipios/readme.md) |",
+        "| Catálogo federado | `llms.txt` | Índice plano para descubrimiento DataMesh | [llms.txt](llms.txt) |",
+        "| Descarga | `operations` | Copia fiel de tableros SNIS y extractor | [descarga/README.md](descarga/README.md) |",
+        "| Contexto | `documentation` | Formularios, instructivos y reglas SOAPS | [contexto/README.md](contexto/README.md) |",
+        "| Construcción | `operations` | Pipeline de transformación y documentación | [construccion/README.md](construccion/README.md) |",
+        "| Registro de cambios | `log` | Ledger cronológico OKF | [log.md](log.md) |",
+        "",
+        "## Datasets por Dominio y Clasificación",
+        "",
+        "| Título | Dominio | Clasificación | Gestiones | Contrato | Documentación |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for r in catalogo.sort_values(["dominio", "clasificacion", "nombre", "gestiones"]).itertuples():
+        base = f"datos/{r.dominio}/{r.clasificacion}/{r.dataset}"
+        l.append(f"| {r.nombre} | {r.dominio} | {r.clasificacion} | {r.gestiones} | [datapackage.json]({base}/datapackage.json) | [readme.md]({base}/readme.md) |")
+    l.append("")
+    (RAIZ / "index.md").write_text(comillas("\n".join(l)))
+
+
+def escribir_llms_txt(catalogo: pd.DataFrame) -> None:
+    n = len(catalogo)
+    l = [
+        "# Estadísticas del SNIS de Bolivia",
+        f"> Catálogo de {n} datasets de salud de Bolivia (2001-2025) del Sistema Nacional de Información en Salud (SNIS), indexable por Open Knowledge Format (OKF v0.2) y DataMesh.",
+        "",
+        "## Documentación y Referencias",
+        f"- [Catálogo General de Datos](datos/README.md): Índice y convenciones de los {n} datasets del SNIS. (Dominio: Salud)",
+        "- [Municipios de Bolivia (SNIS)](referencias/municipios/readme.md): Códigos y nombres de municipios según el padrón de establecimientos de salud. (Dominio: Referencias. Recursos: datos)",
+        "",
+        "## Datasets del SNIS (Vigilancia Epidemiológica y Producción de Servicios)",
+    ]
+    for r in catalogo.sort_values(["dominio", "clasificacion", "nombre", "gestiones"]).itertuples():
+        ruta = f"datos/{r.dominio}/{r.clasificacion}/{r.dataset}/readme.md"
+        l.append(f"- [{r.nombre} ({r.gestiones})]({ruta}): {r.resumen} (Dominio: Salud. Recursos: datos)")
+    l.append("")
+    (RAIZ / "llms.txt").write_text(comillas("\n".join(l)))
 
 
 CONVENCIONES = """## Cómo leer los datos

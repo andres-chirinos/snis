@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Talla para la edad (2008-2025)"
+description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2008-2009, 2015-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b."
+status: active
+tags:
+  - "vigilancia"
+  - "estado_nutricional"
+  - "Talla para la edad"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Talla para la edad (2008-2025)
 
 Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2008-2009, 2015-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b.

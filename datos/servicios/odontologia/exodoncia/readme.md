@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Exodoncias"
+description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2004, 2008-2009, 2015-2020. Fuente: SNIS, formularios 301, 301a."
+status: active
+tags:
+  - "servicios"
+  - "odontologia"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Exodoncias
 
 Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2004, 2008-2009, 2015-2020. Fuente: SNIS, formularios 301, 301a.

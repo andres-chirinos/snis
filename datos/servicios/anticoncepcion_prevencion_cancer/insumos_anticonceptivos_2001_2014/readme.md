@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Insumos anticonceptivos entregados o insertados (2001-2014)"
+description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "anticoncepcion_prevencion_cancer"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Insumos anticonceptivos entregados o insertados (2001-2014)
 
 Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.

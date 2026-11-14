@@ -1,3 +1,14 @@
+---
+type: documentation
+title: "Establecimientos de salud (SNIS)"
+description: "Padrón de establecimientos de salud por gestión publicado por el Ministerio de Salud y Deportes de Bolivia."
+status: active
+tags:
+  - snis
+  - establecimientos
+  - dimensiones
+---
+
 # Establecimientos
 
 Una tabla por gestión con el padrón de establecimientos de salud publicado por

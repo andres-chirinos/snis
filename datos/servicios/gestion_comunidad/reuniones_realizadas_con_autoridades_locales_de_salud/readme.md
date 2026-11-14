@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Reuniones realizadas con autoridades locales de salud"
+description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "gestion_comunidad"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Reuniones realizadas con autoridades locales de salud
 
 Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.

@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Talla para la edad"
+description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "nutricion"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Talla para la edad
 
 Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.

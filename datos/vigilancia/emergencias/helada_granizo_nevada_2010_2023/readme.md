@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Helada, granizo o nevada (2010-2023)"
+description: "Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 302, 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "emergencias"
+  - "emergencia"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Helada, granizo o nevada (2010-2023)
 
 Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 302, 302a.

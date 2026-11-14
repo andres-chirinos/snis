@@ -1,3 +1,15 @@
+---
+type: documentation
+title: "Estadísticas del SNIS de Bolivia"
+description: "Datos de salud de Bolivia de 2001 a 2025, por municipio y por semana o mes, provenientes del Sistema Nacional de Información en Salud (SNIS)."
+status: active
+tags:
+  - snis
+  - bolivia
+  - salud-publica
+  - documentacion
+---
+
 # Estadísticas del SNIS de Bolivia
 
 Datos de salud de Bolivia de 2001 a 2025, por municipio y por semana o mes, preparados para investigación. Vienen

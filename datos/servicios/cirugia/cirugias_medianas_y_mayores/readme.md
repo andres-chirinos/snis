@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Cirugías medianas y mayores"
+description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "cirugia"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Cirugías medianas y mayores
 
 Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.

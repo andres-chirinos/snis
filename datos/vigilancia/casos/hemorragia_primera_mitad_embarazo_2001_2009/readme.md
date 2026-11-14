@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Hemorragia de la primera mitad del embarazo (2001-2009)"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003, 2005-2009. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "salud materna"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Hemorragia de la primera mitad del embarazo (2001-2009)
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003, 2005-2009. Fuente: SNIS, formularios 302.

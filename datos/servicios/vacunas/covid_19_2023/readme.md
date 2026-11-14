@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Vacuna COVID-19 (2023)"
+description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2023. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "vacunas"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Vacuna COVID-19 (2023)
 
 Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2023. Fuente: SNIS, formularios 301a.

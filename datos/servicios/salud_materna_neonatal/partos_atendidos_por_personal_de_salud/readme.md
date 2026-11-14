@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Partos atendidos por personal de salud"
+description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "salud_materna_neonatal"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Partos atendidos por personal de salud
 
 Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.

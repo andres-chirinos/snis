@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Peso para la edad (2008-2014)"
+description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2008-2014. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "estado_nutricional"
+  - "Peso"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Peso para la edad (2008-2014)
 
 Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2008-2014. Fuente: SNIS, formularios 302.

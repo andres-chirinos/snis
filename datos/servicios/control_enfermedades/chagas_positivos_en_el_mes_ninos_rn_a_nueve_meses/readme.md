@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Chagas: positivos en el mes niños RN a nueve meses"
+description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "control_enfermedades"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Chagas: positivos en el mes niños RN a nueve meses
 
 Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007. Fuente: SNIS, formularios 301.

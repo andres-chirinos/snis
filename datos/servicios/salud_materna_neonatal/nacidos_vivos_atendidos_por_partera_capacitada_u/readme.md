@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Nacidos vivos atendidos por partera capacitada u"
+description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "salud_materna_neonatal"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Nacidos vivos atendidos por partera capacitada u
 
 Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301.

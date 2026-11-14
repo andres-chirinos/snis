@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Mujeres post parto que egresaron con método moderno"
+description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "anticoncepcion_prevencion_cancer"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Mujeres post parto que egresaron con método moderno
 
 Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.

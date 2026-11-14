@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Leishmaniasis (sospecha)"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "vectorial"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Leishmaniasis (sospecha)
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 302.

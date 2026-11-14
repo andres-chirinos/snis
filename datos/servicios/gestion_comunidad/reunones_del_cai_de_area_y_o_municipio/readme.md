@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Reunones del CAI de area y/o municipio"
+description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "gestion_comunidad"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Reunones del CAI de area y/o municipio
 
 Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.

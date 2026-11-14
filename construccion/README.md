@@ -1,3 +1,15 @@
+---
+type: operations
+title: "Construcción de datasets del SNIS"
+description: "Pipeline en Python que convierte la copia de los tableros del SNIS en datasets Parquet y su documentación OKF/Data Package."
+status: active
+tags:
+  - snis
+  - etl
+  - construccion
+  - pipeline
+---
+
 # Construcción
 
 Código que convierte la copia de los tableros del SNIS ([`descarga/`](../descarga/README.md)) en los datasets de

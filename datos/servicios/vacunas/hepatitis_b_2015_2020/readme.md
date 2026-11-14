@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Vacuna Hepatitis B (2015-2020)"
+description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "vacunas"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Vacuna Hepatitis B (2015-2020)
 
 Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a.

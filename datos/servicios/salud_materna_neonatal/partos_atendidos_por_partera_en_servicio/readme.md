@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Partos atendidos por partera en servicio"
+description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "salud_materna_neonatal"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Partos atendidos por partera en servicio
 
 Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a.

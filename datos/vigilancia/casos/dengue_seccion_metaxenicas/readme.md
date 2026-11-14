@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Dengue (sección enfermedades metaxénicas)"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004, 2015-2020. Fuente: SNIS, formularios 302, 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "vectorial"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2020_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Dengue (sección enfermedades metaxénicas)
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004, 2015-2020. Fuente: SNIS, formularios 302, 302a.

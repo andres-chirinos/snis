@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Influenza (IRAG, IRAGI y ETI)"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "respiratoria"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Influenza (IRAG, IRAGI y ETI)
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.

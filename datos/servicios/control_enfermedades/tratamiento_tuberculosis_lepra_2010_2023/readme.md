@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Tratamientos iniciados de tuberculosis y lepra (2010-2023)"
+description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 301, 301a."
+status: active
+tags:
+  - "servicios"
+  - "control_enfermedades"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Tratamientos iniciados de tuberculosis y lepra (2010-2023)
 
 Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 301, 301a.

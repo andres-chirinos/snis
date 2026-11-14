@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Interrupciones legales del embarazo (2024-2025)"
+description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "salud_materna_neonatal"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Interrupciones legales del embarazo (2024-2025)
 
 Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.

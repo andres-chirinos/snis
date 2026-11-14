@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Desastres y emergencias"
+description: "Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "emergencias"
+  - "emergencia"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Desastres y emergencias
 
 Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004. Fuente: SNIS, formularios 302.

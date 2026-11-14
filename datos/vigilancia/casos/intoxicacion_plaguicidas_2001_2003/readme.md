@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Intoxicación por organofosforados y carbamatos (2001-2003)"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "intoxicación"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Intoxicación por organofosforados y carbamatos (2001-2003)
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.

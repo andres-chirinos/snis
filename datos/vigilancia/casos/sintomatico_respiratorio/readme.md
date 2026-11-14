@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Sintomáticos respiratorios"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "tuberculosis y lepra"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Sintomáticos respiratorios
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 302.

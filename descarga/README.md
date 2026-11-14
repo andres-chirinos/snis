@@ -1,3 +1,14 @@
+---
+type: operations
+title: "Descarga de tableros del SNIS"
+description: "Copia fiel de los tableros de estadísticas del SNIS (2001-2025) y programa extractor."
+status: active
+tags:
+  - snis
+  - descarga
+  - extraccion
+---
+
 # Descarga
 
 Copia fiel de los tableros de estadísticas del SNIS (Ministerio de Salud y Deportes de Bolivia), 2001–2025, por municipio y por semana o mes. Es la primera etapa del repositorio. Las tablas para análisis están en [`../datos`](../datos).

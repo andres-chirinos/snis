@@ -1,3 +1,16 @@
+---
+type: dcat:Catalog
+title: "Datos del SNIS de Bolivia"
+description: "Catálogo de 601 datasets con las estadísticas del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025)."
+status: active
+tags:
+  - "snis"
+  - "bolivia"
+  - "salud"
+  - "catalogo"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Datos del SNIS de Bolivia
 
 601 datasets con las estadísticas del Sistema Nacional de Información en Salud (SNIS) del Ministerio de Salud y Deportes, de 2001 a 2025, por municipio. Cada dataset es una carpeta con tres archivos:

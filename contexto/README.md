@@ -1,3 +1,15 @@
+---
+type: documentation
+title: "Contexto documental del SNIS"
+description: "Formularios, instructivos de llenado y reglas del sistema SOAPS recopilados para interpretar los tableros del SNIS."
+status: active
+tags:
+  - snis
+  - contexto
+  - formularios
+  - instructivos
+---
+
 Los tableros del SNIS desde los que descargamos datos podrían ser mejor documentados. Recolectamos información que pueda ayudarnos a interpretar y organizarlos. 
 
 ## Documentación

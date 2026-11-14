@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Municipios"
+description: "Código y nombre de los 344 municipios del SNIS."
+status: active
+tags:
+  - "referencias"
+  - "municipios"
+  - "bolivia"
+skos:
+  - http://www.wikidata.org/entity/Q151885
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "../../descarga/dimensiones/establecimientos/"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Municipios
 
 Código y nombre de los 344 municipios de los 9 departamentos, según el padrón de establecimientos de salud del SNIS. Sirve para unir los datasets con otras fuentes por municipio o para completar municipios sin registros.

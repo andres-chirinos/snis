@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "VIH: mujeres embarazadas con prueba para sifilis (1ra prueba)"
+description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "control_enfermedades"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # VIH: mujeres embarazadas con prueba para sifilis (1ra prueba)
 
 Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.

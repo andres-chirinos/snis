@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Peso para la edad (2015-2025)"
+description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
+status: active
+tags:
+  - "vigilancia"
+  - "estado_nutricional"
+  - "Peso"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Peso para la edad (2015-2025)
 
 Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.

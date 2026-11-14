@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Abuso de alcohol"
+description: "Personas con este factor de riesgo en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
+status: active
+tags:
+  - "vigilancia"
+  - "factores_riesgo"
+  - "factor de riesgo"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Abuso de alcohol
 
 Personas con este factor de riesgo en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.

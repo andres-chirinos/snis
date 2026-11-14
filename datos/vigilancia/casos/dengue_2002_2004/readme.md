@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Dengue hemorrágico (2002-2004)"
+description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2002-2004. Fuente: SNIS, formularios 302."
+status: active
+tags:
+  - "vigilancia"
+  - "casos"
+  - "vectorial"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Dengue hemorrágico (2002-2004)
 
 Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2002-2004. Fuente: SNIS, formularios 302.

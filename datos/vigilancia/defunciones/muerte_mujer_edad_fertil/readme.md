@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Muerte de mujer de 10 a 59 años"
+description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2019. Fuente: SNIS, formularios 302a."
+status: active
+tags:
+  - "vigilancia"
+  - "defunciones"
+  - "salud materna"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2019_302a.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Muerte de mujer de 10 a 59 años
 
 Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2019. Fuente: SNIS, formularios 302a.

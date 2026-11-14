@@ -1,3 +1,22 @@
+---
+type: dataset
+title: "Muerte por insuficiencia renal"
+description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b."
+status: active
+tags:
+  - "vigilancia"
+  - "defunciones"
+  - "enfermedad no transmisible"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Muerte por insuficiencia renal
 
 Muertes por esta causa en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.

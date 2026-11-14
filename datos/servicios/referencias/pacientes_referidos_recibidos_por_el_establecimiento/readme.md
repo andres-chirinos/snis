@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Pacientes referidos recibidos por el establecimiento"
+description: "Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
+status: active
+tags:
+  - "servicios"
+  - "referencias"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Pacientes referidos recibidos por el establecimiento
 
 Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.

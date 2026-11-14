@@ -1,3 +1,23 @@
+---
+type: dataset
+title: "Embarazada desnutrida"
+description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2007-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b."
+status: active
+tags:
+  - "vigilancia"
+  - "estado_nutricional"
+  - "Estado nutricional de la embarazada"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Embarazada desnutrida
 
 Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2007-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b.

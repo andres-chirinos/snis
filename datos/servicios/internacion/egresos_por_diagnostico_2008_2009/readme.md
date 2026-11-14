@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Egresos por diagnóstico (2008-2009)"
+description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "internacion"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Egresos por diagnóstico (2008-2009)
 
 Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.

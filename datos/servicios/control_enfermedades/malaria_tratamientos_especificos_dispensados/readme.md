@@ -1,3 +1,21 @@
+---
+type: dataset
+title: "Malaria: tratamientos específicos dispensados"
+description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301."
+status: active
+tags:
+  - "servicios"
+  - "control_enfermedades"
+skos:
+  - http://www.wikidata.org/entity/Q12147
+contracts:
+  - type: frictionless
+    path: datapackage.json
+sources:
+  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+generated:
+  by: "process:construccion/p05_documentacion.py"
+---
 # Malaria: tratamientos específicos dispensados
 
 Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.
