@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Actividades realizadas con participación de la comunidad"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datapackage.json"
+    title: "Data Package de Actividades realizadas con participación de la comunidad"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Actividades realizadas con participación de la comunidad"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datapackage.json
+      sha256: 390ab3c966b1eb833dcba9eb08e7d878f32c5ae9f3975f95e62c3980b26b93ee
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datapackage.json
+      sha256: 390ab3c966b1eb833dcba9eb08e7d878f32c5ae9f3975f95e62c3980b26b93ee
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datos.parquet
+      sha256: 68e2cab764c3d82941e5e4f377a037c3f1907cecd6ddf45fe76c79580322cc5b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 142327
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Actividades realizadas con participación de la comunidad
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2025. Fuente: SNIS, formularios 301, 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -105,3 +155,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Nº de actividades realizadas con participación de la comunidad | 6.0.0 (2021) |
 | 2022-2023 | 301a | Nº de actividades realizadas con participación de la comunidad | 6.0.1 (2022) |
 | 2024-2025 | 301a | Nº de actividades realizadas con participación de la comunidad | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Actividades realizadas con participación de la comunidad (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

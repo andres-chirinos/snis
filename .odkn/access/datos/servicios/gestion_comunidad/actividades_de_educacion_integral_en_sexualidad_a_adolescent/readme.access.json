@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/actividades_de_educacion_integral_en_sexualidad_a_adolescent/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/actividades_de_educacion_integral_en_sexualidad_a_adolescent/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/actividades_de_educacion_integral_en_sexualidad_a_adolescent/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

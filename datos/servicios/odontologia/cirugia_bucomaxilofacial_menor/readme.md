@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Cirugia bucomaxilofacial menor"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/odontologia/cirugia_bucomaxilofacial_menor/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "odontologia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/odontologia/cirugia_bucomaxilofacial_menor/datapackage.json"
+    title: "Data Package de Cirugia bucomaxilofacial menor"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Cirugia bucomaxilofacial menor"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/odontologia/cirugia_bucomaxilofacial_menor/datapackage.json
+      sha256: 9b28a0c7f1a20ef5bb036dcdfced08e717cc322e7ccc8838f20aca803fca7771
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/odontologia/cirugia_bucomaxilofacial_menor/datapackage.json
+      sha256: 9b28a0c7f1a20ef5bb036dcdfced08e717cc322e7ccc8838f20aca803fca7771
+      format: parquet
+  distributions:
+    - path: /datos/servicios/odontologia/cirugia_bucomaxilofacial_menor/datos.parquet
+      sha256: b6699a6d2ae6b89cb25e331fd9fcdd3fe6864d2381ff0ae46793b61cd90b40f0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 78076
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Cirugia bucomaxilofacial menor
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -103,3 +151,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Cirugia Bucomaxilofacial Menor | 6.0.0 (2021) |
 | 2022-2023 | 301a | Cirugia Bucomaxilofacial Menor | 6.0.1 (2022) |
 | 2024-2025 | 301a | Cirugia Bucomaxilofacial Menor | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Cirugia bucomaxilofacial menor (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

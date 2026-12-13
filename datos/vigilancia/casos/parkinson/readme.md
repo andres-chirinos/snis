@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Parkinson"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/parkinson/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "neurológica"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/parkinson/datapackage.json"
+    title: "Data Package de Parkinson"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Parkinson"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/parkinson/datapackage.json
+      sha256: 4770b973bb84195c4716d9f9b3b583770b13089fcc5e9aa6d4789755823b39ac
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/parkinson/datapackage.json
+      sha256: 4770b973bb84195c4716d9f9b3b583770b13089fcc5e9aa6d4789755823b39ac
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/parkinson/datos.parquet
+      sha256: b9e8fd089190168dfc5b7b12107867cce686ed529d034f9811446c9cd9c2ca52
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 60118
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Parkinson
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Parkinson | 6.0.0 (2021) | G20 |
 | 2022-2023 | 302b | Parkinson | 6.0.1 (2022) | G20 |
 | 2024-2025 | 302b | Parkinson | 7.0.1 (2026) | G20 G21 G22 |
+
+[^datapackage]: Data Package de Parkinson (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

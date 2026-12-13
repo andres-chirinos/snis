@@ -1,25 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Talla baja (moderada y grave) (2007)"
 description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/estado_nutricional/talla_2007/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "estado_nutricional"
   - "Talla para la edad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/estado_nutricional/talla_2007/datapackage.json"
+    title: "Data Package de Talla baja (moderada y grave) (2007)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Talla baja (moderada y grave) (2007)"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2007-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/estado_nutricional/talla_2007/datapackage.json
+      sha256: 67e8df3fe34023a6f6e6389c21fcaa3d822b486786365c9850a786167b0bc5d2
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/estado_nutricional/talla_2007/datapackage.json
+      sha256: 67e8df3fe34023a6f6e6389c21fcaa3d822b486786365c9850a786167b0bc5d2
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/estado_nutricional/talla_2007/datos.parquet
+      sha256: f7db5487202f99177d500e8abe74d838e90dfe564e993c05a9da261e8e67c515
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 15466
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/talla_2005_2006/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/talla_2008_2025/readme.md
 ---
 # Talla baja (moderada y grave) (2007)
 
-Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007. Fuente: SNIS, formularios 302.
+Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -114,3 +163,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2007 | 302 | 55 Cronica Talla baja (M + G) |  |
+
+[^datapackage]: Data Package de Talla baja (moderada y grave) (2007) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx).

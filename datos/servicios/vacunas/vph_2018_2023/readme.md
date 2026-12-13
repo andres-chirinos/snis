@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna VPH (virus del papiloma humano) (2018-2023)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2023. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/vacunas/vph_2018_2023/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/vph_2018_2023/datapackage.json"
+    title: "Data Package de Vacuna VPH (virus del papiloma humano) (2018-2023)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna VPH (virus del papiloma humano) (2018-2023)"
+  coverage:
+    temporal:
+      start: "2018-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/vph_2018_2023/datapackage.json
+      sha256: 83c001a0c169d64b73558610b340b3d3a59e586ebe56d8a89a3914a5c2362705
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/vph_2018_2023/datapackage.json
+      sha256: 83c001a0c169d64b73558610b340b3d3a59e586ebe56d8a89a3914a5c2362705
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/vph_2018_2023/datos.parquet
+      sha256: 8b23edf5efd9f466b5b1682eaaa770169cf107cba29a4b6c85bf0298cabbf9e0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 90709
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/vph_2024_2025/readme.md
 ---
 # Vacuna VPH (virus del papiloma humano) (2018-2023)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2023. Fuente: SNIS, formularios 301a.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2023. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -122,3 +172,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2019-2020 | 301a | VPH (niñas que cumpliran 10 años) 1ra. Dosis; VPH (niñas que cumpliran 10 años) 2da. Dosis | 5.0.1 (2020) |
 | 2021 | 301a | VPH (niñas que cumpliran 10 años) 1ra. Dosis; VPH (niñas que cumpliran 10 años) 2da. Dosis | 6.0.0 (2021) |
 | 2022-2023 | 301a | VPH (niñas que cumpliran 10 años) 1ra. Dosis; VPH (niñas que cumpliran 10 años) 2da. Dosis | 6.0.1 (2022) |
+
+[^datapackage]: Data Package de Vacuna VPH (virus del papiloma humano) (2018-2023) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx).

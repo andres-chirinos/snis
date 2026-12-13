@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna SR (sarampión y rubéola)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007, 2021-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/vacunas/sr/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/sr/datapackage.json"
+    title: "Data Package de Vacuna SR (sarampión y rubéola)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna SR (sarampión y rubéola)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/sr/datapackage.json
+      sha256: 18bc516fa81677d2a81992019b6641ea51c0ebbddd3939ce0fdedd3c4b020a2e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/sr/datapackage.json
+      sha256: 18bc516fa81677d2a81992019b6641ea51c0ebbddd3939ce0fdedd3c4b020a2e
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/sr/datos.parquet
+      sha256: 5f88e68b3f5c31da9a3cde749ba79b0d6a7c679708c14e775b2660a6b89b9129
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 235951
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Vacuna SR (sarampión y rubéola)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007, 2021-2025. Fuente: SNIS, formularios 301, 301a.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007, 2021-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -108,3 +158,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | 17.21 SR | 6.0.0 (2021) |
 | 2022-2023 | 301a | 17.21 SR | 6.0.1 (2022) |
 | 2024-2025 | 301a | SR | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Vacuna SR (sarampión y rubéola) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

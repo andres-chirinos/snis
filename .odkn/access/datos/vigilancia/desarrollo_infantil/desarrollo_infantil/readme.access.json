@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/vigilancia/desarrollo_infantil/desarrollo_infantil/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/vigilancia/desarrollo_infantil/desarrollo_infantil/datos.parquet",
+      "contract_ref": "datos/vigilancia/desarrollo_infantil/desarrollo_infantil/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

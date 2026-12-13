@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Trastornos de conducta"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/trastornos_conducta/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud mental"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/trastornos_conducta/datapackage.json"
+    title: "Data Package de Trastornos de conducta"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Trastornos de conducta"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/trastornos_conducta/datapackage.json
+      sha256: 9dd01fb0bf6fb1ce91c465bcb5179b14667143492bfe4ae83e27d54f05450434
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/trastornos_conducta/datapackage.json
+      sha256: 9dd01fb0bf6fb1ce91c465bcb5179b14667143492bfe4ae83e27d54f05450434
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/trastornos_conducta/datos.parquet
+      sha256: 3c48a816ab3a362273bc0ac27b936bd8c581289b0927524d435d6023565ce7a6
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 33243
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Trastornos de conducta
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -111,3 +159,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Transtornos de conducta | 6.0.0 (2021) |  |
 | 2022-2023 | 302b | Transtornos de conducta | 6.0.1 (2022) |  |
 | 2024-2025 | 302b | Transtornos de conducta | 7.0.1 (2026) | F90 F91 F92 F94 |
+
+[^datapackage]: Data Package de Trastornos de conducta (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/enfermedades_cronicas/trastornos_de_comportamiento_y_consumo_de_sustancias_psicoac/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/enfermedades_cronicas/trastornos_de_comportamiento_y_consumo_de_sustancias_psicoac/datos.parquet",
+      "contract_ref": "datos/servicios/enfermedades_cronicas/trastornos_de_comportamiento_y_consumo_de_sustancias_psicoac/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

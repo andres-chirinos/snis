@@ -1,25 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Intoxicación por organofosforados y carbamatos (2001-2003)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/intoxicacion_plaguicidas_2001_2003/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "intoxicación"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/intoxicacion_plaguicidas_2001_2003/datapackage.json"
+    title: "Data Package de Intoxicación por organofosforados y carbamatos (2001-2003)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Intoxicación por organofosforados y carbamatos (2001-2003)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2001_2003/datapackage.json
+      sha256: cd6547278a84159e8a5651aef5304b71c8b237d0ded55ebe2ce2c8b6ffd2cec2
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2001_2003/datapackage.json
+      sha256: cd6547278a84159e8a5651aef5304b71c8b237d0ded55ebe2ce2c8b6ffd2cec2
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2001_2003/datos.parquet
+      sha256: 918a89914c8aeb69723366bd9615c45d6f0d92b7bfdeb9c04722b597a6757ac1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 12101
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2004_2020/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2021_2025/readme.md
 ---
 # Intoxicación por organofosforados y carbamatos (2001-2003)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -110,3 +159,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 302, grupo 13 (intoxicaciones), 2001-2003: la variable tiene una sola columna, "TOTAL-M". Se publica sin sexo, como total. Evidencia: la magnitud es la de un total de ambos sexos. Organofosforados suma de 1.700 a 2.208 por gestión en 2001-2003, y plaguicidas, sin sexo, suma 2.170 en 2004 y 2.077 en 2005.
+
+[^datapackage]: Data Package de Intoxicación por organofosforados y carbamatos (2001-2003) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

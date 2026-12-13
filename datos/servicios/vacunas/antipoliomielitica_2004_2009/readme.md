@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna Antipoliomielítica (2004-2009)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/vacunas/antipoliomielitica_2004_2009/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/antipoliomielitica_2004_2009/datapackage.json"
+    title: "Data Package de Vacuna Antipoliomielítica (2004-2009)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna Antipoliomielítica (2004-2009)"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/antipoliomielitica_2004_2009/datapackage.json
+      sha256: d7dc039e086518ef331911e6ef3a4e567a1c69b7a132f7c02a5cdf97b1a56a6a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/antipoliomielitica_2004_2009/datapackage.json
+      sha256: d7dc039e086518ef331911e6ef3a4e567a1c69b7a132f7c02a5cdf97b1a56a6a
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/antipoliomielitica_2004_2009/datos.parquet
+      sha256: e35dcb59388ffbdbc1d125e94b020d392b43c9b6546a35d64bfa1f82b530d44d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 297634
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/antipoliomielitica_2001_2003/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/antipoliomielitica_2010_2025/readme.md
 ---
 # Vacuna Antipoliomielítica (2004-2009)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -127,3 +179,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2004-2007 | 301 | Polio (1ra o 2da o 3ra o refuerzos); Polio 1ra dosis; Polio 2da dosis; Polio 3ra dosis |  |
 | 2008-2009 | 301 | O.P.V. 1ra dosis; O.P.V. 2da dosis; O.P.V. 3ra dosis | 1.0.4 (2013) |
+
+[^datapackage]: Data Package de Vacuna Antipoliomielítica (2004-2009) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

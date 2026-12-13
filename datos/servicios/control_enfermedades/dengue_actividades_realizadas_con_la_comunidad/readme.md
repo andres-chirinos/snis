@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Dengue: actividades realizadas con la comunidad"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/dengue_actividades_realizadas_con_la_comunidad/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/dengue_actividades_realizadas_con_la_comunidad/datapackage.json"
+    title: "Data Package de Dengue: actividades realizadas con la comunidad"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Dengue: actividades realizadas con la comunidad"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/dengue_actividades_realizadas_con_la_comunidad/datapackage.json
+      sha256: a469a9742ce1c1773cd625bb5af6feb2e496c731cf784e3d0b404c1d3b29bd95
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/dengue_actividades_realizadas_con_la_comunidad/datapackage.json
+      sha256: a469a9742ce1c1773cd625bb5af6feb2e496c731cf784e3d0b404c1d3b29bd95
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/dengue_actividades_realizadas_con_la_comunidad/datos.parquet
+      sha256: 2488ee6b0a7ec48fca8f14c686413c78e17f3368934ef3c028779e2d98dc17e8
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 9260
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Dengue: actividades realizadas con la comunidad
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2009. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -73,3 +118,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2007-2009 | 301 | Numero de actividades realizadas con la comunidad |  |
+
+[^datapackage]: Data Package de Dengue: actividades realizadas con la comunidad (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

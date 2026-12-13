@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Autoreferencias recibidas por el establecimiento"
 description: "Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/referencias/autoreferencias_recibidas_por_el_establecimiento/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "referencias"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/referencias/autoreferencias_recibidas_por_el_establecimiento/datapackage.json"
+    title: "Data Package de Autoreferencias recibidas por el establecimiento"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Autoreferencias recibidas por el establecimiento"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/referencias/autoreferencias_recibidas_por_el_establecimiento/datapackage.json
+      sha256: 68743690ce84e4786a97823e0d918b92bd5c52ba6cdd232180625a540a9a0b9f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/referencias/autoreferencias_recibidas_por_el_establecimiento/datapackage.json
+      sha256: 68743690ce84e4786a97823e0d918b92bd5c52ba6cdd232180625a540a9a0b9f
+      format: parquet
+  distributions:
+    - path: /datos/servicios/referencias/autoreferencias_recibidas_por_el_establecimiento/datos.parquet
+      sha256: e5d9b6db615780f3211cfdf25b70c71fc9527641b57e39517544b1b4b6081262
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 6306
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Autoreferencias recibidas por el establecimiento
 
-Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -85,3 +130,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301b | Nº de autoreferencias recibidas por el establecimiento |  |
+
+[^datapackage]: Data Package de Autoreferencias recibidas por el establecimiento (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

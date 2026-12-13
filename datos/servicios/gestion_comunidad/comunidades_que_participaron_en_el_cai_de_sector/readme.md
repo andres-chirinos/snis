@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Comunidades que participaron en el CAI de sector"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datapackage.json"
+    title: "Data Package de Comunidades que participaron en el CAI de sector"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Comunidades que participaron en el CAI de sector"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datapackage.json
+      sha256: 7baa7739741c76334b611b73026149acacafc85d4756e0f11e07131b52b8220a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datapackage.json
+      sha256: 7baa7739741c76334b611b73026149acacafc85d4756e0f11e07131b52b8220a
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datos.parquet
+      sha256: ae6580386338a9111e8cef4e7bcb60f00f2dbda1dc131b38fed0590c38c02e31
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 32302
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Comunidades que participaron en el CAI de sector
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -79,3 +127,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2005-2007 | 301 | Nº de comunidades que participaron en el CAI d |  |
 | 2008 | 301 | Nº de comunidades que participaron en el CAI de se | 1.0.4 (2013) |
 | 2009 | 301 | Nº de comunidades que participaron en el CAI de sector | 1.0.4 (2013) |
+
+[^datapackage]: Data Package de Comunidades que participaron en el CAI de sector (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

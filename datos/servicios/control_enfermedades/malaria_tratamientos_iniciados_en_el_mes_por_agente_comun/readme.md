@@ -1,24 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: tratamientos iniciados en el mes por agente comun"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_agente_comun/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_agente_comun/datapackage.json"
+    title: "Data Package de Malaria: tratamientos iniciados en el mes por agente comun"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: tratamientos iniciados en el mes por agente comun"
+  coverage:
+    temporal:
+      start: "2005-01-01"
+      end: "2006-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_agente_comun/datapackage.json
+      sha256: 5ddde5038504202f7081119ea3d2de9886d60038704cd463e05b28db4cc43d6e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_agente_comun/datapackage.json
+      sha256: 5ddde5038504202f7081119ea3d2de9886d60038704cd463e05b28db4cc43d6e
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_agente_comun/datos.parquet
+      sha256: 2344d8fc489503bdab1b6d3506440cdb1c4cd50f4f8ffa0544d34b12bdeda807
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 3357
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_falciparu/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_vivax/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_personal_de/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_por_sospecha/readme.md
 ---
 # Malaria: tratamientos iniciados en el mes por agente comun
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -100,3 +155,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2005-2006 | 301 | Tratamientos iniciados en el mes por agente comun |  |
+
+[^datapackage]: Data Package de Malaria: tratamientos iniciados en el mes por agente comun (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

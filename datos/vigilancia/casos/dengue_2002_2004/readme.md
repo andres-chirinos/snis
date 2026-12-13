@@ -1,25 +1,81 @@
 ---
-type: dataset
+type: Dataset
 title: "Dengue hemorrágico (2002-2004)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2002-2004. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/dengue_2002_2004/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "vectorial"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/dengue_2002_2004/datapackage.json"
+    title: "Data Package de Dengue hemorrágico (2002-2004)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Dengue hemorrágico (2002-2004)"
+  coverage:
+    temporal:
+      start: "2002-01-01"
+      end: "2004-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/dengue_2002_2004/datapackage.json
+      sha256: 12133d673bb7c932cccd2cbd05b97be76f7b6288e314a40cec3ede09c8c92c4f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/dengue_2002_2004/datapackage.json
+      sha256: 12133d673bb7c932cccd2cbd05b97be76f7b6288e314a40cec3ede09c8c92c4f
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/dengue_2002_2004/datos.parquet
+      sha256: 86dfd013812159000e52955356edd5d7873b66fcbce3d640a60ba091491e89b9
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2760
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_2005_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_2015_2018/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_2019_2025/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_seccion_metaxenicas/readme.md
 ---
 # Dengue hemorrágico (2002-2004)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2002-2004. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2002-2004. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -128,3 +184,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2002-2003 | 302 | 23.- Dengue Hemorrágico | 1.0.4 (2013) | A91 |
 | 2004 | 302 | 7 Dengue hemorrágico | 1.0.4 (2013) | A91 |
+
+[^datapackage]: Data Package de Dengue hemorrágico (2002-2004) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

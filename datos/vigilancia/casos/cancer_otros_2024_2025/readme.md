@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Cáncer de otras localizaciones (2024-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/cancer_otros_2024_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "cáncer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/cancer_otros_2024_2025/datapackage.json"
+    title: "Data Package de Cáncer de otras localizaciones (2024-2025)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Cáncer de otras localizaciones (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/cancer_otros_2024_2025/datapackage.json
+      sha256: 4cb9cc1a3d192d4ab9788919b02090a786910ada91d7cbb89310f16a55d6aaf3
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/cancer_otros_2024_2025/datapackage.json
+      sha256: 4cb9cc1a3d192d4ab9788919b02090a786910ada91d7cbb89310f16a55d6aaf3
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/cancer_otros_2024_2025/datos.parquet
+      sha256: b8651265d2197a2fb726cce01831f655a7a1fce1bf49472d08f849e484fd10f3
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 45211
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/cancer_otros_2015_2023/readme.md
 ---
 # Cáncer de otras localizaciones (2024-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -118,3 +168,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302b | Cáncer en sus distintas formas | 7.0.1 (2026) | C00 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C15 C17 C18 C19 C22 C23 C24 C25 C26 C30 C31 C32 C33 C34 C37 C38 C39 C40 C41 C42 C45 C46 C47 C48 C49 C51 C52 C56 C57 C58 C60 C62 C63 C64 C65 C66 C67 C68 C69 C70 C71 C72 C74 C75 C76 C77 C78 C79 C80 C96 C97 D00 D01 D02 D04 D05 D07 D09 |
+
+[^datapackage]: Data Package de Cáncer de otras localizaciones (2024-2025) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

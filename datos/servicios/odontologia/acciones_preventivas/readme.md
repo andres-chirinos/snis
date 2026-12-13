@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Acciones preventivas dentro del establecimiento"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/odontologia/acciones_preventivas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "odontologia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/odontologia/acciones_preventivas/datapackage.json"
+    title: "Data Package de Acciones preventivas dentro del establecimiento"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Acciones preventivas dentro del establecimiento"
+  coverage:
+    temporal:
+      start: "2005-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/odontologia/acciones_preventivas/datapackage.json
+      sha256: e8566cbc342178daee06578b3479a3bfc29b37d3be91c55bbdfcf5c4628d3b56
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/odontologia/acciones_preventivas/datapackage.json
+      sha256: e8566cbc342178daee06578b3479a3bfc29b37d3be91c55bbdfcf5c4628d3b56
+      format: parquet
+  distributions:
+    - path: /datos/servicios/odontologia/acciones_preventivas/datos.parquet
+      sha256: 4f326856f2f369d6a622710bbc1576f1cfc916ce05ae7c5c0a7c03fd9e5a5b20
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1013245
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Acciones preventivas dentro del establecimiento
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2025. Fuente: SNIS, formularios 301, 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -128,3 +178,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Acciones preventivas dentro del establecimiento (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

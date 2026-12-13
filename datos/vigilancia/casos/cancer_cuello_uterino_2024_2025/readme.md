@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Cáncer de cuello uterino (2024-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "cáncer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datapackage.json"
+    title: "Data Package de Cáncer de cuello uterino (2024-2025)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Cáncer de cuello uterino (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datapackage.json
+      sha256: 0c6da46ba07c86c2f10eee182685a6e4b21db54cf5be279481a76f26cb4393ad
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datapackage.json
+      sha256: 0c6da46ba07c86c2f10eee182685a6e4b21db54cf5be279481a76f26cb4393ad
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datos.parquet
+      sha256: a3206fe3ac9643539363e7ffa2e4d637afdf7c8c38a09e23bee4a7dd6337f99d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 13747
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/cancer_cuello_uterino_2015_2023/readme.md
 ---
 # Cáncer de cuello uterino (2024-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -114,3 +164,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302b | Cáncer Cervico Uterino | 7.0.1 (2026) | C53 C54 C55 D06 D07 |
+
+[^datapackage]: Data Package de Cáncer de cuello uterino (2024-2025) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

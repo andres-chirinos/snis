@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Quirofanos instalados"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/cirugia/quirofanos_instalados/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "cirugia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/cirugia/quirofanos_instalados/datapackage.json"
+    title: "Data Package de Quirofanos instalados"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Quirofanos instalados"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/cirugia/quirofanos_instalados/datapackage.json
+      sha256: 7e2485060ee653875bea7330ccc165f69bb349e2924de60845707671055cb9a1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/cirugia/quirofanos_instalados/datapackage.json
+      sha256: 7e2485060ee653875bea7330ccc165f69bb349e2924de60845707671055cb9a1
+      format: parquet
+  distributions:
+    - path: /datos/servicios/cirugia/quirofanos_instalados/datos.parquet
+      sha256: b08fa93a67fc3b130ab68e84c20e5800667ef64c1d7f8dc35c69e3f9a51444a0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5893
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Quirofanos instalados
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -72,3 +117,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301b | Nº de quirofanos instalados |  |
+
+[^datapackage]: Data Package de Quirofanos instalados (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

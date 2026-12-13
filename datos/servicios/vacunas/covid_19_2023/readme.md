@@ -1,24 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna COVID-19 (2023)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2023. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/vacunas/covid_19_2023/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/covid_19_2023/datapackage.json"
+    title: "Data Package de Vacuna COVID-19 (2023)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna COVID-19 (2023)"
+  coverage:
+    temporal:
+      start: "2023-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/covid_19_2023/datapackage.json
+      sha256: e9213d5514b99f0f443de544980034ca2b88683ba783876cc8addbc8cd31ddaa
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/covid_19_2023/datapackage.json
+      sha256: e9213d5514b99f0f443de544980034ca2b88683ba783876cc8addbc8cd31ddaa
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/covid_19_2023/datos.parquet
+      sha256: 138e5976c017b6ca2d5cdb999997a1c4038c8ddcc395045bde0111f7cca75505
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 86581
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/covid_19_2021/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/covid_19_2022/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/covid_19_2024_2025/readme.md
 ---
 # Vacuna COVID-19 (2023)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2023. Fuente: SNIS, formularios 301a.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2023. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -117,3 +171,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2023 | 301a | 17.23 COVID-19 1ra Dosis; 17.24 COVID-19 2da Dosis; 17.25 COVID-19 Dosis Unica; 17.26 COVID-19 3ra Dosis; 17.27 COVID-19 Dosis Anual (4ta Dosis); 17.28 COVID-19 Dosis de Refuerzo | 6.0.1 (2022) |
+
+[^datapackage]: Data Package de Vacuna COVID-19 (2023) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx).

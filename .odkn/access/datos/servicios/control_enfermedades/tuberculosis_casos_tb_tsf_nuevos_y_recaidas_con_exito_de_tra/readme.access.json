@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/control_enfermedades/tuberculosis_casos_tb_tsf_nuevos_y_recaidas_con_exito_de_tra/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/control_enfermedades/tuberculosis_casos_tb_tsf_nuevos_y_recaidas_con_exito_de_tra/datos.parquet",
+      "contract_ref": "datos/servicios/control_enfermedades/tuberculosis_casos_tb_tsf_nuevos_y_recaidas_con_exito_de_tra/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

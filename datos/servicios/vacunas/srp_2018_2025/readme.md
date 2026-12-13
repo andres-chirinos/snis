@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna SRP (sarampión, rubéola y parotiditis) (2018-2025)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/vacunas/srp_2018_2025/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/srp_2018_2025/datapackage.json"
+    title: "Data Package de Vacuna SRP (sarampión, rubéola y parotiditis) (2018-2025)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna SRP (sarampión, rubéola y parotiditis) (2018-2025)"
+  coverage:
+    temporal:
+      start: "2018-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/srp_2018_2025/datapackage.json
+      sha256: 77394714fb1150c42c67f82a0ddc4fbf1d6bc78c756a1150a4912129ca77f5bd
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/srp_2018_2025/datapackage.json
+      sha256: 77394714fb1150c42c67f82a0ddc4fbf1d6bc78c756a1150a4912129ca77f5bd
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/srp_2018_2025/datos.parquet
+      sha256: 8a170fc9eccc7e3d6bd086f16aff9e85d9bd3231b15551b2fc860944f24a9ef1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 632122
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/srp_2001_2009/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/srp_2010_2017/readme.md
 ---
 # Vacuna SRP (sarampión, rubéola y parotiditis) (2018-2025)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2025. Fuente: SNIS, formularios 301a.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -136,3 +188,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 301a, vacunas de 12 a 23 meses, de 2 a 3 años y de 4 años, 2015-2023: el segundo nivel dice DENTRO/FUERA otra vez, pero las reglas de SOAPS 6.0.1 dividen estas variables por sexo y lugar (código 3012805). El segundo nivel "DENTRO" suma 50,6 % y la proporción de varones en las vacunas rotuladas por sexo es 50,9 %: DENTRO es hombre y FUERA es mujer.
+
+[^datapackage]: Data Package de Vacuna SRP (sarampión, rubéola y parotiditis) (2018-2025) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

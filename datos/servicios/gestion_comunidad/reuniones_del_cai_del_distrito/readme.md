@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Reuniones del CAI del distrito"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/gestion_comunidad/reuniones_del_cai_del_distrito/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/reuniones_del_cai_del_distrito/datapackage.json"
+    title: "Data Package de Reuniones del CAI del distrito"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Reuniones del CAI del distrito"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/reuniones_del_cai_del_distrito/datapackage.json
+      sha256: 3cd2273bea5df4ba583c5e70eed0bc18c74b5803bb55bd67545648d224ffee83
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/reuniones_del_cai_del_distrito/datapackage.json
+      sha256: 3cd2273bea5df4ba583c5e70eed0bc18c74b5803bb55bd67545648d224ffee83
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/reuniones_del_cai_del_distrito/datos.parquet
+      sha256: 2bcc217c55dc9ba365c5bd42968a29c56293e0356b68feae2317e5deeaf17000
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 11095
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Reuniones del CAI del distrito
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -73,3 +118,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2003 | 301 | Nº de Reuniones del CAI del Distrito |  |
+
+[^datapackage]: Data Package de Reuniones del CAI del distrito (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx).

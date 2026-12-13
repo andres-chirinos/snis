@@ -1,26 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Personas expuestas al virus rábico (mordeduras)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/exposicion_rabica/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "lesiones por animales"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/exposicion_rabica/datapackage.json"
+    title: "Data Package de Personas expuestas al virus rábico (mordeduras)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Personas expuestas al virus rábico (mordeduras)"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/exposicion_rabica/datapackage.json
+      sha256: 3abee1700a83983c65458c3a8ec1527391dee549055f66abc5c602cb5e578bd8
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/exposicion_rabica/datapackage.json
+      sha256: 3abee1700a83983c65458c3a8ec1527391dee549055f66abc5c602cb5e578bd8
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/exposicion_rabica/datos.parquet
+      sha256: 705c456974091b299d5bd76da2e1ac9cb8b2aebfe74f0a9d57de7517760b099b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 973915
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Personas expuestas al virus rábico (mordeduras)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -122,3 +172,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Nº de personas expuestas al virus rábico | 6.0.0 (2021) | W54 W55 |
 | 2022-2023 | 302a | Nº de personas expuestas al virus rábico | 6.0.1 (2022) | W54 W55 |
 | 2024-2025 | 302a | 4. Nº de personas expuestas al virus rábico | 7.0.1 (2026) | W54 W55 |
+
+[^datapackage]: Data Package de Personas expuestas al virus rábico (mordeduras) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

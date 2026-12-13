@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Leishmaniasis (2024-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/leishmaniasis_2024_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "vectorial"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/leishmaniasis_2024_2025/datapackage.json"
+    title: "Data Package de Leishmaniasis (2024-2025)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Leishmaniasis (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/leishmaniasis_2024_2025/datapackage.json
+      sha256: b59ccffb0a7e63f0c5ab35df0ab3fd38309165125183cb842be0130e177b2ce0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/leishmaniasis_2024_2025/datapackage.json
+      sha256: b59ccffb0a7e63f0c5ab35df0ab3fd38309165125183cb842be0130e177b2ce0
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/leishmaniasis_2024_2025/datos.parquet
+      sha256: 1a70576e588b2d680ed7118328cfa8fdea675874c4cf85cb62195c7bf1299b73
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 30889
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/leishmaniasis_2001_2023/readme.md
 ---
 # Leishmaniasis (2024-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -115,3 +165,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302a | 1. Leishmaniasis cutanea; 2. Leishmaniasis mucocutanea; 3. Leishmaniasis visceral | 7.0.1 (2026) | B55 |
+
+[^datapackage]: Data Package de Leishmaniasis (2024-2025) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

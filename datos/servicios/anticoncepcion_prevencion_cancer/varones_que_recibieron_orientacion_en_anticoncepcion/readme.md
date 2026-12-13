@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Varones que recibieron orientación en anticoncepción"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/anticoncepcion_prevencion_cancer/varones_que_recibieron_orientacion_en_anticoncepcion/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "anticoncepcion_prevencion_cancer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/anticoncepcion_prevencion_cancer/varones_que_recibieron_orientacion_en_anticoncepcion/datapackage.json"
+    title: "Data Package de Varones que recibieron orientación en anticoncepción"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Varones que recibieron orientación en anticoncepción"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/varones_que_recibieron_orientacion_en_anticoncepcion/datapackage.json
+      sha256: 82b171933e239ef91e4a5e949e44f5053958fbafbde449c565a6210684213807
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/varones_que_recibieron_orientacion_en_anticoncepcion/datapackage.json
+      sha256: 82b171933e239ef91e4a5e949e44f5053958fbafbde449c565a6210684213807
+      format: parquet
+  distributions:
+    - path: /datos/servicios/anticoncepcion_prevencion_cancer/varones_que_recibieron_orientacion_en_anticoncepcion/datos.parquet
+      sha256: 0a2c7be9f67bd082acfdd3c3265d7898e151f67f34fa6a83e81216d7cfb573cd
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 85361
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/personas_que_recibieron_orientacion_en_anticoncepcion/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/mujeres_que_recibieron_orientacion_en_anticoncepcion/readme.md
 ---
 # Varones que recibieron orientación en anticoncepción
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -114,3 +166,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Número de varones que recibieron orientación en Anticoncepción | 6.0.0 (2021) |
 | 2022-2023 | 301a | Número de varones que recibieron orientación en Anticoncepción | 6.0.1 (2022) |
 | 2024-2025 | 301a | Número de varones que recibieron orientación en Anticoncepción | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Varones que recibieron orientación en anticoncepción (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

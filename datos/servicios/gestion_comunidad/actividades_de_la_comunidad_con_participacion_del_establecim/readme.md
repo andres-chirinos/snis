@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Actividades de la comunidad con participación del establecimiento"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/actividades_de_la_comunidad_con_participacion_del_establecim/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/actividades_de_la_comunidad_con_participacion_del_establecim/datapackage.json"
+    title: "Data Package de Actividades de la comunidad con participación del establecimiento"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Actividades de la comunidad con participación del establecimiento"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/actividades_de_la_comunidad_con_participacion_del_establecim/datapackage.json
+      sha256: e4cc5d01ea2194c772594214a6cd67e42c2a404a91baf09f70c388838444d9d0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/actividades_de_la_comunidad_con_participacion_del_establecim/datapackage.json
+      sha256: e4cc5d01ea2194c772594214a6cd67e42c2a404a91baf09f70c388838444d9d0
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/actividades_de_la_comunidad_con_participacion_del_establecim/datos.parquet
+      sha256: 35724061a71362801246d950eb0323805ae34384e64152f97a4a75b05fccdd28
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 63808
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Actividades de la comunidad con participación del establecimiento
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -88,3 +136,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | N°de actividades de la comunidad con participación del establecimiento | 6.0.0 (2021) |
 | 2022-2023 | 301a | N°de actividades de la comunidad con participación del establecimiento | 6.0.1 (2022) |
 | 2024-2025 | 301a | N°de actividades de la comunidad con participación del establecimiento | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Actividades de la comunidad con participación del establecimiento (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

@@ -1,24 +1,71 @@
 ---
-type: dataset
+type: Dataset
 title: "Cirugias menores (formulario 301b)"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/cirugia/cirugias_menores_301b/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "cirugia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2023.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/cirugia/cirugias_menores_301b/datapackage.json"
+    title: "Data Package de Cirugias menores (formulario 301b)"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2023.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Cirugias menores (formulario 301b)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/cirugia/cirugias_menores_301b/datapackage.json
+      sha256: e365e1753ee2bbf0e68c1c9ccd2e0a4cacc3b13df1306f463933650e289e4be1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/cirugia/cirugias_menores_301b/datapackage.json
+      sha256: e365e1753ee2bbf0e68c1c9ccd2e0a4cacc3b13df1306f463933650e289e4be1
+      format: parquet
+  distributions:
+    - path: /datos/servicios/cirugia/cirugias_menores_301b/datos.parquet
+      sha256: c364773110f36e72a8ebe5cb82a3d9d0ac104f33332f12726b6821c487fd33af
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 24621
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/cirugia/cirugias_menores/readme.md
 ---
 # Cirugias menores (formulario 301b)
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301b.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -105,3 +152,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2015-2023 | 301b | N° de Cirugias menores |  |
+
+[^datapackage]: Data Package de Cirugias menores (formulario 301b) (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2023.aspx).

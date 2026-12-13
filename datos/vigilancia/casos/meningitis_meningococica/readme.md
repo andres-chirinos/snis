@@ -1,25 +1,81 @@
 ---
-type: dataset
+type: Dataset
 title: "Meningitis meningocócica"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/meningitis_meningococica/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "otra transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/meningitis_meningococica/datapackage.json"
+    title: "Data Package de Meningitis meningocócica"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Meningitis meningocócica"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/meningitis_meningococica/datapackage.json
+      sha256: 906f098ce8525dfe1b23f02c06d045298b5cdfed3f567ba7d2f5ea5226e20b20
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/meningitis_meningococica/datapackage.json
+      sha256: 906f098ce8525dfe1b23f02c06d045298b5cdfed3f567ba7d2f5ea5226e20b20
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/meningitis_meningococica/datos.parquet
+      sha256: 592880910f1f55ffcc03625671bd1d774b50b3bf7f385367d4763e69fea6bd6b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 4327
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_haemophilus/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_seccion_otras_infecciones/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_tuberculosa/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/enfermedad_meningococica/readme.md
 ---
 # Meningitis meningocócica
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -141,3 +197,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2005-2009 | 302 | 10 Menin. Meningocócica |  |  |
 | 2010-2013 | 302 | Meningitis meningocócica | 1.0.4 (2013) | A39 |
 | 2014 | 302 | Meningitis meningocócica | 2.0.0 (2014) | A39 |
+
+[^datapackage]: Data Package de Meningitis meningocócica (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).

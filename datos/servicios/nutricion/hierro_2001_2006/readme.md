@@ -1,24 +1,71 @@
 ---
-type: dataset
+type: Dataset
 title: "Personas que recibieron hierro (2001-2006)"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2006. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/nutricion/hierro_2001_2006/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "nutricion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/nutricion/hierro_2001_2006/datapackage.json"
+    title: "Data Package de Personas que recibieron hierro (2001-2006)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Personas que recibieron hierro (2001-2006)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2006-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/nutricion/hierro_2001_2006/datapackage.json
+      sha256: 3331ed70bc33ceed7262ab55a71edd06c60856dbead7505e2f66129616da05a6
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/nutricion/hierro_2001_2006/datapackage.json
+      sha256: 3331ed70bc33ceed7262ab55a71edd06c60856dbead7505e2f66129616da05a6
+      format: parquet
+  distributions:
+    - path: /datos/servicios/nutricion/hierro_2001_2006/datos.parquet
+      sha256: ef4b628e4d2222cc35c2d17345ad733c23e3e9555ee8b8e3fa975abee39a70c2
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 214177
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/nutricion/hierro_2007_2025/readme.md
 ---
 # Personas que recibieron hierro (2001-2006)
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2006. Fuente: SNIS, formularios 301.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2006. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -125,3 +172,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2001-2003 | 301 | Mujeres embarazadas que recibieron 90 tabletas de; Mujeres puérperas que recibieron 90 tabletas d hie; Niños menores de 5 años con 1ra dosis de hier; Niños menores de 5 años con 3ra dosis de hier |  |
 | 2004 | 301 | Mujeres embarazadas que recibieron 90 tabletas de; Mujeres puérperas que recibieron 90 tabletas de hi; Niños menores de 5 años con 1ra dosis de Hierro; Niños menores de 5 años con 3ra dosis de hierro |  |
 | 2005-2006 | 301 | Mujeres embarazadas que recibieron 90 tabletas; Mujeres puérperas que recibieron 90 tabletas d; Niños menores de 5 años con 1ra dosis de hier; Niños menores de 5 años con 3ra dosis de hier |  |
+
+[^datapackage]: Data Package de Personas que recibieron hierro (2001-2006) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Mujeres embarazadas con prueba rápida VIH (2da prueba)"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/control_enfermedades/mujeres_embarazadas_con_prueba_rapida_vih_2da_prueba/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/mujeres_embarazadas_con_prueba_rapida_vih_2da_prueba/datapackage.json"
+    title: "Data Package de Mujeres embarazadas con prueba rápida VIH (2da prueba)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Mujeres embarazadas con prueba rápida VIH (2da prueba)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/mujeres_embarazadas_con_prueba_rapida_vih_2da_prueba/datapackage.json
+      sha256: aedb5a49c6c6aa54ae981bc529a46cc37e2cb1339956f9ba02e8de9a96c8259f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/mujeres_embarazadas_con_prueba_rapida_vih_2da_prueba/datapackage.json
+      sha256: aedb5a49c6c6aa54ae981bc529a46cc37e2cb1339956f9ba02e8de9a96c8259f
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/mujeres_embarazadas_con_prueba_rapida_vih_2da_prueba/datos.parquet
+      sha256: 0dfc32b302fdd6c83d8907d75ba54153c814c3507863e209933537ac78874f0b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 10620
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/vih_mujeres_embarazadas_con_prueba_rapida/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/mujeres_embarazadas_con_prueba_rapida_vih_1ra_prueba/readme.md
 ---
 # Mujeres embarazadas con prueba rápida VIH (2da prueba)
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -100,3 +152,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | 2. Nº de Mujeres Embarazadas con Prueba Rápida VIH (2da Prueba) | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Mujeres embarazadas con prueba rápida VIH (2da prueba) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

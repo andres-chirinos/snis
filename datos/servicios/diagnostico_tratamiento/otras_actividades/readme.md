@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Otras actividades"
 description: "Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/diagnostico_tratamiento/otras_actividades/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "diagnostico_tratamiento"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/diagnostico_tratamiento/otras_actividades/datapackage.json"
+    title: "Data Package de Otras actividades"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Otras actividades"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/diagnostico_tratamiento/otras_actividades/datapackage.json
+      sha256: 0615fef869e2a646f69da07e84e2c0ddafdc5f5dd69aa72243e0a1437f0dbf0e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/diagnostico_tratamiento/otras_actividades/datapackage.json
+      sha256: 0615fef869e2a646f69da07e84e2c0ddafdc5f5dd69aa72243e0a1437f0dbf0e
+      format: parquet
+  distributions:
+    - path: /datos/servicios/diagnostico_tratamiento/otras_actividades/datos.parquet
+      sha256: 6b0c9ed39abac04fb4f9c93a6f395a9c53a68e4e2d7fa24a932f80d3edfb9932
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 128465
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/diagnostico_tratamiento/otras_actividades_301b/readme.md
 ---
 # Otras actividades
 
-Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -108,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Otras actividades | 6.0.0 (2021) |
 | 2022-2023 | 301a | Otras actividades | 6.0.1 (2022) |
 | 2024-2025 | 301a | Otras actividades | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Otras actividades (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

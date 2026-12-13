@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Accidentes laborales"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/accidentes_laborales/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "accidentes"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/accidentes_laborales/datapackage.json"
+    title: "Data Package de Accidentes laborales"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Accidentes laborales"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/accidentes_laborales/datapackage.json
+      sha256: a97f0811122b2849ca28751fcc627df3d1d86b4ad453d18745f16d29ef005a97
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/accidentes_laborales/datapackage.json
+      sha256: a97f0811122b2849ca28751fcc627df3d1d86b4ad453d18745f16d29ef005a97
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/accidentes_laborales/datos.parquet
+      sha256: 7f431bc5d823a57fcf836aa99fe12f52b9be0724829b7fcba0ca7a1e998223fe
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 20917
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Accidentes laborales
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -88,3 +136,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302a | 11. Nº de casos presentados por Accidentes laborales | 7.0.1 (2026) | V00 |
+
+[^datapackage]: Data Package de Accidentes laborales (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

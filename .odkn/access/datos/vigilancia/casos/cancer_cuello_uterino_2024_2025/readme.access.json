@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datos.parquet",
+      "contract_ref": "datos/vigilancia/casos/cancer_cuello_uterino_2024_2025/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

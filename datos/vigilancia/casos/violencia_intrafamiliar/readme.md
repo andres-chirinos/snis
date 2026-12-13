@@ -1,26 +1,86 @@
 ---
-type: dataset
+type: Dataset
 title: "Violencia intrafamiliar"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2023. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/violencia_intrafamiliar/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/violencia_intrafamiliar/datapackage.json"
+    title: "Data Package de Violencia intrafamiliar"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Violencia intrafamiliar"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/violencia_intrafamiliar/datapackage.json
+      sha256: e827c9716875ce69139db96f7091e204b8c905bb77b0086f7d2de13c92ef7b7d
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/violencia_intrafamiliar/datapackage.json
+      sha256: e827c9716875ce69139db96f7091e204b8c905bb77b0086f7d2de13c92ef7b7d
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/violencia_intrafamiliar/datos.parquet
+      sha256: 6806de325e85e192daa5a31dc05cfa7b3f9650ef228ae5325bf2b8a2d4eb7252
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 248810
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2015_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_fisica/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_negligencia/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2024_2025/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_intrafamiliar_ninez/readme.md
 ---
 # Violencia intrafamiliar
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2023. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2023. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -147,3 +207,7 @@ Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus 
 
 - 302, 2001-2007: en las variables cuyas columnas "-M" siempre valen 0, "TOTAL-H" es igual a "TOTAL": "-H" contiene a ambos sexos. Esas variables no tienen sexo. En 2004 el grupo 09 (mortalidad) tampoco tiene sexo: hay 79 muertes maternas en "-H" y 94 en "-M".
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Violencia intrafamiliar (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx).

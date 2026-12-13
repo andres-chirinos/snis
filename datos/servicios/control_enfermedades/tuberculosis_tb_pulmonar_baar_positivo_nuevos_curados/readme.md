@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Tuberculosis: TBP BAAR (+) nuevos curados"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/control_enfermedades/tuberculosis_tb_pulmonar_baar_positivo_nuevos_curados/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/tuberculosis_tb_pulmonar_baar_positivo_nuevos_curados/datapackage.json"
+    title: "Data Package de Tuberculosis: TBP BAAR (+) nuevos curados"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tuberculosis: TBP BAAR (+) nuevos curados"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/tuberculosis_tb_pulmonar_baar_positivo_nuevos_curados/datapackage.json
+      sha256: 14d132610cc141f1bdad4c20e9b8a3cb649f5493e1b18a449ab6969b674cf48e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/tuberculosis_tb_pulmonar_baar_positivo_nuevos_curados/datapackage.json
+      sha256: 14d132610cc141f1bdad4c20e9b8a3cb649f5493e1b18a449ab6969b674cf48e
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/tuberculosis_tb_pulmonar_baar_positivo_nuevos_curados/datos.parquet
+      sha256: 20cc942ad1ce8ea941469ae83ea7231f15780bc318ff6640a5b2deb8a9577fc1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 44547
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Tuberculosis: TBP BAAR (+) nuevos curados
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 301, 301a.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2023. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -105,3 +155,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Tuberculosis: TBP BAAR (+) nuevos curados (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx).

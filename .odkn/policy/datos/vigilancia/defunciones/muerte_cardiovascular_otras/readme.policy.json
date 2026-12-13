@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/vigilancia/defunciones/muerte_cardiovascular_otras/readme",
+  "authoritative": false,
+  "access_tier_hint": "L0",
+  "client_guardrails": {
+    "allow_external_llm_context": true,
+    "has_personal_data": false
+  },
+  "odrl_policy_ref": {
+    "path": ".odkn/policy/snis-open-data.odrl.jsonld",
+    "sha256": "a75057abc2c2b36a03d144f748d96834770d201aa62e9d9dbb9f346882722c64"
+  }
+}

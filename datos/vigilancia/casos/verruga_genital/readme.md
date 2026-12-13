@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Verruga genital"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/verruga_genital/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "transmisión sexual"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/verruga_genital/datapackage.json"
+    title: "Data Package de Verruga genital"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Verruga genital"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/verruga_genital/datapackage.json
+      sha256: f32bf962be31ee7a59027f15443f8743781b5b5710554daf59bc4f5a71365581
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/verruga_genital/datapackage.json
+      sha256: f32bf962be31ee7a59027f15443f8743781b5b5710554daf59bc4f5a71365581
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/verruga_genital/datos.parquet
+      sha256: 60972e15307c8e87940960890146b04a7e0e3e7700088261b7dfcfef72b40d85
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 72676
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Verruga genital
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Verruga Genital | 6.0.0 (2021) | A63 |
 | 2022-2023 | 302a | Verruga Genital | 6.0.1 (2022) | A63 |
 | 2024-2025 | 302a | 6. Verruga Genital | 7.0.1 (2026) | A63 |
+
+[^datapackage]: Data Package de Verruga genital (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

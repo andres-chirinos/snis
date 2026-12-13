@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/referencias/pacientes_referidos_del_establecimiento_a_la_medicina_tradic/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/referencias/pacientes_referidos_del_establecimiento_a_la_medicina_tradic/datos.parquet",
+      "contract_ref": "datos/servicios/referencias/pacientes_referidos_del_establecimiento_a_la_medicina_tradic/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

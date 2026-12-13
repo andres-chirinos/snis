@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Nacidos vivos atendidos por personal de salud"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/nacidos_vivos_atendidos_por_personal_de_salud/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/nacidos_vivos_atendidos_por_personal_de_salud/datapackage.json"
+    title: "Data Package de Nacidos vivos atendidos por personal de salud"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Nacidos vivos atendidos por personal de salud"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/nacidos_vivos_atendidos_por_personal_de_salud/datapackage.json
+      sha256: 67729aa4260096bcea68bfc9daa1272ec3dedd344a4aa10e2a7766ebadf065ae
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/nacidos_vivos_atendidos_por_personal_de_salud/datapackage.json
+      sha256: 67729aa4260096bcea68bfc9daa1272ec3dedd344a4aa10e2a7766ebadf065ae
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/nacidos_vivos_atendidos_por_personal_de_salud/datos.parquet
+      sha256: fa5c8d9ce40e2f8f36f1008a307224a79ddabb428b6ea41c5b4aef5c62f8cd8f
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 141604
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Nacidos vivos atendidos por personal de salud
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -112,3 +162,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Nacidos vivos atendidos por personal de salud | 6.0.0 (2021) |
 | 2022-2023 | 301a | Nacidos vivos atendidos por personal de salud | 6.0.1 (2022) |
 | 2024-2025 | 301a | 6. Nacidos vivos atendidos por personal de salud | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Nacidos vivos atendidos por personal de salud (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

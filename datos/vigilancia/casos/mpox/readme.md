@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Mpox (viruela símica)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2022-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/mpox/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "otra transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/mpox/datapackage.json"
+    title: "Data Package de Mpox (viruela símica)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Mpox (viruela símica)"
+  coverage:
+    temporal:
+      start: "2022-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/mpox/datapackage.json
+      sha256: d80b1d7b577a9f9a385f20b8560797aec51c330fed7faf4af97ebb5bbf93802a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/mpox/datapackage.json
+      sha256: d80b1d7b577a9f9a385f20b8560797aec51c330fed7faf4af97ebb5bbf93802a
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/mpox/datos.parquet
+      sha256: 734c2ff3705679a09d7bcf12bd669f37e259483723b91a69322583646adf553b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 8105
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Mpox (viruela símica)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2022-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2022-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -95,3 +143,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Viruela Símica | 6.0.1 (2022) | B04 |
 | 2024 | 302a | Mpox (Viruela Símica) | 7.0.1 (2026) | B04 |
 | 2025 | 302a | 26. Mpox (Viruela Símica) | 7.0.1 (2026) | B04 |
+
+[^datapackage]: Data Package de Mpox (viruela símica) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

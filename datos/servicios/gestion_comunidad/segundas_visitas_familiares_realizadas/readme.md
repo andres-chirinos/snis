@@ -1,24 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Segundas visitas familiares realizadas"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/datapackage.json"
+    title: "Data Package de Segundas visitas familiares realizadas"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Segundas visitas familiares realizadas"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/datapackage.json
+      sha256: 47d6220900abf72b5d27709b2d1043ae06a836b1cedf99f6bcbb0fba2fd31ac0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/datapackage.json
+      sha256: 47d6220900abf72b5d27709b2d1043ae06a836b1cedf99f6bcbb0fba2fd31ac0
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/datos.parquet
+      sha256: fcd7dd62ee37f7eb72dc473ee0e65dc41c99225ce17de16ae0ad0252aad87c4f
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 25103
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/visitas_familiares_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/primeras_visitas_familares_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/terceras_visitas_familiares/readme.md
 ---
 # Segundas visitas familiares realizadas
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -96,3 +150,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | 9.24 Nro de segundas visitas Familiares realizadas | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Segundas visitas familiares realizadas (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

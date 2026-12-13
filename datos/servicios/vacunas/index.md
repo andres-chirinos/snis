@@ -1,0 +1,34 @@
+# Vacunas
+
+* [Vacuna Antiamarílica (2001-2014)](antiamarilica_2001_2014/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.
+* [Vacuna Antiamarílica (2015-2025)](antiamarilica_2015_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+* [Vacuna Antineumocócica (2010)](antineumococica_2010/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010. Fuente: SNIS, formularios 301.
+* [Vacuna Antineumocócica (2011-2025)](antineumococica_2011_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna Antipoliomielítica (2001-2003)](antipoliomielitica_2001_2003/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.
+* [Vacuna Antipoliomielítica (2004-2009)](antipoliomielitica_2004_2009/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2009. Fuente: SNIS, formularios 301.
+* [Vacuna Antipoliomielítica (2010-2025)](antipoliomielitica_2010_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna Antirrotavírica (2008-2009)](antirrotavirica_2008_2009/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.
+* [Vacuna Antirrotavírica (2010-2025)](antirrotavirica_2010_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna BCG](bcg/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna COVID-19 (2021)](covid_19_2021/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021. Fuente: SNIS, formularios 301a.
+* [Vacuna COVID-19 (2022)](covid_19_2022/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2022. Fuente: SNIS, formularios 301a.
+* [Vacuna COVID-19 (2023)](covid_19_2023/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2023. Fuente: SNIS, formularios 301a.
+* [Vacuna COVID-19 (2024-2025)](covid_19_2024_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+* [Vacuna DPT (2001-2007)](dpt_2001_2007/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301.
+* [Vacuna DPT (2010-2014)](dpt_2010_2014/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.
+* [Vacuna dT (difteria y tétanos) (2001-2003)](dt_2001_2003/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.
+* [Vacuna dT (difteria y tétanos) (2004-2007)](dt_2004_2007/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 301.
+* [Vacuna dT (difteria y tétanos) (2008-2025)](dt_2008_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2025. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna Hepatitis B (2010-2014)](hepatitis_b_2010_2014/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.
+* [Vacuna Hepatitis B (2015-2020)](hepatitis_b_2015_2020/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a.
+* [Vacuna Hepatitis B (2021-2025)](hepatitis_b_2021_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.
+* [Vacuna Influenza estacional (2015-2023)](influenza_estacional_2015_2023/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a.
+* [Vacuna Influenza estacional (2024-2025)](influenza_estacional_2024_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+* [Vacuna Pentavalente (2001-2014)](pentavalente_2001_2014/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.
+* [Vacuna Pentavalente (2015-2025)](pentavalente_2015_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+* [Vacuna SR (sarampión y rubéola)](sr/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007, 2021-2025. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna SRP (sarampión, rubéola y parotiditis) (2001-2009)](srp_2001_2009/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2009. Fuente: SNIS, formularios 301.
+* [Vacuna SRP (sarampión, rubéola y parotiditis) (2010-2017)](srp_2010_2017/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2017. Fuente: SNIS, formularios 301, 301a.
+* [Vacuna SRP (sarampión, rubéola y parotiditis) (2018-2025)](srp_2018_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2025. Fuente: SNIS, formularios 301a.
+* [Vacuna VPH (virus del papiloma humano) (2018-2023)](vph_2018_2023/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2018-2023. Fuente: SNIS, formularios 301a.
+* [Vacuna VPH (virus del papiloma humano) (2024-2025)](vph_2024_2025/readme.md) - Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.

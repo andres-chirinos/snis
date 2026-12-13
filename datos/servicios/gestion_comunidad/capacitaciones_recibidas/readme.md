@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Capacitaciones recibidas"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/gestion_comunidad/capacitaciones_recibidas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/capacitaciones_recibidas/datapackage.json"
+    title: "Data Package de Capacitaciones recibidas"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Capacitaciones recibidas"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/capacitaciones_recibidas/datapackage.json
+      sha256: 5120401ede77c4aea61eea5d0992547aa413b0e3a979de536398054a30f8acf9
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/capacitaciones_recibidas/datapackage.json
+      sha256: 5120401ede77c4aea61eea5d0992547aa413b0e3a979de536398054a30f8acf9
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/capacitaciones_recibidas/datos.parquet
+      sha256: fad5ecdd0513a4b91e4518798eeab1d83107b75bd0bc46d04cf9b660c1eb0c50
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 20756
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Capacitaciones recibidas
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -73,3 +118,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2003 | 301 | Capacitaciones recibidas |  |
+
+[^datapackage]: Data Package de Capacitaciones recibidas (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx).

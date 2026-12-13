@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datos.parquet",
+      "contract_ref": "datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

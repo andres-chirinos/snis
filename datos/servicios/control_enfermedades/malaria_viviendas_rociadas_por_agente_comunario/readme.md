@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: viviendas rociadas por agente comunario"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_viviendas_rociadas_por_agente_comunario/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_viviendas_rociadas_por_agente_comunario/datapackage.json"
+    title: "Data Package de Malaria: viviendas rociadas por agente comunario"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: viviendas rociadas por agente comunario"
+  coverage:
+    temporal:
+      start: "2005-01-01"
+      end: "2006-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_viviendas_rociadas_por_agente_comunario/datapackage.json
+      sha256: a4dae67cba27789c79a9edbc202fcc29b56c5147de01b61a647559f646bbe08b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_viviendas_rociadas_por_agente_comunario/datapackage.json
+      sha256: a4dae67cba27789c79a9edbc202fcc29b56c5147de01b61a647559f646bbe08b
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_viviendas_rociadas_por_agente_comunario/datos.parquet
+      sha256: d15a8d18b0447c53b51300673ea7fa9c32f1805657e12f28bba58b4571337ac0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2154
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_viviendas_rociadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_viviendas_rociadas_por_personal_de_salud/readme.md
 ---
 # Malaria: viviendas rociadas por agente comunario
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -94,3 +143,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2005-2006 | 301 | Viviendas rociadas por agente comunario |  |
+
+[^datapackage]: Data Package de Malaria: viviendas rociadas por agente comunario (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

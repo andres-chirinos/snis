@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/reuniones_realizadas_con_comites_loc_de_salud_consejo_mun_de/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/reuniones_realizadas_con_comites_loc_de_salud_consejo_mun_de/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/reuniones_realizadas_con_comites_loc_de_salud_consejo_mun_de/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

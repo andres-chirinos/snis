@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "RN con malformación congénita"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/rn_con_malformacion_congenita/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/rn_con_malformacion_congenita/datapackage.json"
+    title: "Data Package de RN con malformación congénita"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "RN con malformación congénita"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/rn_con_malformacion_congenita/datapackage.json
+      sha256: a6c2e9f27c499d71efd0ff729e1946ec5c6227c2e0fdccf14c2129b550020d9a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/rn_con_malformacion_congenita/datapackage.json
+      sha256: a6c2e9f27c499d71efd0ff729e1946ec5c6227c2e0fdccf14c2129b550020d9a
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/rn_con_malformacion_congenita/datos.parquet
+      sha256: 69ca73f8cddfa6b9d61eee00b5d4c3fff603ee6333171efa95f03448e8af4bde
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 17641
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # RN con malformación congénita
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -94,3 +142,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | RN con malformación congénita | 6.0.0 (2021) |
 | 2022-2023 | 301a | RN con malformación congénita | 6.0.1 (2022) |
 | 2024-2025 | 301a | 16. RN con malformación congénita | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de RN con malformación congénita (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

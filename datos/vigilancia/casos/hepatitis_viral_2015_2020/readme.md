@@ -1,25 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Hepatitis viral (2015-2020)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/hepatitis_viral_2015_2020/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2020_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/hepatitis_viral_2015_2020/datapackage.json"
+    title: "Data Package de Hepatitis viral (2015-2020)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2020_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Hepatitis viral (2015-2020)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2020-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/hepatitis_viral_2015_2020/datapackage.json
+      sha256: 1442308f1f222d3e1c25eb0d2cfadf2224827b418bef5b0c85da01827b1c206e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/hepatitis_viral_2015_2020/datapackage.json
+      sha256: 1442308f1f222d3e1c25eb0d2cfadf2224827b418bef5b0c85da01827b1c206e
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/hepatitis_viral_2015_2020/datos.parquet
+      sha256: fb98f67969bb4b469c516b95e04b718d645d6de7df09993bfced2c2164dbe94a
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 75677
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hepatitis_viral_2001_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hepatitis_viral_2021_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hepatitis_viral_2024_2025/readme.md
 ---
 # Hepatitis viral (2015-2020)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -126,3 +180,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2017 | 302a | Hepatitis viral A*; Hepatitis viral B o C* | 4.0.0 (2018) | B15 B16 B17 B18 |
 | 2018 | 302a | Hepatitis viral A*; Hepatitis viral B o C* | 4.0.1 (2018) | B15 B16 B17 B18 |
 | 2019-2020 | 302a | Hepatitis viral A*; Hepatitis viral B o C* | 5.0.1 (2020) | B15 B16 B17 B18 |
+
+[^datapackage]: Data Package de Hepatitis viral (2015-2020) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2020_302a.aspx).

@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Enfermedad renal crónica por estadio (2024-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/enfermedad_renal_cronica_2024_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "enfermedad no transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/enfermedad_renal_cronica_2024_2025/datapackage.json"
+    title: "Data Package de Enfermedad renal crónica por estadio (2024-2025)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Enfermedad renal crónica por estadio (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/enfermedad_renal_cronica_2024_2025/datapackage.json
+      sha256: 3ff406c50e767722735c86abd39759ec2ac01e43826ba2e794f8b5bebea3e4cf
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/enfermedad_renal_cronica_2024_2025/datapackage.json
+      sha256: 3ff406c50e767722735c86abd39759ec2ac01e43826ba2e794f8b5bebea3e4cf
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/enfermedad_renal_cronica_2024_2025/datos.parquet
+      sha256: d1992b08a33ef558db023525576de61c3b8d2040ebb588c51d0063018dba8a64
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 33119
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/enfermedad_renal_cronica_2015_2023/readme.md
 ---
 # Enfermedad renal crónica por estadio (2024-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -126,3 +176,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302b | Enfermedad Renal Cronica; Enfermedad Renal Grado 3b; Enfermedad Renal Grado 4; Enfermedad Renal Grado 5 | 7.0.1 (2026) | N18 |
+
+[^datapackage]: Data Package de Enfermedad renal crónica por estadio (2024-2025) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

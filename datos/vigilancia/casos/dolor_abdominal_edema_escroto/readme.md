@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Dolor abdominal o edema de escroto"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/dolor_abdominal_edema_escroto/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "transmisión sexual"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2010.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/dolor_abdominal_edema_escroto/datapackage.json"
+    title: "Data Package de Dolor abdominal o edema de escroto"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2010.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Dolor abdominal o edema de escroto"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2010-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/dolor_abdominal_edema_escroto/datapackage.json
+      sha256: 597c42ac7381e8bea6acfd67639fc76281fbe8572d06b7b2976c05ff86e761a8
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/dolor_abdominal_edema_escroto/datapackage.json
+      sha256: 597c42ac7381e8bea6acfd67639fc76281fbe8572d06b7b2976c05ff86e761a8
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/dolor_abdominal_edema_escroto/datos.parquet
+      sha256: 60f05a53c0203a8aafa69a09cf7375c9f0fdf1eb375cce244e961611487de42a
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5953
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Dolor abdominal o edema de escroto
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -87,3 +132,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2010 | 302 | Dolor Abdominal/ Edema de escroto |  |
+
+[^datapackage]: Data Package de Dolor abdominal o edema de escroto (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2010.aspx).

@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Seciones de fisioterapia realizadas en c.e"
 description: "Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/diagnostico_tratamiento/seciones_de_fisioterapia_realizadas_en_c_e/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "diagnostico_tratamiento"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/diagnostico_tratamiento/seciones_de_fisioterapia_realizadas_en_c_e/datapackage.json"
+    title: "Data Package de Seciones de fisioterapia realizadas en c.e"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Seciones de fisioterapia realizadas en c.e"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/diagnostico_tratamiento/seciones_de_fisioterapia_realizadas_en_c_e/datapackage.json
+      sha256: 543dd84f7ca593fb0f43cb11ae37ac0889eb9319af74c87cbc66c412028cd2f0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/diagnostico_tratamiento/seciones_de_fisioterapia_realizadas_en_c_e/datapackage.json
+      sha256: 543dd84f7ca593fb0f43cb11ae37ac0889eb9319af74c87cbc66c412028cd2f0
+      format: parquet
+  distributions:
+    - path: /datos/servicios/diagnostico_tratamiento/seciones_de_fisioterapia_realizadas_en_c_e/datos.parquet
+      sha256: 114ca9c401e41c978eeb64490182a4525222392d227a6d8cd76a2fe0adbb10b4
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 8765
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/diagnostico_tratamiento/sesiones_de_fisioterapia_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/diagnostico_tratamiento/sesiones_de_fisioterapia_realizadas_en_internacion/readme.md
 ---
 # Seciones de fisioterapia realizadas en c.e
 
-Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -100,3 +149,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301b | N° de Seciones de Fisioterapia realizadas en C.E. |  |
+
+[^datapackage]: Data Package de Seciones de fisioterapia realizadas en c.e (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

@@ -1,13 +1,17 @@
 ---
-type: documentation
+type: Reference
 title: "Reglas de SOAPS (2013-2026)"
 description: "Información de producción de servicios y vigilancia epidemiológica extraída de los instaladores de SOAPS (versiones 1.0.4 a 7.0.1)."
-status: active
+status: stable
 tags:
   - snis
   - soaps
   - cie10
   - reglas
+  - "TLP:CLEAR"
+generated:
+  by: "antigravity/odkn-v0.4"
+  at: "2026-12-13T01:25:00Z"
 ---
 
 **Información de producción de servicios y de vigilancia epidemiológica embedida en los instaladores del Software de Atención Primaria en Salud (SOAPS) que extraemos y organizamos** para interpretar mejor las estadísticas en los formularios 301, 301a y 301b (producción de servicios) y 302, 302a y 302b (vigilancia epidemiológica). Usamos las 10 versiones de SOAPS publicadas por el SNIS entre 2013 y 2026, de la 1.0.4 a la 7.0.1. Con ellas describimos casi todas las variables de vigilancia epidemiológica de 2010 a 2025 y parte de las de 2001 a 2009, y casi todas las variables de producción de servicios del primer nivel (301 y 301a) de 2010 a 2025 y parte de las de 2008 y 2009.

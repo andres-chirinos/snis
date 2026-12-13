@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Defunciones en emergencias a partir de las 48 hrs"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/consultas/defunciones_en_emergencias_a_partir_de_las_48_hrs/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "consultas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/consultas/defunciones_en_emergencias_a_partir_de_las_48_hrs/datapackage.json"
+    title: "Data Package de Defunciones en emergencias a partir de las 48 hrs"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Defunciones en emergencias a partir de las 48 hrs"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/consultas/defunciones_en_emergencias_a_partir_de_las_48_hrs/datapackage.json
+      sha256: adca6d1631e372bab035d990e6cce4e0eed9efa3f6897d811dd975437eeb4d55
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/consultas/defunciones_en_emergencias_a_partir_de_las_48_hrs/datapackage.json
+      sha256: adca6d1631e372bab035d990e6cce4e0eed9efa3f6897d811dd975437eeb4d55
+      format: parquet
+  distributions:
+    - path: /datos/servicios/consultas/defunciones_en_emergencias_a_partir_de_las_48_hrs/datos.parquet
+      sha256: 20b00670d540774da8c5f90aa38a8b577ff8a6ff469e9d203c666b9020e4718b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5378
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Defunciones en emergencias a partir de las 48 hrs
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -87,3 +132,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301b | Defunciones en emergencias A partir de las 48 hrs. |  |
+
+[^datapackage]: Data Package de Defunciones en emergencias a partir de las 48 hrs (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

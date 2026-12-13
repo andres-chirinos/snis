@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/auditorias_programadas_en_aplicacion_de_la_norma_tecnica/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/auditorias_programadas_en_aplicacion_de_la_norma_tecnica/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/auditorias_programadas_en_aplicacion_de_la_norma_tecnica/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

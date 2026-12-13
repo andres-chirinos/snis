@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Interrupciones legales del embarazo (2024-2025)"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/interrupcion_legal_embarazo_2024_2025/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/interrupcion_legal_embarazo_2024_2025/datapackage.json"
+    title: "Data Package de Interrupciones legales del embarazo (2024-2025)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Interrupciones legales del embarazo (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/interrupcion_legal_embarazo_2024_2025/datapackage.json
+      sha256: 850b8f50c9b19a8b5bb787eec3145784644cdc4e292c4813d086847f557959ff
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/interrupcion_legal_embarazo_2024_2025/datapackage.json
+      sha256: 850b8f50c9b19a8b5bb787eec3145784644cdc4e292c4813d086847f557959ff
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/interrupcion_legal_embarazo_2024_2025/datos.parquet
+      sha256: 868c1eff5aa5fe17a5308928e381e98947d8abb4db17fdd2146cf34ab3764444
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 7493
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/salud_materna_neonatal/interrupcion_legal_embarazo_2021_2023/readme.md
 ---
 # Interrupciones legales del embarazo (2024-2025)
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -120,3 +170,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | ILE en el 1er trimestre de embarazo causal Malformacion Congenita incompatible con la vida; ILE en el 1er trimestre del embarazo por causal Riesgo de Salud de la madre; ILE en el 1er trimestre del embarazo por causal Violencia Sexual; ILE en el 2do trimestre de embarazo causal Malformacion Congenita incompatible con la vida; ILE en el 2do trimestre del embarazo por causal Riesgo de Salud de la madre; ILE en el 2do trimestre del embarazo por causal Violencia Sexual; ILE en el 3er trimestre de embarazo causal Malformacion Congenita incompatible con la vida; ILE en el 3er trimestre del embarazo por causal Riesgo de Salud de la madre; ILE en el 3er trimestre del embarazo por causal Violencia Sexual | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Interrupciones legales del embarazo (2024-2025) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

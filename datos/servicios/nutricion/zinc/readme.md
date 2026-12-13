@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Personas que recibieron zinc"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/nutricion/zinc/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "nutricion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/nutricion/zinc/datapackage.json"
+    title: "Data Package de Personas que recibieron zinc"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Personas que recibieron zinc"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/nutricion/zinc/datapackage.json
+      sha256: 862c51521a3359653a2fe155446123ec2a65fd271b4a51abd3844b4abdbb3a34
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/nutricion/zinc/datapackage.json
+      sha256: 862c51521a3359653a2fe155446123ec2a65fd271b4a51abd3844b4abdbb3a34
+      format: parquet
+  distributions:
+    - path: /datos/servicios/nutricion/zinc/datos.parquet
+      sha256: 60711977b0a4ed2087695ba961a8f21cd59e99577aee98e3012d61db56b0f5d1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 124796
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Personas que recibieron zinc
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -102,3 +150,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Niñas(os) de 1 año con dosis completas de zinc (Talla Baja); Niñas(os) menores de 1 año con dosis completas de zinc (Talla Baja) | 6.0.0 (2021) |
 | 2022-2023 | 301a | Niñas(os) de 1 año con dosis completas de zinc (Talla Baja); Niñas(os) menores de 1 año con dosis completas de zinc (Talla Baja) | 6.0.1 (2022) |
 | 2024-2025 | 301a | Niñas(os) de 1 año con dosis completas de zinc (Talla Baja); Niñas(os) menores de 1 año con dosis completas de zinc (Talla Baja) | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Personas que recibieron zinc (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

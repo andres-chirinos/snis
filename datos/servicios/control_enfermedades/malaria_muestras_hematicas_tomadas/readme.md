@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: muestras hemáticas tomadas"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2014. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_muestras_hematicas_tomadas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_muestras_hematicas_tomadas/datapackage.json"
+    title: "Data Package de Malaria: muestras hemáticas tomadas"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: muestras hemáticas tomadas"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_muestras_hematicas_tomadas/datapackage.json
+      sha256: 2b90c04fbfb00e1ab862ed55462d451a92e009bd14c37f37ba61762aad48ef4a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_muestras_hematicas_tomadas/datapackage.json
+      sha256: 2b90c04fbfb00e1ab862ed55462d451a92e009bd14c37f37ba61762aad48ef4a
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_muestras_hematicas_tomadas/datos.parquet
+      sha256: bf1fb3c26c929f9d5347801a6dd665aac68f807060a0131995cf3b1d81cc9850
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 30742
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_muestras_tomadas_por_agente_comunario/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_muestras_tomadas_por_personal_de_salud/readme.md
 ---
 # Malaria: muestras hemáticas tomadas
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2014. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2014. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -120,3 +172,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Malaria: muestras hemáticas tomadas (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).

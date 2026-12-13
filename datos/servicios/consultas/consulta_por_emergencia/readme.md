@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Consulta por emergencia"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/consultas/consulta_por_emergencia/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "consultas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/consultas/consulta_por_emergencia/datapackage.json"
+    title: "Data Package de Consulta por emergencia"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Consulta por emergencia"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/consultas/consulta_por_emergencia/datapackage.json
+      sha256: d280a6c42a4893a58e0f42d2c6c5439ae2fb07f3a8b387b8f23d0e276a6ebe57
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/consultas/consulta_por_emergencia/datapackage.json
+      sha256: d280a6c42a4893a58e0f42d2c6c5439ae2fb07f3a8b387b8f23d0e276a6ebe57
+      format: parquet
+  distributions:
+    - path: /datos/servicios/consultas/consulta_por_emergencia/datos.parquet
+      sha256: 304b3e9ada44eae9e3ebb37c3b57ce4582ec0c7ea1b93ba1a89f30e2354ede54
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 467653
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Consulta por emergencia
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -103,3 +148,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2015-2023 | 301b | 1 a 4 años; 10 a 14 años; 15 a 19 años; 20 a 39 años; 40 a 49 años; 5 a 9 años; 50 a 59 años; 6 meses a menor de 1 año; 60 y más; Menor de 6 meses |  |
 | 2024-2025 | 301b | Consulta por Emergencia |  |
+
+[^datapackage]: Data Package de Consulta por emergencia (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

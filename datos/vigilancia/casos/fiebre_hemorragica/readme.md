@@ -1,26 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Fiebre hemorrágica"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2003-2014, 2016-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/fiebre_hemorragica/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "zoonosis"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/fiebre_hemorragica/datapackage.json"
+    title: "Data Package de Fiebre hemorrágica"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Fiebre hemorrágica"
+  coverage:
+    temporal:
+      start: "2003-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/fiebre_hemorragica/datapackage.json
+      sha256: 1a541cb3cee72e3c797d4def24968c84e6e88b8e9085d389fb4c393fb46d08ba
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/fiebre_hemorragica/datapackage.json
+      sha256: 1a541cb3cee72e3c797d4def24968c84e6e88b8e9085d389fb4c393fb46d08ba
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/fiebre_hemorragica/datos.parquet
+      sha256: 7561d06b0c81e068c82ca28f87dcc8a94d513c2f5db3f38e65272c6797ae2a5b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 6427
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/fiebre_hemorragica_seccion_otras_infecciones/readme.md
 ---
 # Fiebre hemorrágica
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2003-2014, 2016-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2003-2014, 2016-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -150,3 +202,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Fiebre Hemorrágica | 6.0.1 (2022) | A96 |
 | 2024 | 302a | Fiebre Hemorrágica | 7.0.1 (2026) | A96 |
 | 2025 | 302a | 07. Fiebre Hemorrágica | 7.0.1 (2026) | A96 |
+
+[^datapackage]: Data Package de Fiebre hemorrágica (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

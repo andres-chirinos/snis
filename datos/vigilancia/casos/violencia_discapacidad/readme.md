@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Violencia en la persona con discapacidad"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/violencia_discapacidad/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/violencia_discapacidad/datapackage.json"
+    title: "Data Package de Violencia en la persona con discapacidad"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Violencia en la persona con discapacidad"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/violencia_discapacidad/datapackage.json
+      sha256: f335e5949f1f837d4c3fd908be7c8a06b50358ca9d70cc1e1e201bb4434323b7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/violencia_discapacidad/datapackage.json
+      sha256: f335e5949f1f837d4c3fd908be7c8a06b50358ca9d70cc1e1e201bb4434323b7
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/violencia_discapacidad/datos.parquet
+      sha256: 303a7b2fc710a1664119392631e00b7d551ce924518c7767c6bd0a358c9d6195
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 3005
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Violencia en la persona con discapacidad
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -90,3 +138,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | 7. Violencia en la persona con discapacidad (familiar y/o en otros contextos) | 7.0.1 (2026) | Y08 |
 | 2025 | 302a | 07. Violencia en la persona con discapacidad (familiar y/o en otros contextos) | 7.0.1 (2026) | Y08 |
+
+[^datapackage]: Data Package de Violencia en la persona con discapacidad (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

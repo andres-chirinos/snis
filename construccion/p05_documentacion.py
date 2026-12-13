@@ -1,18 +1,22 @@
-"""Paso 5. Documenta los datasets: datapackage.json y readme.md de cada uno, el catálogo
-datos/README.md y la documentación de referencias/municipios.
+"""Paso 5. Documenta los datasets conforme a OKF v0.3 y ODKN v0.4: datapackage.json y readme.md
+de cada dataset, el catálogo datos/README.md, referencias/municipios, artefactos .odkn/ de capa 2
+y capa 3, la jerarquía de index.md y llms.txt.
 
 Cada hecho se calcula una vez, desde los datos publicados y los pasos anteriores, y se escribe en
-el datapackage, el readme y el catálogo. Nada se escribe a mano: ejecutar este paso otra vez
-después de reconstruir los datos actualiza toda la documentación.
+el datapackage, el readme, el catálogo y los descriptores ODKN. Nada se escribe a mano: ejecutar
+este paso otra vez después de reconstruir los datos actualiza toda la documentación.
 """
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pandas as pd
 
@@ -71,6 +75,50 @@ TITULOS = {
 DOMINIOS = {"vigilancia": ("Vigilancia epidemiológica", "formularios 302, 302a y 302b"),
             "servicios": ("Producción de servicios", "formularios 301, 301a y 301b")}
 SEMANALES = ("302", "302a")
+ODKN_BASE_URI = "https://github.com/andres-chirinos/snis/"
+SNIS_PUBLISHER_NAME = "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+SNIS_PUBLISHER_REF = "https://snis.minsalud.gob.bo/"
+ODRL_SNIS_REL_PATH = ".odkn/policy/snis-open-data.odrl.jsonld"
+ODRL_SNIS_OFFER = {
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        {
+            "dpv": "https://w3id.org/dpv#",
+        },
+    ],
+    "@type": "Offer",
+    "uid": f"{ODKN_BASE_URI}policies/snis-open-data-l0",
+    "target": ODKN_BASE_URI,
+    "assigner": SNIS_PUBLISHER_REF,
+    "permission": [
+        {
+            "action": "read",
+            "duty": [
+                {
+                    "action": "attribute",
+                    "attributedParty": SNIS_PUBLISHER_REF,
+                }
+            ],
+        },
+        {
+            "action": "use",
+            "duty": [
+                {
+                    "action": "attribute",
+                    "attributedParty": SNIS_PUBLISHER_REF,
+                }
+            ],
+        },
+        {
+            "action": "aggregate",
+        },
+    ],
+    "prohibition": [
+        {
+            "action": "dpv:ReIdentification",
+        }
+    ],
+}
 
 
 def comillas(texto: str) -> str:
@@ -83,35 +131,244 @@ def yaml_str(texto: str) -> str:
     return json.dumps(comillas(texto), ensure_ascii=False)
 
 
-def okf_frontmatter_dataset(h: dict, resumen_texto: str, fuentes: list[str]) -> list[str]:
-    """Genera el bloque YAML frontmatter OKF v0.2 para un dataset."""
-    tags = [h["dominio"], h["clasificacion"]]
-    if h.get("tema"):
-        tags.append(h["tema"])
+def escribir_texto(ruta: Path, texto: str) -> None:
+    """Escribe un archivo de texto en UTF-8 con saltos de línea LF."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(texto.replace("\r\n", "\n").replace("\r", "\n"), encoding="utf-8", newline="\n")
+
+
+def ahora_utc() -> str:
+    """Devuelve la marca de tiempo UTC actual en formato RFC 3339 (Z)."""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_archivo(ruta: Path) -> str:
+    """Calcula el resumen SHA-256 hexadecimal en minúsculas de un archivo."""
+    h = hashlib.sha256()
+    with ruta.open("rb") as f:
+        for bloque in iter(lambda: f.read(65536), b""):
+            h.update(bloque)
+    return h.hexdigest()
+
+
+def slug_fuente(formulario: str) -> str:
+    """Normaliza un código o título de formulario a un slug válido para IDs de fuente OKF."""
+    m = re.search(r"formulario\s+([a-zA-Z0-9._-]+)", formulario, flags=re.IGNORECASE)
+    base = m.group(1) if m else formulario
+    slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
+    return slug or "fuente"
+
+
+def construir_fuentes_dataset(
+    dominio: str,
+    clasificacion: str,
+    dataset: str,
+    nombre: str,
+    paquete: dict,
+) -> list[dict[str, str]]:
+    """Construye la lista estructurada de fuentes OKF v0.3 para un dataset."""
+    fuentes: list[dict[str, str]] = [
+        {
+            "id": "datapackage",
+            "resource": f"/datos/{dominio}/{clasificacion}/{dataset}/datapackage.json",
+            "title": f"Data Package de {comillas(nombre)}",
+        }
+    ]
+    ids_vistos = {"datapackage"}
+    urls_vistas: set[str] = set()
+    for idx, src in enumerate(paquete.get("sources") or [], start=1):
+        url = (src.get("path") or "").strip()
+        if not url.startswith("http") or url in urls_vistas:
+            continue
+        urls_vistas.add(url)
+        titulo_src = comillas((src.get("title") or "").strip())
+        base_id = f"snis-form-{slug_fuente(titulo_src or str(idx))}"
+        sid, sufijo = base_id, 2
+        while sid in ids_vistos:
+            sid = f"{base_id}-{sufijo}"
+            sufijo += 1
+        ids_vistos.add(sid)
+        fuentes.append(
+            {
+                "id": sid,
+                "resource": url,
+                "title": titulo_src or f"SNIS, formulario {slug_fuente(base_id)}",
+            }
+        )
+    return fuentes
+
+
+def definiciones_notas(fuentes: list[dict[str, str]]) -> list[str]:
+    """Genera las definiciones Markdown de notas al pie correspondientes a sources[]."""
+    lineas = []
+    for f in fuentes:
+        if f["id"] == "datapackage":
+            lineas.append(f"[^{f['id']}]: {f['title']} (`datapackage.json`).")
+        elif f["resource"].startswith("http"):
+            lineas.append(f"[^{f['id']}]: {f['title']} ({f['resource']}).")
+        else:
+            lineas.append(f"[^{f['id']}]: {f['title']} (`{f['resource']}`).")
+    return lineas
+
+
+def titulo_llms(nombre: str, gestiones: str) -> str:
+    """Devuelve el título para llms.txt evitando duplicar el sufijo ({gestiones})."""
+    sufijo = f"({gestiones})"
+    return nombre if nombre.rstrip().endswith(sufijo) else f"{nombre} {sufijo}"
+
+
+def acceso_tabular(concept_id: str, dist_rel: str, contract_rel: str, byte_size: int) -> dict:
+    """Construye un descriptor de acceso ODKN Layer 2 (tabular-descriptor)."""
+    return {
+        "schema_version": "0.3",
+        "concept_id": concept_id,
+        "resources": [
+            {
+                "id": "datos-parquet-l0",
+                "access_kind": "tabular-descriptor",
+                "distribution_ref": dist_rel.lstrip("/"),
+                "contract_ref": contract_rel.lstrip("/"),
+                "connector_id": "duckdb-tabular",
+                "max_bytes_hint": max(int(byte_size), 1048576),
+            }
+        ],
+    }
+
+
+def politica_l0(concept_id: str, odrl_sha256: str) -> dict:
+    """Construye una pista de gobernanza ODKN Layer 3 para datos abiertos L0."""
+    return {
+        "schema_version": "0.3",
+        "concept_id": concept_id,
+        "authoritative": False,
+        "access_tier_hint": "L0",
+        "client_guardrails": {
+            "allow_external_llm_context": True,
+            "has_personal_data": False,
+        },
+        "odrl_policy_ref": {
+            "path": ODRL_SNIS_REL_PATH,
+            "sha256": odrl_sha256,
+        },
+    }
+
+
+def okf_frontmatter_dataset(
+    h: dict,
+    resumen_texto: str,
+    paquete: dict,
+    dp_sha256: str,
+    parquet_sha256: str,
+    parquet_bytes: int,
+    fuentes: list[dict[str, str]],
+    generado_en: str | None = None,
+    datos_dir: Path = DATOS,
+) -> list[str]:
+    """Genera el bloque YAML frontmatter OKF v0.3 + ODKN v0.4 para un dataset."""
+    dom, clas, ds = h["dominio"], h["clasificacion"], h["dataset"]
+    base = f"/datos/{dom}/{clas}/{ds}"
+    generado_en = generado_en or ahora_utc()
+    tags = list(dict.fromkeys(t for t in (dom, clas, h.get("tema"), "TLP:CLEAR") if t))
+    gestiones = h["gestiones"]
+    accrual = {"semanal": "P1W", "mensual": "P1M"}.get(h["periodicidad"])
+    snis = paquete.get("snis") or {}
+    tiene_soaps = any((p.get("soaps") or "").strip() for p in (snis.get("procedencia") or []))
+
+    propio = f"{dom}/{clas}/{ds}"
+    relacionados_unicos: list[str] = []
+    for grupo in snis.get("relacionados") or []:
+        for rel in grupo.get("datasets") or []:
+            if rel != propio and rel not in relacionados_unicos:
+                if (datos_dir / rel / "datos.parquet").exists() or (datos_dir / rel / "readme.md").exists():
+                    relacionados_unicos.append(rel)
+
     lineas = [
         "---",
-        "type: dataset",
+        "type: Dataset",
         f"title: {yaml_str(h['nombre'])}",
         f"description: {yaml_str(resumen_texto)}",
-        "status: active",
+        f"resource: {yaml_str(f'{base}/datos.parquet')}",
+        "status: stable",
         "tags:",
         *[f"  - {yaml_str(t)}" for t in tags],
-        "skos:",
-        "  - http://www.wikidata.org/entity/Q12147",
-        "contracts:",
-        "  - type: frictionless",
-        "    path: datapackage.json",
     ]
     if fuentes:
         lineas.append("sources:")
-        lineas.extend(f"  - {yaml_str(f)}" for f in fuentes)
+        for f in fuentes:
+            lineas += [
+                f"  - id: {yaml_str(f['id'])}",
+                f"    resource: {yaml_str(f['resource'])}",
+                f"    title: {yaml_str(f['title'])}",
+            ]
     lineas += [
         "generated:",
         '  by: "process:construccion/p05_documentacion.py"',
+        f"  at: {yaml_str(generado_en)}",
+        "x-odkn:",
+        "  labels:",
+        "    pref_label:",
+        f"      es: {yaml_str(h['nombre'])}",
+        "  coverage:",
+        "    temporal:",
+        f'      start: "{min(gestiones)}-01-01"',
+        f'      end: "{max(gestiones)}-12-31"',
+    ]
+    if accrual:
+        lineas.append(f'      accrual_periodicity: "{accrual}"')
+    lineas += [
+        "  metadata:",
+        "    - standard: datapackage/2.0",
+        f"      path: {base}/datapackage.json",
+        f'      sha256: "{dp_sha256}"',
+        "      publisher:",
+        f"        name: {yaml_str(SNIS_PUBLISHER_NAME)}",
+        f"        ref: {yaml_str(SNIS_PUBLISHER_REF)}",
+        "  contracts:",
+        "    - standard: tableschema/datapackage",
+        f"      path: {base}/datapackage.json",
+        f'      sha256: "{dp_sha256}"',
+        "      format: parquet",
+        "  distributions:",
+        f"    - path: {base}/datos.parquet",
+        f'      sha256: "{parquet_sha256}"',
+        "      format: parquet",
+        "      media_type: application/vnd.apache.parquet",
+        f"      byte_size: {int(parquet_bytes)}",
+        "  lineage:",
+        "    - relation: prov:wasDerivedFrom",
+        "      path: /descarga/README.md",
+        '      title: "Descarga de tableros del SNIS"',
+        "    - relation: prov:wasGeneratedBy",
+        "      path: /construccion/README.md",
+        "      engine: duckdb",
+        "      job: construccion/p04_datasets.py",
+    ]
+    if tiene_soaps:
+        lineas += [
+            "    - relation: prov:used",
+            "      path: /contexto/sistemas/soaps/README.md",
+            '      title: "Reglas de SOAPS"',
+        ]
+    lineas += [
+        "  relations:",
+        "    - predicate: dct:spatial",
+        "      ref: wd:Q750",
+        "    - predicate: dcat:theme",
+        "      ref: wd:Q12147",
+        "    - predicate: skos:related",
+        "      path: /referencias/municipios/readme.md",
+    ]
+    for rel in relacionados_unicos:
+        lineas += [
+            "    - predicate: skos:related",
+            f"      path: /datos/{rel}/readme.md",
+        ]
+    lineas += [
         "---",
         "",
     ]
     return lineas
+
 
 
 def miles(n) -> str:
@@ -446,12 +703,25 @@ class Documentador:
             },
         }
 
-    def readme(self, h: dict, advertencias, procedencia, correcciones) -> str:
+    def readme(
+        self,
+        h: dict,
+        advertencias,
+        procedencia,
+        correcciones,
+        paquete: dict,
+        dp_path: Path,
+        parquet_path: Path,
+    ) -> str:
         v, ruta = h["valor"], f"datos/{h['dominio']}/{h['clasificacion']}/{h['dataset']}/datos.parquet"
         resumen_texto = self.resumen(h)
-        fuentes = [f"https://estadisticas.minsalud.gob.bo/Reportes_{'Vigilancia' if h['dominio'] == 'vigilancia' else 'Servicios'}/"]
-        lineas = okf_frontmatter_dataset(h, resumen_texto, fuentes)
-        lineas += [f"# {h['nombre']}", "", resumen_texto, "", "## Qué es", ""]
+        fuentes = construir_fuentes_dataset(h["dominio"], h["clasificacion"], h["dataset"], h["nombre"], paquete)
+        dp_sha256 = sha256_archivo(dp_path)
+        parquet_sha256 = sha256_archivo(parquet_path)
+        parquet_bytes = parquet_path.stat().st_size
+        lineas = okf_frontmatter_dataset(h, resumen_texto, paquete, dp_sha256, parquet_sha256, parquet_bytes, fuentes)
+        citas = "".join(f"[^{f['id']}]" for f in fuentes)
+        lineas += [f"# {h['nombre']}", "", f"{resumen_texto}{citas}", "", "## Qué es", ""]
         lineas += ["| | |", "| --- | --- |", f"| Gestiones | {rangos(h['gestiones'])} |",
                    f"| Periodicidad | {h['periodicidad']} |", f"| Municipios con registros | {h['municipios']} |",
                    f"| Desagregación | {self.desagregacion(h)} |", f"| Filas | {miles(h['filas'])} |", ""]
@@ -508,6 +778,10 @@ class Documentador:
         if correcciones:
             lineas += ["Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):", ""]
             lineas += [f"- {c}" for c in correcciones] + [""]
+        if fuentes:
+            if lineas and lineas[-1] != "":
+                lineas.append("")
+            lineas += definiciones_notas(fuentes) + [""]
         return "\n".join(lineas)
 
     def documentar(self, dominio: str, clasificacion: str, dataset: str) -> None:
@@ -516,8 +790,14 @@ class Documentador:
         ruta = DATOS / dominio / clasificacion / dataset
         paquete = self.datapackage(h, advertencias, procedencia, correcciones)
         texto = json.dumps(paquete, ensure_ascii=False, indent=2)
-        (ruta / "datapackage.json").write_text(texto.replace("«", '\\"').replace("»", '\\"') + "\n")
-        (ruta / "readme.md").write_text(comillas(self.readme(h, advertencias, procedencia, correcciones)))
+        dp_path = ruta / "datapackage.json"
+        parquet_path = ruta / "datos.parquet"
+        # Escribir datapackage.json antes de readme.md para calcular su SHA-256 exacto.
+        escribir_texto(dp_path, texto.replace("«", '\\"').replace("»", '\\"') + "\n")
+        escribir_texto(
+            ruta / "readme.md",
+            comillas(self.readme(h, advertencias, procedencia, correcciones, paquete, dp_path, parquet_path)),
+        )
         self.catalogo.append({**{k: h[k] for k in ("dominio", "clasificacion", "dataset", "nombre", "tema", "periodicidad")},
                               "gestiones": rangos(h["gestiones"]), "desagregacion": self.desagregacion(h),
                               "formularios": ", ".join(sorted(h["series"].formulario.unique())),
@@ -534,9 +814,82 @@ def main() -> None:
     catalogo.to_parquet(INTERMEDIOS / "catalogo.parquet", index=False)
     escribir_catalogo(catalogo)
     escribir_municipios(doc.con)
+    escribir_odkn_sidecars(catalogo)
     escribir_indice_okf(catalogo)
     escribir_llms_txt(catalogo)
     print(f"{len(catalogo)} datasets documentados")
+
+
+def okf_frontmatter_municipios(
+    n: int,
+    dp_sha256: str,
+    parquet_sha256: str,
+    parquet_bytes: int,
+    generado_en: str | None = None,
+) -> list[str]:
+    """Genera el bloque YAML frontmatter OKF v0.3 + ODKN v0.4 para referencias/municipios."""
+    generado_en = generado_en or ahora_utc()
+    desc_corta = f"Código y nombre de los {n} municipios del SNIS."
+    return [
+        "---",
+        "type: Classification",
+        'title: "Municipios"',
+        f"description: {yaml_str(desc_corta)}",
+        'resource: "/referencias/municipios/datos.parquet"',
+        "status: stable",
+        "tags:",
+        '  - "referencias"',
+        '  - "municipios"',
+        '  - "bolivia"',
+        '  - "TLP:CLEAR"',
+        "sources:",
+        '  - id: "datapackage"',
+        '    resource: "/referencias/municipios/datapackage.json"',
+        '    title: "Data Package de Municipios del SNIS"',
+        '  - id: "establecimientos"',
+        '    resource: "/descarga/dimensiones/establecimientos/README.md"',
+        '    title: "Padrón de establecimientos de salud (SNIS)"',
+        "generated:",
+        '  by: "process:construccion/p05_documentacion.py"',
+        f"  at: {yaml_str(generado_en)}",
+        "x-odkn:",
+        "  labels:",
+        "    pref_label:",
+        '      es: "Municipios"',
+        "  metadata:",
+        "    - standard: datapackage/2.0",
+        "      path: /referencias/municipios/datapackage.json",
+        f'      sha256: "{dp_sha256}"',
+        "      publisher:",
+        f"        name: {yaml_str(SNIS_PUBLISHER_NAME)}",
+        f"        ref: {yaml_str(SNIS_PUBLISHER_REF)}",
+        "  contracts:",
+        "    - standard: tableschema/datapackage",
+        "      path: /referencias/municipios/datapackage.json",
+        f'      sha256: "{dp_sha256}"',
+        "      format: parquet",
+        "  distributions:",
+        "    - path: /referencias/municipios/datos.parquet",
+        f'      sha256: "{parquet_sha256}"',
+        "      format: parquet",
+        "      media_type: application/vnd.apache.parquet",
+        f"      byte_size: {int(parquet_bytes)}",
+        "  lineage:",
+        "    - relation: prov:wasDerivedFrom",
+        "      path: /descarga/dimensiones/establecimientos/README.md",
+        '      title: "Padrón de establecimientos de salud (SNIS)"',
+        "    - relation: prov:wasGeneratedBy",
+        "      path: /construccion/README.md",
+        "      engine: duckdb",
+        "      job: construccion/p04_datasets.py",
+        "  relations:",
+        "    - predicate: dct:spatial",
+        "      ref: wd:Q750",
+        "    - predicate: skos:exactMatch",
+        "      ref: wd:Q151885",
+        "---",
+        "",
+    ]
 
 
 def escribir_municipios(con) -> None:
@@ -552,32 +905,19 @@ def escribir_municipios(con) -> None:
                               "mediatype": "application/vnd.apache.parquet",
                               "schema": {"fields": [{"name": c, "type": "string", "description": d} for c, d in campos],
                                          "primaryKey": ["municipio_codigo"]}}]}
-    (ruta / "datapackage.json").write_text(json.dumps(paquete, ensure_ascii=False, indent=2) + "\n")
+    dp_path = ruta / "datapackage.json"
+    parquet_path = ruta / "datos.parquet"
+    escribir_texto(dp_path, json.dumps(paquete, ensure_ascii=False, indent=2) + "\n")
+    dp_sha256 = sha256_archivo(dp_path)
+    parquet_sha256 = sha256_archivo(parquet_path)
+    parquet_bytes = parquet_path.stat().st_size
     desc_mun = (f"Código y nombre de los {n} municipios de los {departamentos} departamentos, según el padrón de "
                 "establecimientos de salud del SNIS.")
-    l = [
-        "---",
-        "type: dataset",
-        'title: "Municipios"',
-        f"description: {yaml_str(desc_mun)}",
-        "status: active",
-        "tags:",
-        '  - "referencias"',
-        '  - "municipios"',
-        '  - "bolivia"',
-        "skos:",
-        "  - http://www.wikidata.org/entity/Q151885",
-        "contracts:",
-        "  - type: frictionless",
-        "    path: datapackage.json",
-        "sources:",
-        '  - "../../descarga/dimensiones/establecimientos/"',
-        "generated:",
-        '  by: "process:construccion/p05_documentacion.py"',
-        "---",
-        "",
+    l = okf_frontmatter_municipios(n, dp_sha256, parquet_sha256, parquet_bytes)
+    l += [
         "# Municipios", "", f"{desc_mun} Sirve para unir los datasets con otras fuentes por municipio o para "
-        "completar municipios sin registros.", "", "## Cómo utilizar", "", "| Columna | Descripción |", "| --- | --- |",
+        "completar municipios sin registros.[^datapackage][^establecimientos]", "", "## Cómo utilizar", "",
+        "| Columna | Descripción |", "| --- | --- |",
     ]
     l += [f"| `{c}` | {d} |" for c, d in campos]
     l += ["", "```sql", "-- Casos de tos ferina de 2024 por provincia", "select m.provincia_codigo, sum(c.casos) as casos",
@@ -586,25 +926,76 @@ def escribir_municipios(con) -> None:
           "where c.gestion = 2024 group by all order by casos desc;", "```", "", "## De dónde viene", "",
           "Del padrón de establecimientos que acompaña a los tableros del SNIS ([`descarga/dimensiones/establecimientos`]"
           "(../../descarga/dimensiones/establecimientos/)). Cuando un municipio cambia de nombre entre gestiones, se usa el "
-          "más reciente.", ""]
-    (ruta / "readme.md").write_text("\n".join(l))
+          "más reciente.", "",
+          "[^datapackage]: Data Package de Municipios del SNIS (`datapackage.json`).",
+          "[^establecimientos]: Padrón de establecimientos de salud (SNIS) (`/descarga/dimensiones/establecimientos/README.md`).",
+          ""]
+    escribir_texto(ruta / "readme.md", "\n".join(l))
 
 
-def escribir_catalogo(catalogo: pd.DataFrame) -> None:
+def escribir_odkn_sidecars(catalogo: pd.DataFrame, raiz: Path = RAIZ) -> None:
+    """Genera los artefactos .odkn/ de capa 2 (acceso) y capa 3 (política y ODRL 2.2)."""
+    odkn_dir = raiz / ".odkn"
+    odrl_path = raiz / ODRL_SNIS_REL_PATH
+    escribir_texto(odrl_path, json.dumps(ODRL_SNIS_OFFER, ensure_ascii=False, indent=2) + "\n")
+    odrl_sha256 = sha256_archivo(odrl_path)
+
+    conceptos_datos: list[tuple[str, str, str, Path]] = []
+    for r in catalogo.sort_values(["dominio", "clasificacion", "dataset"]).itertuples():
+        base_rel = f"datos/{r.dominio}/{r.clasificacion}/{r.dataset}"
+        conceptos_datos.append((
+            f"{base_rel}/readme",
+            f"{base_rel}/datos.parquet",
+            f"{base_rel}/datapackage.json",
+            raiz / base_rel / "datos.parquet",
+        ))
+    mun_parquet = raiz / "referencias" / "municipios" / "datos.parquet"
+    if mun_parquet.exists():
+        conceptos_datos.append((
+            "referencias/municipios/readme",
+            "referencias/municipios/datos.parquet",
+            "referencias/municipios/datapackage.json",
+            mun_parquet,
+        ))
+
+    for concept_id, dist_rel, contract_rel, parquet_path in conceptos_datos:
+        byte_size = parquet_path.stat().st_size
+        access_doc = acceso_tabular(concept_id, dist_rel, contract_rel, byte_size)
+        policy_doc = politica_l0(concept_id, odrl_sha256)
+        escribir_texto(
+            odkn_dir / "access" / f"{concept_id}.access.json",
+            json.dumps(access_doc, ensure_ascii=False, indent=2) + "\n",
+        )
+        escribir_texto(
+            odkn_dir / "policy" / f"{concept_id}.policy.json",
+            json.dumps(policy_doc, ensure_ascii=False, indent=2) + "\n",
+        )
+
+
+def escribir_catalogo(catalogo: pd.DataFrame, datos_dir: Path = DATOS) -> None:
     n = len(catalogo)
+    ahora = ahora_utc()
     l = [
         "---",
-        "type: dcat:Catalog",
+        "type: Reference",
         'title: "Datos del SNIS de Bolivia"',
         f'description: "Catálogo de {n} datasets con las estadísticas del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025)."',
-        "status: active",
+        "status: stable",
         "tags:",
         '  - "snis"',
         '  - "bolivia"',
         '  - "salud"',
         '  - "catalogo"',
+        '  - "TLP:CLEAR"',
         "generated:",
         '  by: "process:construccion/p05_documentacion.py"',
+        f'  at: "{ahora}"',
+        "x-odkn:",
+        "  relations:",
+        "    - predicate: dct:spatial",
+        "      ref: wd:Q750",
+        "    - predicate: skos:related",
+        "      path: /referencias/municipios/readme.md",
         "---",
         "",
         "# Datos del SNIS de Bolivia", "",
@@ -645,81 +1036,137 @@ def escribir_catalogo(catalogo: pd.DataFrame) -> None:
           "Cada corrección se apoya en evidencia de los datos, de SOAPS o de los instructivos, y el readme de cada "
           "dataset dice cuáles se aplicaron. Lista completa:", ""]
     l += [f"- {texto}" for texto in CORRECCIONES.values()] + [""]
-    (DATOS / "README.md").write_text(comillas("\n".join(l)))
+    escribir_texto(datos_dir / "README.md", comillas("\n".join(l)))
 
 
-def escribir_indice_okf(catalogo: pd.DataFrame) -> None:
+def escribir_indice_okf(catalogo: pd.DataFrame, raiz: Path = RAIZ) -> None:
+    """Genera el index.md raíz (OKF v0.3 + ODKN v0.4) y los index.md de subdirectorios sin frontmatter."""
     n = len(catalogo)
-    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    n_vig = int((catalogo.dominio == "vigilancia").sum())
+    n_serv = int((catalogo.dominio == "servicios").sum())
     l = [
         "---",
-        "type: dcat:Catalog",
-        "id: snis-bolivia",
+        'okf_version: "0.3"',
         'title: "Estadísticas del SNIS de Bolivia (2001-2025)"',
-        f'description: "Catálogo OKF v0.2 de {n} datasets de vigilancia epidemiológica y producción de servicios del Sistema Nacional de Información en Salud (SNIS) de Bolivia."',
-        "conformsTo: https://openknowledge.org/okf/v0.2",
-        "status: active",
-        "spatial:",
-        "  country: BO",
-        "temporal:",
-        '  start: "2001-01-01T00:00:00Z"',
-        '  end: "2025-12-31T23:59:59Z"',
-        "tags:",
-        '  - "snis"',
-        '  - "bolivia"',
-        '  - "salud-publica"',
-        '  - "vigilancia-epidemiologica"',
-        "generated:",
-        '  by: "process:construccion/p05_documentacion.py"',
-        f'  at: "{ahora}"',
+        f'description: "Catálogo ODKN/OKF v0.3 de {n} datasets de vigilancia epidemiológica y producción de servicios del Sistema Nacional de Información en Salud (SNIS) de Bolivia."',
+        "x-odkn:",
+        f"  base_uri: {ODKN_BASE_URI}",
+        "  tlp_ceiling: TLP:CLEAR",
+        "  trust_policy: gradual",
+        "  prefixes:",
+        "    dct: http://purl.org/dc/terms/",
+        "    dcat: http://www.w3.org/ns/dcat#",
+        "    skos: http://www.w3.org/2004/02/skos/core#",
+        "    wd: http://www.wikidata.org/entity/",
+        "    snis: https://estadisticas.minsalud.gob.bo/",
+        "  type_map:",
+        "    Classification: data",
+        "    Crosswalk: data",
         "---",
         "",
-        "# Estadísticas del SNIS de Bolivia (Índice OKF v0.2)",
+        "# Estadísticas del SNIS de Bolivia (2001-2025)",
         "",
-        f"Índice maestro compatible con **Open Knowledge Format (OKF v0.2)** para {n} datasets del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025).",
+        f"Paquete de conocimiento **ODKN v0.4 / OKF v0.3** para {n} datasets del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025).",
         "",
-        "## Navegación Principal",
+        "## Visión General y Catálogo",
         "",
-        "| Recurso | Tipo | Descripción | Ruta |",
-        "| :--- | :--- | :--- | :--- |",
-        "| Visión general | `documentation` | Introducción y guía rápida de reproducción | [README.md](README.md) |",
-        f"| Catálogo de datos | `dcat:Catalog` | Índice completo y convenciones de {n} datasets | [datos/README.md](datos/README.md) |",
-        "| Municipios (SNIS) | `dataset` | Tabla de referencia de códigos municipales | [referencias/municipios/readme.md](referencias/municipios/readme.md) |",
-        "| Catálogo federado | `llms.txt` | Índice plano para descubrimiento DataMesh | [llms.txt](llms.txt) |",
-        "| Descarga | `operations` | Copia fiel de tableros SNIS y extractor | [descarga/README.md](descarga/README.md) |",
-        "| Contexto | `documentation` | Formularios, instructivos y reglas SOAPS | [contexto/README.md](contexto/README.md) |",
-        "| Construcción | `operations` | Pipeline de transformación y documentación | [construccion/README.md](construccion/README.md) |",
-        "| Registro de cambios | `log` | Ledger cronológico OKF | [log.md](log.md) |",
+        "* [Visión general](README.md) - Introducción, alcance, estructura del repositorio y guía rápida con DuckDB.",
+        "* [Índice de datos](datos/index.md) - Navegación progresiva por dominios y clasificaciones.",
+        f"* [Catálogo completo de datos](datos/README.md) - Índice detallado y convenciones de los {n} datasets del SNIS.",
+        "* [Catálogo plano (llms.txt)](llms.txt) - Índice plano para descubrimiento automatizado.",
+        "* [Registro de cambios](log.md) - Historial cronológico del paquete OKF/ODKN.",
         "",
-        "## Datasets por Dominio y Clasificación",
+        "## Dominios de Datos",
         "",
-        "| Título | Dominio | Clasificación | Gestiones | Contrato | Documentación |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        f"* [Vigilancia epidemiológica](datos/vigilancia/index.md) - {n_vig} datasets de los formularios 302, 302a y 302b.",
+        f"* [Producción de servicios](datos/servicios/index.md) - {n_serv} datasets de los formularios 301, 301a y 301b.",
+        "",
+        "## Clasificaciones y Variables",
+        "",
+        "* [Referencias](referencias/index.md) - Tablas de clasificación y referencia territorial.",
+        "* [Municipios (SNIS)](referencias/municipios/readme.md) - Clasificación oficial de códigos y nombres de municipios.",
+        "* [Variables canónicas](variables/index.md) - Definiciones semánticas y contratos de columnas clave.",
+        "",
+        "## Reglas Metodológicas",
+        "",
+        "* [Reglas metodológicas](rules/index.md) - Convenciones de formularios, ceros, bandas de edad, registros implausibles y correcciones de rótulos.",
+        "",
+        "## Contexto, Descarga y Construcción",
+        "",
+        "* [Contexto](contexto/index.md) - Formularios, instructivos oficiales y reglas SOAPS.",
+        "* [Descarga](descarga/index.md) - Copia fiel de los tableros SNIS y scripts de extracción.",
+        "* [Construcción](construccion/index.md) - Pipeline reproducible de transformación y documentación.",
+        "",
     ]
-    for r in catalogo.sort_values(["dominio", "clasificacion", "nombre", "gestiones"]).itertuples():
-        base = f"datos/{r.dominio}/{r.clasificacion}/{r.dataset}"
-        l.append(f"| {r.nombre} | {r.dominio} | {r.clasificacion} | {r.gestiones} | [datapackage.json]({base}/datapackage.json) | [readme.md]({base}/readme.md) |")
-    l.append("")
-    (RAIZ / "index.md").write_text(comillas("\n".join(l)))
+    escribir_texto(raiz / "index.md", comillas("\n".join(l)))
+
+    # Subdirectorios sin frontmatter YAML (OKF v0.3 §8.2 / E004).
+    datos_dir = raiz / "datos"
+    idx_datos = [
+        "# Datos del SNIS de Bolivia",
+        "",
+        f"* [Catálogo completo de datos](README.md) - Índice detallado y convenciones de los {n} datasets del SNIS.",
+        f"* [Vigilancia epidemiológica](vigilancia/index.md) - {n_vig} datasets de los formularios 302, 302a y 302b.",
+        f"* [Producción de servicios](servicios/index.md) - {n_serv} datasets de los formularios 301, 301a y 301b.",
+        "",
+    ]
+    escribir_texto(datos_dir / "index.md", comillas("\n".join(idx_datos)))
+
+    for dominio, (titulo_dom, _) in DOMINIOS.items():
+        d = catalogo[catalogo.dominio == dominio]
+        presentes = set(d.clasificacion.unique())
+        orden_clas = [c for c in CLASIFICACIONES if c in presentes] + sorted(presentes - set(CLASIFICACIONES))
+        idx_dom = [f"# {titulo_dom}", ""]
+        for clas in orden_clas:
+            c = d[d.clasificacion == clas]
+            titulo_clas = TITULOS.get(clas, clas.replace("_", " ").capitalize())
+            cuenta = CLASIFICACIONES[clas][1].capitalize() if clas in CLASIFICACIONES else titulo_clas
+            idx_dom.append(f"* [{titulo_clas}]({clas}/index.md) - {cuenta} ({len(c)} datasets).")
+            idx_clas = [f"# {titulo_clas}", ""]
+            for r in c.sort_values(["nombre", "gestiones"]).itertuples():
+                idx_clas.append(f"* [{r.nombre}]({r.dataset}/readme.md) - {r.resumen}")
+            idx_clas.append("")
+            escribir_texto(datos_dir / dominio / clas / "index.md", comillas("\n".join(idx_clas)))
+        idx_dom.append("")
+        escribir_texto(datos_dir / dominio / "index.md", comillas("\n".join(idx_dom)))
+
+    desc_mun_ref = "Código y nombre de los municipios del SNIS."
+    mun_dp = raiz / "referencias" / "municipios" / "datapackage.json"
+    if mun_dp.exists():
+        try:
+            desc_mun_ref = json.loads(mun_dp.read_text(encoding="utf-8")).get("description") or desc_mun_ref
+        except (OSError, json.JSONDecodeError):
+            pass
+    idx_ref = [
+        "# Referencias",
+        "",
+        f"* [Municipios](municipios/readme.md) - {desc_mun_ref}",
+        "",
+    ]
+    escribir_texto(raiz / "referencias" / "index.md", comillas("\n".join(idx_ref)))
 
 
-def escribir_llms_txt(catalogo: pd.DataFrame) -> None:
+def escribir_llms_txt(catalogo: pd.DataFrame, raiz: Path = RAIZ) -> None:
     n = len(catalogo)
     l = [
         "# Estadísticas del SNIS de Bolivia",
-        f"> Catálogo de {n} datasets de salud de Bolivia (2001-2025) del Sistema Nacional de Información en Salud (SNIS), indexable por Open Knowledge Format (OKF v0.2) y DataMesh.",
+        f"> Catálogo de {n} datasets de salud de Bolivia (2001-2025) del Sistema Nacional de Información en Salud (SNIS), conforme a Open Knowledge Format (OKF v0.3) y Open Data Knowledge Network (ODKN v0.4).",
         "",
         "## Documentación y Referencias",
+        "- [Índice OKF/ODKN](index.md): Índice maestro del paquete de conocimiento SNIS Bolivia (OKF v0.3 / ODKN v0.4). (Dominio: Salud)",
         f"- [Catálogo General de Datos](datos/README.md): Índice y convenciones de los {n} datasets del SNIS. (Dominio: Salud)",
         "- [Municipios de Bolivia (SNIS)](referencias/municipios/readme.md): Códigos y nombres de municipios según el padrón de establecimientos de salud. (Dominio: Referencias. Recursos: datos)",
+        "- [Variables Canónicas](variables/index.md): Definiciones semánticas y contratos de columnas clave del SNIS. (Dominio: Salud)",
+        "- [Reglas Metodológicas](rules/index.md): Convenciones sobre formularios, ceros, bandas de edad, registros implausibles y correcciones de rótulos. (Dominio: Salud)",
         "",
         "## Datasets del SNIS (Vigilancia Epidemiológica y Producción de Servicios)",
     ]
     for r in catalogo.sort_values(["dominio", "clasificacion", "nombre", "gestiones"]).itertuples():
         ruta = f"datos/{r.dominio}/{r.clasificacion}/{r.dataset}/readme.md"
-        l.append(f"- [{r.nombre} ({r.gestiones})]({ruta}): {r.resumen} (Dominio: Salud. Recursos: datos)")
+        titulo = titulo_llms(r.nombre, r.gestiones)
+        l.append(f"- [{titulo}]({ruta}): {r.resumen} (Dominio: Salud. Recursos: datos)")
     l.append("")
-    (RAIZ / "llms.txt").write_text(comillas("\n".join(l)))
+    escribir_texto(raiz / "llms.txt", comillas("\n".join(l)))
 
 
 CONVENCIONES = """## Cómo leer los datos

@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Quirófanos funcionales para cirugia en el periodo"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/cirugia/quirofanos_funcionales_para_cirugia_en_el_periodo/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "cirugia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/cirugia/quirofanos_funcionales_para_cirugia_en_el_periodo/datapackage.json"
+    title: "Data Package de Quirófanos funcionales para cirugia en el periodo"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Quirófanos funcionales para cirugia en el periodo"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/cirugia/quirofanos_funcionales_para_cirugia_en_el_periodo/datapackage.json
+      sha256: b6ab3ad41fa34fcb4bb787a904e99a62faab13dca36ae2a36247654de5b4b8d0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/cirugia/quirofanos_funcionales_para_cirugia_en_el_periodo/datapackage.json
+      sha256: b6ab3ad41fa34fcb4bb787a904e99a62faab13dca36ae2a36247654de5b4b8d0
+      format: parquet
+  distributions:
+    - path: /datos/servicios/cirugia/quirofanos_funcionales_para_cirugia_en_el_periodo/datos.parquet
+      sha256: fdb9964727abb52af670d31aaba610c97dbd97826301e061cbf35efb2a6c6d10
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5484
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Quirófanos funcionales para cirugia en el periodo
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -72,3 +117,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301b | Nº de quirófanos funcionales para cirugia en el periodo |  |
+
+[^datapackage]: Data Package de Quirófanos funcionales para cirugia en el periodo (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

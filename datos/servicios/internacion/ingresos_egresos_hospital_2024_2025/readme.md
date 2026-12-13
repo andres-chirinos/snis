@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Ingresos y egresos por servicio de internación (2024-2025)"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/internacion/ingresos_egresos_hospital_2024_2025/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/ingresos_egresos_hospital_2024_2025/datapackage.json"
+    title: "Data Package de Ingresos y egresos por servicio de internación (2024-2025)"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Ingresos y egresos por servicio de internación (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2024_2025/datapackage.json
+      sha256: 83945d1e44fd43803f3450c8bd2a17e9b28dd853b6df36dcb5d25af4e32d0ffb
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2024_2025/datapackage.json
+      sha256: 83945d1e44fd43803f3450c8bd2a17e9b28dd853b6df36dcb5d25af4e32d0ffb
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/ingresos_egresos_hospital_2024_2025/datos.parquet
+      sha256: d486470639be66d117c1eec2810bd627ee558fae626a9885d04c5e13e66dff4c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 197331
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2015/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2016_2023/readme.md
 ---
 # Ingresos y egresos por servicio de internación (2024-2025)
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -169,3 +218,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301b | Contrareferidos; Egresos-Alta Fuga; Egresos-Alta Medica; Egresos-Alta Solicitada; Egresos-Defunción a partir de 48 Hrs.; Egresos-Defunción antes de 48 Hrs.; Egresos-Traslado Interno; Ingresos y egresos del mismo dia; Ingresos-Existencia; Ingresos-Nuevos; Ingresos-Traslado Interno; Referidos |  |
+
+[^datapackage]: Data Package de Ingresos y egresos por servicio de internación (2024-2025) (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

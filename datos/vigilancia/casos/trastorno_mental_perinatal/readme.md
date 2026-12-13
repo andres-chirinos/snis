@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Trastornos mentales del embarazo, parto y puerperio"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/trastorno_mental_perinatal/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud mental"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/trastorno_mental_perinatal/datapackage.json"
+    title: "Data Package de Trastornos mentales del embarazo, parto y puerperio"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Trastornos mentales del embarazo, parto y puerperio"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/trastorno_mental_perinatal/datapackage.json
+      sha256: 7aa9eeb77251ff05634412b3057dbad4da031c1bacd3da9b236af56d74146835
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/trastorno_mental_perinatal/datapackage.json
+      sha256: 7aa9eeb77251ff05634412b3057dbad4da031c1bacd3da9b236af56d74146835
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/trastorno_mental_perinatal/datos.parquet
+      sha256: f0e38876cb69c4b67ce83840860b32659324278e71d642cdb96ed8d6b1d17c45
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 3383
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Trastornos mentales del embarazo, parto y puerperio
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -129,3 +177,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302b | Trastornos mental asociado al embarazo parto y pue | 7.0.1 (2026) | F53 |
+
+[^datapackage]: Data Package de Trastornos mentales del embarazo, parto y puerperio (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

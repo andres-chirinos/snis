@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

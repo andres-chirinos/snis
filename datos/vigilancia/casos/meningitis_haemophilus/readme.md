@@ -1,25 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Meningitis por Haemophilus influenzae"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/meningitis_haemophilus/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "otra transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/meningitis_haemophilus/datapackage.json"
+    title: "Data Package de Meningitis por Haemophilus influenzae"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Meningitis por Haemophilus influenzae"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/meningitis_haemophilus/datapackage.json
+      sha256: fcea74546ad8b7d75f35a06bdc26f46074cc88c00f523877f736bc44a2002ba1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/meningitis_haemophilus/datapackage.json
+      sha256: fcea74546ad8b7d75f35a06bdc26f46074cc88c00f523877f736bc44a2002ba1
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/meningitis_haemophilus/datos.parquet
+      sha256: 7f0b561fdf7f40b91e32b5d0c6ce77b20c0214e6a31fbad2e37db6bddf1cf3b1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2285
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_meningococica/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_seccion_otras_infecciones/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_tuberculosa/readme.md
 ---
 # Meningitis por Haemophilus influenzae
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -100,3 +151,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2003 | 302 | 35.- Meningitis por hemophilus influenzae |  |
+
+[^datapackage]: Data Package de Meningitis por Haemophilus influenzae (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

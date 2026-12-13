@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Trastornos por consumo de sustancias (2024-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/trastornos_consumo_sustancias_2024_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud mental"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/trastornos_consumo_sustancias_2024_2025/datapackage.json"
+    title: "Data Package de Trastornos por consumo de sustancias (2024-2025)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Trastornos por consumo de sustancias (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2024_2025/datapackage.json
+      sha256: 2accbf6b62affeddaa9e4e093fe0ef0306368bad532c15e7ca9283fb582228ed
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2024_2025/datapackage.json
+      sha256: 2accbf6b62affeddaa9e4e093fe0ef0306368bad532c15e7ca9283fb582228ed
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2024_2025/datos.parquet
+      sha256: e153af79c0d547b0f52b8435f6999bae93bc21695c742e800a8c6acecacf8195
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 18186
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2015_2023/readme.md
 ---
 # Trastornos por consumo de sustancias (2024-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -121,3 +171,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2024-2025 | 302b | Trastornos de mentales y de comportamiento por con | 7.0.1 (2026) | F13 F14 F15 F16 F17 F18 F19 G31 |
+
+[^datapackage]: Data Package de Trastornos por consumo de sustancias (2024-2025) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

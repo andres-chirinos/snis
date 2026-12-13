@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Envenenamiento por arácnidos y otros animales ponzoñosos"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/envenenamiento_aracnidos/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "lesiones por animales"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/envenenamiento_aracnidos/datapackage.json"
+    title: "Data Package de Envenenamiento por arácnidos y otros animales ponzoñosos"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Envenenamiento por arácnidos y otros animales ponzoñosos"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/envenenamiento_aracnidos/datapackage.json
+      sha256: 2137410966cf707000df834273925e1fe8373952786d3f85c6847e10a3792ff8
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/envenenamiento_aracnidos/datapackage.json
+      sha256: 2137410966cf707000df834273925e1fe8373952786d3f85c6847e10a3792ff8
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/envenenamiento_aracnidos/datos.parquet
+      sha256: 55369da13cc63f531d67ee42fb14af642842c1274839670a35504a2af088e168
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 173579
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Envenenamiento por arácnidos y otros animales ponzoñosos
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -103,3 +151,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2019 | 302a | N° de personas con picadura de animales ponzoñosos | 5.0.1 (2020) | T63 W57 X25 |
 | 2020-2023 | 302a | N° de personas con envenenamiento por arácnidos | 7.0.1 (2026) | T63 W57 X25 |
 | 2024-2025 | 302a | 6. N° de personas con envenenamiento por arácnidos | 7.0.1 (2026) | T63 W57 X25 |
+
+[^datapackage]: Data Package de Envenenamiento por arácnidos y otros animales ponzoñosos (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

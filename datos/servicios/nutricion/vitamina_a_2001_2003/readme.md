@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Personas que recibieron vitamina A (2001-2003)"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/nutricion/vitamina_a_2001_2003/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "nutricion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/nutricion/vitamina_a_2001_2003/datapackage.json"
+    title: "Data Package de Personas que recibieron vitamina A (2001-2003)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Personas que recibieron vitamina A (2001-2003)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/nutricion/vitamina_a_2001_2003/datapackage.json
+      sha256: 18be35ea3c3c263cefcaea9462fb714416ff9da6518018bb7136e0cb38a51689
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/nutricion/vitamina_a_2001_2003/datapackage.json
+      sha256: 18be35ea3c3c263cefcaea9462fb714416ff9da6518018bb7136e0cb38a51689
+      format: parquet
+  distributions:
+    - path: /datos/servicios/nutricion/vitamina_a_2001_2003/datos.parquet
+      sha256: 940f53526b9af963dd62f5a2288b2b14ba07247e84b11078039f43509fef5b47
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 128512
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/nutricion/vitamina_a_2004/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/nutricion/vitamina_a_2005_2025/readme.md
 ---
 # Personas que recibieron vitamina A (2001-2003)
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -118,3 +167,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2003 | 301 | Mujeres puérperas que recibieron dosis única de vi; Niños 1 a 4 años con 2da dosis de vitamina A; Niños de 1 a 4 años con 1ra dosis vitamina A; Niños de 6 a 11 meses con dosis única de vitamina |  |
+
+[^datapackage]: Data Package de Personas que recibieron vitamina A (2001-2003) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx).

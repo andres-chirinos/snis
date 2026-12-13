@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte por malaria (P. falciparum)"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_malaria/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "vectorial"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_malaria/datapackage.json"
+    title: "Data Package de Muerte por malaria (P. falciparum)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte por malaria (P. falciparum)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2004-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_malaria/datapackage.json
+      sha256: f3c00bee460d8cf3f9ca132eb6cebde6680dfa2bc8038012109d14efb9b51e9b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_malaria/datapackage.json
+      sha256: f3c00bee460d8cf3f9ca132eb6cebde6680dfa2bc8038012109d14efb9b51e9b
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_malaria/datos.parquet
+      sha256: f72d16a76579fcbda25355776660f894807af43d267a12c3749e80560b8e4763
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1642
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte por malaria (P. falciparum)
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004. Fuente: SNIS, formularios 302.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -82,3 +127,6 @@ Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus 
 
 - 302, 2001-2007: en las variables cuyas columnas "-M" siempre valen 0, "TOTAL-H" es igual a "TOTAL": "-H" contiene a ambos sexos. Esas variables no tienen sexo. En 2004 el grupo 09 (mortalidad) tampoco tiene sexo: hay 79 muertes maternas en "-H" y 94 en "-M".
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Muerte por malaria (P. falciparum) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

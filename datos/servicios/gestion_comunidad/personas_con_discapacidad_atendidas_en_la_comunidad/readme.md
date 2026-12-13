@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Personas con discapacidad atendidas en la comunidad"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/personas_con_discapacidad_atendidas_en_la_comunidad/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/personas_con_discapacidad_atendidas_en_la_comunidad/datapackage.json"
+    title: "Data Package de Personas con discapacidad atendidas en la comunidad"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Personas con discapacidad atendidas en la comunidad"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/personas_con_discapacidad_atendidas_en_la_comunidad/datapackage.json
+      sha256: 3d0035760a645f14c83a9c64e9e689c51b270f6c82553ae737f906722f035a0d
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/personas_con_discapacidad_atendidas_en_la_comunidad/datapackage.json
+      sha256: 3d0035760a645f14c83a9c64e9e689c51b270f6c82553ae737f906722f035a0d
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/personas_con_discapacidad_atendidas_en_la_comunidad/datos.parquet
+      sha256: b144cf98e8a23b7504539060295a504ad4713274f830c91405ed8843122b5e41
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 26231
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Personas con discapacidad atendidas en la comunidad
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -77,3 +125,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Nº de Personas con Discapacidad atendidas en la comunidad | 6.0.0 (2021) |
 | 2022-2023 | 301a | Nº de Personas con Discapacidad atendidas en la comunidad | 6.0.1 (2022) |
 | 2024-2025 | 301a | Nº de Personas con Discapacidad atendidas en la comunidad | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Personas con discapacidad atendidas en la comunidad (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

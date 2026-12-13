@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "PCD referidos a servicios/centros de rehabilitación"
 description: "Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/referencias/pcd_referidos_a_servicios_centros_de_rehabilitacion/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "referencias"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/referencias/pcd_referidos_a_servicios_centros_de_rehabilitacion/datapackage.json"
+    title: "Data Package de PCD referidos a servicios/centros de rehabilitación"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "PCD referidos a servicios/centros de rehabilitación"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/referencias/pcd_referidos_a_servicios_centros_de_rehabilitacion/datapackage.json
+      sha256: d288720211329ce2e8869646fb3f7ea27685ed4affa52dd1edf6b2bfcd03f022
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/referencias/pcd_referidos_a_servicios_centros_de_rehabilitacion/datapackage.json
+      sha256: d288720211329ce2e8869646fb3f7ea27685ed4affa52dd1edf6b2bfcd03f022
+      format: parquet
+  distributions:
+    - path: /datos/servicios/referencias/pcd_referidos_a_servicios_centros_de_rehabilitacion/datos.parquet
+      sha256: f62b37f42cdb072575c3273e68ae5ad33f51858d4fe7ce87d4905095b6e156f5
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 7359
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # PCD referidos a servicios/centros de rehabilitación
 
-Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.
+Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -77,3 +125,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | PCD referidos a Servicios/Centros de Rehabilitación | 6.0.0 (2021) |
 | 2022-2023 | 301a | PCD referidos a Servicios/Centros de Rehabilitación | 6.0.1 (2022) |
 | 2024-2025 | 301a | PCD referidos a Servicios/Centros de Rehabilitación | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de PCD referidos a servicios/centros de rehabilitación (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

@@ -1,24 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Anestesias generales, locales o regionales"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/cirugia/anestesias_generales_locales_o_regionales/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "cirugia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/cirugia/anestesias_generales_locales_o_regionales/datapackage.json"
+    title: "Data Package de Anestesias generales, locales o regionales"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Anestesias generales, locales o regionales"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2007-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/cirugia/anestesias_generales_locales_o_regionales/datapackage.json
+      sha256: bd4f79225bf06fc6b0977d44627f9f6d7df51d6d7e47cd195bc3e9dec72157d9
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/cirugia/anestesias_generales_locales_o_regionales/datapackage.json
+      sha256: bd4f79225bf06fc6b0977d44627f9f6d7df51d6d7e47cd195bc3e9dec72157d9
+      format: parquet
+  distributions:
+    - path: /datos/servicios/cirugia/anestesias_generales_locales_o_regionales/datos.parquet
+      sha256: df1fc433252664586294ba178a8ba3cbb8285fbe3d6e0d4f11814dda1e8a4ada
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 24919
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/cirugia/anestesias_generales_y_regionales/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/cirugia/anestesias_generales/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/cirugia/anestesias_regionales/readme.md
 ---
 # Anestesias generales, locales o regionales
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -101,3 +152,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2007 | 301 | Anestesias generales, locales o regionales |  |
+
+[^datapackage]: Data Package de Anestesias generales, locales o regionales (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

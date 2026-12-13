@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Clasificación nutricional A a F"
 description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/estado_nutricional/clasificacion_nutricional_2001/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "estado_nutricional"
   - "Clasificación nutricional (A a F)"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/estado_nutricional/clasificacion_nutricional_2001/datapackage.json"
+    title: "Data Package de Clasificación nutricional A a F"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Clasificación nutricional A a F"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2004-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/estado_nutricional/clasificacion_nutricional_2001/datapackage.json
+      sha256: 4d35c506d898b30b9b0ed345d3c04d4ec14811ccfe90c3796b209d09c75e83c7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/estado_nutricional/clasificacion_nutricional_2001/datapackage.json
+      sha256: 4d35c506d898b30b9b0ed345d3c04d4ec14811ccfe90c3796b209d09c75e83c7
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/estado_nutricional/clasificacion_nutricional_2001/datos.parquet
+      sha256: 0c2e14de648fd234a14c9cfe54a1a73268974d97db1dd9fc62a67fa5863c5324
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 481590
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Clasificación nutricional A a F
 
-Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004. Fuente: SNIS, formularios 302.
+Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2004. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -94,3 +139,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Clasificación nutricional A a F (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Mujeres con exámen clínico de mama positivos (sospechoso de nódulo neoplásico)"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/anticoncepcion_prevencion_cancer/mujeres_con_examen_clinico_de_mama_positivos_sospechoso_de_n/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "anticoncepcion_prevencion_cancer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/anticoncepcion_prevencion_cancer/mujeres_con_examen_clinico_de_mama_positivos_sospechoso_de_n/datapackage.json"
+    title: "Data Package de Mujeres con exámen clínico de mama positivos (sospechoso de nódulo neoplásico)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Mujeres con exámen clínico de mama positivos (sospechoso de nódulo neoplásico)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/mujeres_con_examen_clinico_de_mama_positivos_sospechoso_de_n/datapackage.json
+      sha256: b5cddf345688ce458e27dac0dc364d962d29b5bae5090aa9eedbb7fe9fb13996
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/mujeres_con_examen_clinico_de_mama_positivos_sospechoso_de_n/datapackage.json
+      sha256: b5cddf345688ce458e27dac0dc364d962d29b5bae5090aa9eedbb7fe9fb13996
+      format: parquet
+  distributions:
+    - path: /datos/servicios/anticoncepcion_prevencion_cancer/mujeres_con_examen_clinico_de_mama_positivos_sospechoso_de_n/datos.parquet
+      sha256: 9b64b4c2a39883d4c43b256d8b3ac8acbee47182ce8bf5a52e3b3b1a908d1f33
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 44121
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Mujeres con exámen clínico de mama positivos (sospechoso de nódulo neoplásico)
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -107,3 +155,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 301a, anticoncepción y prevención del cáncer (2015-2016) e interrupción legal del embarazo (2021): las variables tienen cinco columnas sin rótulo ("Número de condones entregados", "...1" a "...4"). Son las bandas de edad <15, 15-19, 20-34, 35-49 y 50+, en ese orden. En anticoncepción las proporciones coinciden con las de 2017 (muestras de PAP 2016: 0,3 %, 7,1 %, 48,5 %, 32,0 % y 12,2 %; 2017: 0,3 %, 7,1 %, 48,4 %, 31,7 % y 12,5 %). En la interrupción legal del embarazo, el encabezado de 2022 une cada columna numerada con su banda ("A. < 15", "B. 15 A 19 ... 1"). En 2022 la segunda banda de las causales riesgo de salud de la madre y malformación dice "15 A 49"; es 15-19.
+
+[^datapackage]: Data Package de Mujeres con exámen clínico de mama positivos (sospechoso de nódulo neoplásico) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

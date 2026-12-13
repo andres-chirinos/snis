@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Lactancia materna (2015-2025)"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/nutricion/lactancia_materna_2015_2025/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "nutricion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/nutricion/lactancia_materna_2015_2025/datapackage.json"
+    title: "Data Package de Lactancia materna (2015-2025)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Lactancia materna (2015-2025)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/nutricion/lactancia_materna_2015_2025/datapackage.json
+      sha256: a2d56d78337d10aab33c66bd5fa9215f0502453d043174c7417875a71d722f2b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/nutricion/lactancia_materna_2015_2025/datapackage.json
+      sha256: a2d56d78337d10aab33c66bd5fa9215f0502453d043174c7417875a71d722f2b
+      format: parquet
+  distributions:
+    - path: /datos/servicios/nutricion/lactancia_materna_2015_2025/datos.parquet
+      sha256: bc30202c74869abdad5a95da0661d503210f341fcc52c15898da51c9c4736f09
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 146124
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/nutricion/lactancia_materna_2007_2008/readme.md
 ---
 # Lactancia materna (2015-2025)
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -119,3 +169,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Niñas(os) RN con lactancia materna inmediata; Niñas(os) de 6 meses con lactancia materna exclusiva | 6.0.0 (2021) |
 | 2022-2023 | 301a | Niñas(os) RN con lactancia materna inmediata; Niñas(os) de 6 meses con lactancia materna exclusiva | 6.0.1 (2022) |
 | 2024-2025 | 301a | Niñas(os) RN con lactancia materna inmediata; Niñas(os) de 6 meses con lactancia materna exclusiva | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Lactancia materna (2015-2025) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

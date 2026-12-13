@@ -1,13 +1,23 @@
 ---
-type: operations
+type: Pipeline
 title: "Construcción de datasets del SNIS"
 description: "Pipeline en Python que convierte la copia de los tableros del SNIS en datasets Parquet y su documentación OKF/Data Package."
-status: active
+status: stable
 tags:
   - snis
   - etl
   - construccion
   - pipeline
+  - "TLP:CLEAR"
+generated:
+  by: "antigravity/odkn-v0.4"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  lineage:
+    - relation: prov:used
+      path: /descarga/README.md
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
 ---
 
 # Construcción

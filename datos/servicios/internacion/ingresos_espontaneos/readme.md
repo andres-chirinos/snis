@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Ingresos espontáneos"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/internacion/ingresos_espontaneos/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/ingresos_espontaneos/datapackage.json"
+    title: "Data Package de Ingresos espontáneos"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Ingresos espontáneos"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/ingresos_espontaneos/datapackage.json
+      sha256: b1a6670e19187552882bb7af39d457fbe0fffba681f666c6e3bc69031d0ca717
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/ingresos_espontaneos/datapackage.json
+      sha256: b1a6670e19187552882bb7af39d457fbe0fffba681f666c6e3bc69031d0ca717
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/ingresos_espontaneos/datos.parquet
+      sha256: 41b9a52d3c34ae5205d7ce3080198b6b27a02f3656fc5440321bfab7154ead0e
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 230990
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Ingresos espontáneos
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -112,3 +162,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Ingresos espontáneos | 6.0.0 (2021) |
 | 2022-2023 | 301a | Ingresos espontáneos | 6.0.1 (2022) |
 | 2024-2025 | 301a | Ingresos espontáneos | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Ingresos espontáneos (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

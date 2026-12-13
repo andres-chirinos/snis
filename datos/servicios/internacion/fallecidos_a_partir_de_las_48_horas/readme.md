@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Fallecidos a partir de las 48 horas"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/internacion/fallecidos_a_partir_de_las_48_horas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/fallecidos_a_partir_de_las_48_horas/datapackage.json"
+    title: "Data Package de Fallecidos a partir de las 48 horas"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Fallecidos a partir de las 48 horas"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/fallecidos_a_partir_de_las_48_horas/datapackage.json
+      sha256: 134c1eee8d1596bd5d054b4b19254e3a69881a52cb6a06859e2be336ef75e443
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/fallecidos_a_partir_de_las_48_horas/datapackage.json
+      sha256: 134c1eee8d1596bd5d054b4b19254e3a69881a52cb6a06859e2be336ef75e443
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/fallecidos_a_partir_de_las_48_horas/datos.parquet
+      sha256: 2515709f0fca8c84933b1838258ec092470469c163498c92cd2295a917783e96
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 36398
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Fallecidos a partir de las 48 horas
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -112,3 +162,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Fallecidos a partir de las 48 hrs. | 6.0.0 (2021) |
 | 2022-2023 | 301a | Fallecidos a partir de las 48 hrs. | 6.0.1 (2022) |
 | 2024-2025 | 301a | Fallecidos a partir de las 48 hrs. | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Fallecidos a partir de las 48 horas (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

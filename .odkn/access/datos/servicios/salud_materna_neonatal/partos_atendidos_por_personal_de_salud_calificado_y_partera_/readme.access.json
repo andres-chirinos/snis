@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/salud_materna_neonatal/partos_atendidos_por_personal_de_salud_calificado_y_partera_/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/salud_materna_neonatal/partos_atendidos_por_personal_de_salud_calificado_y_partera_/datos.parquet",
+      "contract_ref": "datos/servicios/salud_materna_neonatal/partos_atendidos_por_personal_de_salud_calificado_y_partera_/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

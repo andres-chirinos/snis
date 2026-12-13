@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datos.parquet",
+      "contract_ref": "datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

@@ -1,25 +1,81 @@
 ---
-type: dataset
+type: Dataset
 title: "Violencia sexual (familiar y en otros ámbitos) (2015-2023)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/violencia_sexual_2015_2023/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/violencia_sexual_2015_2023/datapackage.json"
+    title: "Data Package de Violencia sexual (familiar y en otros ámbitos) (2015-2023)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Violencia sexual (familiar y en otros ámbitos) (2015-2023)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/violencia_sexual_2015_2023/datapackage.json
+      sha256: c603173c72df9b9ae42fc4bedf69028a3fcb53faca86c4c96d443a9fb2a2a3bf
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/violencia_sexual_2015_2023/datapackage.json
+      sha256: c603173c72df9b9ae42fc4bedf69028a3fcb53faca86c4c96d443a9fb2a2a3bf
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/violencia_sexual_2015_2023/datos.parquet
+      sha256: c073bf1744deda11de9aa19e2e3a60fc909eb4fbbb51528935f9efb4c03bd341
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 46759
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2024_2025/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_intrafamiliar/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_fisica/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_negligencia/readme.md
 ---
 # Violencia sexual (familiar y en otros ámbitos) (2015-2023)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -130,3 +186,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2019-2020 | 302a | Violencia Sexual (familiar, doméstica y/o en otros ámbitos) | 5.0.1 (2020) | Y05 |
 | 2021 | 302a | Violencia Sexual (familiar, doméstica y/o en otros ámbitos) | 6.0.0 (2021) | Y05 |
 | 2022-2023 | 302a | Violencia Sexual (familiar, doméstica y/o en otros ámbitos) | 6.0.1 (2022) | Y05 |
+
+[^datapackage]: Data Package de Violencia sexual (familiar y en otros ámbitos) (2015-2023) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx).

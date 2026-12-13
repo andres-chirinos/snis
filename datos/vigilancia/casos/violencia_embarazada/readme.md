@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Violencia en la mujer embarazada"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/violencia_embarazada/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/violencia_embarazada/datapackage.json"
+    title: "Data Package de Violencia en la mujer embarazada"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Violencia en la mujer embarazada"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/violencia_embarazada/datapackage.json
+      sha256: 133dac62099f76c1a3c7398eaf4380afd40bd942f0fdcce4407f5e5765b54a18
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/violencia_embarazada/datapackage.json
+      sha256: 133dac62099f76c1a3c7398eaf4380afd40bd942f0fdcce4407f5e5765b54a18
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/violencia_embarazada/datos.parquet
+      sha256: c855379814e28d537c298bd91b7e8993141f400d9511ab62ef4dc3f0e748f12d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 3975
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Violencia en la mujer embarazada
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -90,3 +138,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | 6. Violencia en la mujer embarazada (familiar y/o en otros contextos) | 7.0.1 (2026) | Y08 |
 | 2025 | 302a | 06. Violencia en la mujer embarazada (familiar y/o en otros contextos) | 7.0.1 (2026) | Y08 |
+
+[^datapackage]: Data Package de Violencia en la mujer embarazada (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

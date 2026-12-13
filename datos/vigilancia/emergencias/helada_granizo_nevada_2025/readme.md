@@ -1,25 +1,77 @@
 ---
-type: dataset
+type: Dataset
 title: "Helada, granizo y nevada (2025)"
 description: "Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/emergencias/helada_granizo_nevada_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "emergencias"
   - "emergencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/emergencias/helada_granizo_nevada_2025/datapackage.json"
+    title: "Data Package de Helada, granizo y nevada (2025)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Helada, granizo y nevada (2025)"
+  coverage:
+    temporal:
+      start: "2025-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/emergencias/helada_granizo_nevada_2025/datapackage.json
+      sha256: 2eb159a11c8df87cf92839519ad39fb8a389c2b9d5a0d6641ee933a6d69e775e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/emergencias/helada_granizo_nevada_2025/datapackage.json
+      sha256: 2eb159a11c8df87cf92839519ad39fb8a389c2b9d5a0d6641ee933a6d69e775e
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/emergencias/helada_granizo_nevada_2025/datos.parquet
+      sha256: 8edcaec699e3ffb2a579313bfeb51c7dbf06550f5894ba7e9615d185369cafe0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 3838
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/emergencias/helada_granizo_nevada_2010_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/emergencias/helada_granizo_nevada_2024/readme.md
 ---
 # Helada, granizo y nevada (2025)
 
-Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2025. Fuente: SNIS, formularios 302a.
+Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -114,3 +166,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2025 | 302a | 02. Granizo; 03. Nevada; 05. Heladas | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Helada, granizo y nevada (2025) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

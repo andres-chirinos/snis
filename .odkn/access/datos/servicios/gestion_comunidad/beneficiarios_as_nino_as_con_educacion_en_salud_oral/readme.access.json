@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/beneficiarios_as_nino_as_con_educacion_en_salud_oral/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/beneficiarios_as_nino_as_con_educacion_en_salud_oral/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/beneficiarios_as_nino_as_con_educacion_en_salud_oral/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

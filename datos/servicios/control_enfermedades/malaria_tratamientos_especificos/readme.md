@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: tratamientos específicos entregados"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_especificos/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_especificos/datapackage.json"
+    title: "Data Package de Malaria: tratamientos específicos entregados"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: tratamientos específicos entregados"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_especificos/datapackage.json
+      sha256: 1509c306400a6b070c5d85b65f320b66f3e4b0539459ac43a136d9551a9755f9
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_especificos/datapackage.json
+      sha256: 1509c306400a6b070c5d85b65f320b66f3e4b0539459ac43a136d9551a9755f9
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_tratamientos_especificos/datos.parquet
+      sha256: baa4699a8601b00a885a611707923deee67592d925571da2ffc5e3e91c470427
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 29169
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_especificos_dispensados/readme.md
 ---
 # Malaria: tratamientos específicos entregados
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -135,3 +185,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | De 1 a menores de 5 años; De 5 años y más; Menores de 1 año; Mujer embarazada | 6.0.0 (2021) |
 | 2022-2023 | 301a | De 1 a menores de 5 años; De 5 años y más; Menores de 1 año; Mujer embarazada | 6.0.1 (2022) |
 | 2024-2025 | 301a | De 1 a menores de 5 años; De 5 años y más; Menores de 1 año; Mujer embarazada | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Malaria: tratamientos específicos entregados (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

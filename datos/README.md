@@ -1,15 +1,23 @@
 ---
-type: dcat:Catalog
+type: Reference
 title: "Datos del SNIS de Bolivia"
 description: "Catálogo de 601 datasets con las estadísticas del Sistema Nacional de Información en Salud (SNIS) de Bolivia (2001-2025)."
-status: active
+status: stable
 tags:
   - "snis"
   - "bolivia"
   - "salud"
   - "catalogo"
+  - "TLP:CLEAR"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Datos del SNIS de Bolivia
 

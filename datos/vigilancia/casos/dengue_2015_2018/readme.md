@@ -1,25 +1,81 @@
 ---
-type: dataset
+type: Dataset
 title: "Dengue grave (2015-2018)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2018. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/dengue_2015_2018/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "vectorial"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/dengue_2015_2018/datapackage.json"
+    title: "Data Package de Dengue grave (2015-2018)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Dengue grave (2015-2018)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2018-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/dengue_2015_2018/datapackage.json
+      sha256: e7176cb3015210b60a37b2579cd11b703c75dc57e95ec707ad027fa3a3e08ae7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/dengue_2015_2018/datapackage.json
+      sha256: e7176cb3015210b60a37b2579cd11b703c75dc57e95ec707ad027fa3a3e08ae7
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/dengue_2015_2018/datos.parquet
+      sha256: 9fd2b0054880c0712015d4c633872655ceb98025df71de2832278198c5c63301
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 4555
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_2002_2004/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_2005_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_2019_2025/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/dengue_seccion_metaxenicas/readme.md
 ---
 # Dengue grave (2015-2018)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2018. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2018. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -131,3 +187,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2016 | 302a | Dengue grave | 3.0.2 (2016) | A91 |
 | 2017 | 302a | Dengue grave | 4.0.0 (2018) | A91 |
 | 2018 | 302a | Dengue grave | 4.0.1 (2018) | A91 |
+
+[^datapackage]: Data Package de Dengue grave (2015-2018) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx).

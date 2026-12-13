@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/cirugia/quirofanos_para_cirugia_de_emergencia_en_el_periodo/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/cirugia/quirofanos_para_cirugia_de_emergencia_en_el_periodo/datos.parquet",
+      "contract_ref": "datos/servicios/cirugia/quirofanos_para_cirugia_de_emergencia_en_el_periodo/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

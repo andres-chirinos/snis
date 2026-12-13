@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "VIH: mujeres con prueba para sifilis en el parto o puerperio"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datapackage.json"
+    title: "Data Package de VIH: mujeres con prueba para sifilis en el parto o puerperio"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "VIH: mujeres con prueba para sifilis en el parto o puerperio"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datapackage.json
+      sha256: 6e230745c0b95e4e4c4ac5ac8824455401ea0e150e844189fd75c38e95869cd1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datapackage.json
+      sha256: 6e230745c0b95e4e4c4ac5ac8824455401ea0e150e844189fd75c38e95869cd1
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/vih_mujeres_con_prueba_para_sifilis_en_el_parto_o_puerperio/datos.parquet
+      sha256: d432ba50d2bc9f0e5ef9a156782c85167cbdc9a85d683f5ca46457d9d5eb6e00
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 6729
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # VIH: mujeres con prueba para sifilis en el parto o puerperio
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -78,3 +126,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | 6. Nº de Mujeres con Prueba para sifilis en el parto o puerperio | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de VIH: mujeres con prueba para sifilis en el parto o puerperio (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

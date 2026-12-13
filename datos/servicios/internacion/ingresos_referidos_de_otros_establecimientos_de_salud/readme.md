@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Ingresos referidos de otros establecimientos de salud"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/internacion/ingresos_referidos_de_otros_establecimientos_de_salud/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/ingresos_referidos_de_otros_establecimientos_de_salud/datapackage.json"
+    title: "Data Package de Ingresos referidos de otros establecimientos de salud"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Ingresos referidos de otros establecimientos de salud"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/ingresos_referidos_de_otros_establecimientos_de_salud/datapackage.json
+      sha256: aaed00f2fa953dd55219fdd28db237c0c88b2e101ca4ba9a7eaccded8b6dbb03
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/ingresos_referidos_de_otros_establecimientos_de_salud/datapackage.json
+      sha256: aaed00f2fa953dd55219fdd28db237c0c88b2e101ca4ba9a7eaccded8b6dbb03
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/ingresos_referidos_de_otros_establecimientos_de_salud/datos.parquet
+      sha256: 75f408f1216f342affa74ee60fee3e646f6683d652b28dd9e4be9000eb1e9d82
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 115052
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Ingresos referidos de otros establecimientos de salud
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -116,3 +166,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Ingresos referidos de otros establecimientos de salud | 6.0.0 (2021) |
 | 2022-2023 | 301a | Ingresos referidos de otros establecimientos de salud | 6.0.1 (2022) |
 | 2024-2025 | 301a | Ingresos referidos de otros establecimientos de salud | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Ingresos referidos de otros establecimientos de salud (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

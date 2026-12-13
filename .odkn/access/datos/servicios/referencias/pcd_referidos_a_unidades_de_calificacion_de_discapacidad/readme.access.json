@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datos.parquet",
+      "contract_ref": "datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

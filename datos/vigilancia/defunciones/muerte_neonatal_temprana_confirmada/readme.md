@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte neonatal temprana confirmada (0 a 6 días)"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_neonatal_temprana_confirmada/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "perinatal e infantil"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_neonatal_temprana_confirmada/datapackage.json"
+    title: "Data Package de Muerte neonatal temprana confirmada (0 a 6 días)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte neonatal temprana confirmada (0 a 6 días)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_neonatal_temprana_confirmada/datapackage.json
+      sha256: c431129b58273480478631355fd810da8e98082b8a1be1c66cafac02c5a85f4d
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_neonatal_temprana_confirmada/datapackage.json
+      sha256: c431129b58273480478631355fd810da8e98082b8a1be1c66cafac02c5a85f4d
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_neonatal_temprana_confirmada/datos.parquet
+      sha256: 82161b244063adf6a0a5efb97de18e3001e891901c694fed63bb9b9090cc6d62
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 23391
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte neonatal temprana confirmada (0 a 6 días)
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -101,3 +149,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Muerte neonatal temprana (0-6 días) confirmada | 6.0.0 (2021) |
 | 2022-2023 | 302a | Muerte neonatal temprana (0-6 días) confirmada | 6.0.1 (2022) |
 | 2024-2025 | 302a | 2. Muerte neonatal temprana (0-6 días) confirmada | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Muerte neonatal temprana confirmada (0 a 6 días) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

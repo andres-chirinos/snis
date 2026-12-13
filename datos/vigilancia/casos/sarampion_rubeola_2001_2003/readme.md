@@ -1,25 +1,77 @@
 ---
-type: dataset
+type: Dataset
 title: "Sarampión y rubéola (2001-2003)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/sarampion_rubeola_2001_2003/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/sarampion_rubeola_2001_2003/datapackage.json"
+    title: "Data Package de Sarampión y rubéola (2001-2003)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Sarampión y rubéola (2001-2003)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/sarampion_rubeola_2001_2003/datapackage.json
+      sha256: b34dffe983610d457b3f6552338581026575ce1d271a4ca4ccef4f7471118a9a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/sarampion_rubeola_2001_2003/datapackage.json
+      sha256: b34dffe983610d457b3f6552338581026575ce1d271a4ca4ccef4f7471118a9a
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/sarampion_rubeola_2001_2003/datos.parquet
+      sha256: bb793a393e7232b145ffbdaab2b8edaee962933bfc8a90c9128e45c26debceb3
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 11291
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/sarampion_rubeola_2004/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/sarampion_rubeola_2005_2025/readme.md
 ---
 # Sarampión y rubéola (2001-2003)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -118,3 +170,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS | CIE-10 |
 | --- | --- | --- | --- | --- |
 | 2001-2003 | 302 | 18.- Sarampión; 19.- Rubéola | 1.0.4 (2013) | B05 B06 |
+
+[^datapackage]: Data Package de Sarampión y rubéola (2001-2003) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

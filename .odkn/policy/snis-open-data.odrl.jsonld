@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    {
+      "dpv": "https://w3id.org/dpv#"
+    }
+  ],
+  "@type": "Offer",
+  "uid": "https://github.com/andres-chirinos/snis/policies/snis-open-data-l0",
+  "target": "https://github.com/andres-chirinos/snis/",
+  "assigner": "https://snis.minsalud.gob.bo/",
+  "permission": [
+    {
+      "action": "read",
+      "duty": [
+        {
+          "action": "attribute",
+          "attributedParty": "https://snis.minsalud.gob.bo/"
+        }
+      ]
+    },
+    {
+      "action": "use",
+      "duty": [
+        {
+          "action": "attribute",
+          "attributedParty": "https://snis.minsalud.gob.bo/"
+        }
+      ]
+    },
+    {
+      "action": "aggregate"
+    }
+  ],
+  "prohibition": [
+    {
+      "action": "dpv:ReIdentification"
+    }
+  ]
+}

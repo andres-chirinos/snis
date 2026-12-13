@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Influenza pandémica"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2008-2014. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/influenza_pandemica/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "respiratoria"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/influenza_pandemica/datapackage.json"
+    title: "Data Package de Influenza pandémica"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Influenza pandémica"
+  coverage:
+    temporal:
+      start: "2008-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/influenza_pandemica/datapackage.json
+      sha256: dd644818fa0dfa666272dfa24eebb8e04803c7e8f98de770e99fd9e078cb2619
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/influenza_pandemica/datapackage.json
+      sha256: dd644818fa0dfa666272dfa24eebb8e04803c7e8f98de770e99fd9e078cb2619
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/influenza_pandemica/datos.parquet
+      sha256: c0143d4eac0a8489a0a5942caa0911f7e6ca5a03897bf7b9a0ddbd40db428be1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 21612
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Influenza pandémica
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2008-2014. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2008-2014. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -95,3 +143,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2008-2009 | 302 | 15 Influenza Aviar - Pandemica | 1.0.4 (2013) | J11 |
 | 2010-2013 | 302 | Influenza / Pandémica | 1.0.4 (2013) | J11 |
 | 2014 | 302 | Influenza / Pandémica | 2.0.0 (2014) | J11 |
+
+[^datapackage]: Data Package de Influenza pandémica (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).

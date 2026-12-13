@@ -1,26 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte en menores de 5 años por desnutrición aguda grave"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_menor_5_desnutricion/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "perinatal e infantil"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_menor_5_desnutricion/datapackage.json"
+    title: "Data Package de Muerte en menores de 5 años por desnutrición aguda grave"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte en menores de 5 años por desnutrición aguda grave"
+  coverage:
+    temporal:
+      start: "2011-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_menor_5_desnutricion/datapackage.json
+      sha256: 42ca26d158fc34714e917b675e6e3e470e560db7c1c0ad604bc8dc9495aac51c
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_menor_5_desnutricion/datapackage.json
+      sha256: 42ca26d158fc34714e917b675e6e3e470e560db7c1c0ad604bc8dc9495aac51c
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_menor_5_desnutricion/datos.parquet
+      sha256: 2b498f8b7d43918b719f254d2ab0d1db76e8e9e782ab7b2bd99fc6178aa1884e
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 7525
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte en menores de 5 años por desnutrición aguda grave
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -117,3 +167,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Muerte menor de 5 años por desnutrición aguda grave | 6.0.0 (2021) |
 | 2022-2023 | 302a | Muerte menor de 5 años por desnutrición aguda grave | 6.0.1 (2022) |
 | 2024-2025 | 302a | 3. Muerte menor de 5 años por desnutrición aguda grave | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Muerte en menores de 5 años por desnutrición aguda grave (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

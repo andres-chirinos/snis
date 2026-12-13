@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/consultas/defunciones_en_emergencias_antes_de_las_48_hrs/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/consultas/defunciones_en_emergencias_antes_de_las_48_hrs/datos.parquet",
+      "contract_ref": "datos/servicios/consultas/defunciones_en_emergencias_antes_de_las_48_hrs/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

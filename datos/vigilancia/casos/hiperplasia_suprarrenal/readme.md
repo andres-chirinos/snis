@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Hiperplasia suprarrenal congénita"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/hiperplasia_suprarrenal/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "metabólica congénita"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/hiperplasia_suprarrenal/datapackage.json"
+    title: "Data Package de Hiperplasia suprarrenal congénita"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Hiperplasia suprarrenal congénita"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/hiperplasia_suprarrenal/datapackage.json
+      sha256: c1cc678abf381ca5abf72086adb1a6d22affc793736c720bcbd6aecf19a55355
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/hiperplasia_suprarrenal/datapackage.json
+      sha256: c1cc678abf381ca5abf72086adb1a6d22affc793736c720bcbd6aecf19a55355
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/hiperplasia_suprarrenal/datos.parquet
+      sha256: 9f7c7ca866181a15c78b759243afb509035091afec26235639b573232674a180
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2328
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Hiperplasia suprarrenal congénita
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -90,3 +138,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | Hiperplasia suprarrenal congenita | 7.0.1 (2026) | E25 |
 | 2025 | 302a | 2. Hiperplasia suprarrenal congenita | 7.0.1 (2026) | E25 |
+
+[^datapackage]: Data Package de Hiperplasia suprarrenal congénita (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

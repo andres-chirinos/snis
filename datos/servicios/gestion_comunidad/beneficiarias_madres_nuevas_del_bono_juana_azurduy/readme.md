@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Beneficiarias (madres) nuevas del bono juana azurduy"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/gestion_comunidad/beneficiarias_madres_nuevas_del_bono_juana_azurduy/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/beneficiarias_madres_nuevas_del_bono_juana_azurduy/datapackage.json"
+    title: "Data Package de Beneficiarias (madres) nuevas del bono juana azurduy"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Beneficiarias (madres) nuevas del bono juana azurduy"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/beneficiarias_madres_nuevas_del_bono_juana_azurduy/datapackage.json
+      sha256: 78a2607d5e3dedab32b30762a10d2f0ca071e43833236b4dae78b22c21509c58
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/beneficiarias_madres_nuevas_del_bono_juana_azurduy/datapackage.json
+      sha256: 78a2607d5e3dedab32b30762a10d2f0ca071e43833236b4dae78b22c21509c58
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/beneficiarias_madres_nuevas_del_bono_juana_azurduy/datos.parquet
+      sha256: 09f860a2131ed57342b6e4680ef1f27caa5b05adc6b7cf5b96c1821085e7af9b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 39611
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Beneficiarias (madres) nuevas del bono juana azurduy
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -76,3 +124,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2010-2013 | 301 | N° de beneficiarias (madres) nuevas del bono Juana Azurduy | 1.0.4 (2013) |
 | 2014 | 301 | 10.5. N° de beneficiarias (madres) nuevas del bono Juana Azurduy | 2.0.0 (2014) |
+
+[^datapackage]: Data Package de Beneficiarias (madres) nuevas del bono juana azurduy (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).

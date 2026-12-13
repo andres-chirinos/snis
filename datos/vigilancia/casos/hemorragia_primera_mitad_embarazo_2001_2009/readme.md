@@ -1,25 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Hemorragia de la primera mitad del embarazo (2001-2009)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003, 2005-2009. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud materna"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datapackage.json"
+    title: "Data Package de Hemorragia de la primera mitad del embarazo (2001-2009)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Hemorragia de la primera mitad del embarazo (2001-2009)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datapackage.json
+      sha256: 070a73acd903325243e6686b4ca3520a72936d7a70229e68b1c94a1be451ebd1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datapackage.json
+      sha256: 070a73acd903325243e6686b4ca3520a72936d7a70229e68b1c94a1be451ebd1
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2001_2009/datos.parquet
+      sha256: 1173722e144399ce1becfcf2a7509d24f8e1d38aa4bb4b6d4bb652bb971143d4
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 69739
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2010_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2015_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hemorragia_primera_mitad_embarazo_2024_2025/readme.md
 ---
 # Hemorragia de la primera mitad del embarazo (2001-2009)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003, 2005-2009. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003, 2005-2009. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -120,3 +174,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Hemorragia de la primera mitad del embarazo (2001-2009) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx).

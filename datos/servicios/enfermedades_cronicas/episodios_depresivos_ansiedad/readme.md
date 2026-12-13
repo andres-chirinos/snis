@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Episodios depresivos / ansiedad"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/enfermedades_cronicas/episodios_depresivos_ansiedad/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "enfermedades_cronicas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/enfermedades_cronicas/episodios_depresivos_ansiedad/datapackage.json"
+    title: "Data Package de Episodios depresivos / ansiedad"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Episodios depresivos / ansiedad"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/enfermedades_cronicas/episodios_depresivos_ansiedad/datapackage.json
+      sha256: f78b07dfc3edaef570895ee3b0a632d9a0022731709806072c6c0a9c585107be
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/enfermedades_cronicas/episodios_depresivos_ansiedad/datapackage.json
+      sha256: f78b07dfc3edaef570895ee3b0a632d9a0022731709806072c6c0a9c585107be
+      format: parquet
+  distributions:
+    - path: /datos/servicios/enfermedades_cronicas/episodios_depresivos_ansiedad/datos.parquet
+      sha256: 1f974cf8a885e18d4cbc87b6dc2f6c9d2298fc677a0208a48c04dfe4cb6a51a2
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 22225
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Episodios depresivos / ansiedad
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2014. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -88,3 +136,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Episodios depresivos / ansiedad (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).

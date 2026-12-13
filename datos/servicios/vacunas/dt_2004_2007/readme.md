@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna dT (difteria y tétanos) (2004-2007)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/vacunas/dt_2004_2007/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/dt_2004_2007/datapackage.json"
+    title: "Data Package de Vacuna dT (difteria y tétanos) (2004-2007)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna dT (difteria y tétanos) (2004-2007)"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2007-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/dt_2004_2007/datapackage.json
+      sha256: cf4244638df492f8975081790c708edb0baeb678936d59b23dda2b40d86dd552
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/dt_2004_2007/datapackage.json
+      sha256: cf4244638df492f8975081790c708edb0baeb678936d59b23dda2b40d86dd552
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/dt_2004_2007/datos.parquet
+      sha256: 0b263b25a310ad244e5c0743126c61782e43ecf30c98c446a4500283e15fb241
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 95681
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/dt_2001_2003/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/dt_2008_2025/readme.md
 ---
 # Vacuna dT (difteria y tétanos) (2004-2007)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 301.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -118,3 +167,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2004-2007 | 301 | Mujeres de 15 a 49 años 1ra dosis de dT; Mujeres de 15 a 49 años 2da dosis de dT; Mujeres de 15 a 49 años 5ta dosis de dT |  |
+
+[^datapackage]: Data Package de Vacuna dT (difteria y tétanos) (2004-2007) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

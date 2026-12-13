@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte de 28 días a menos de 1 año"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_posneonatal/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "perinatal e infantil"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_posneonatal/datapackage.json"
+    title: "Data Package de Muerte de 28 días a menos de 1 año"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte de 28 días a menos de 1 año"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_posneonatal/datapackage.json
+      sha256: d3b2fcfd54c2e26e6ff11a150b6bd4d8cf6fec4f09423e7b87d98b11bd0beaab
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_posneonatal/datapackage.json
+      sha256: d3b2fcfd54c2e26e6ff11a150b6bd4d8cf6fec4f09423e7b87d98b11bd0beaab
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_posneonatal/datos.parquet
+      sha256: 8ee45e406bbf374fa5b4516decbe9e1ad59384d0ae51d9b13ac2bdfbe0a97866
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 13512
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte de 28 días a menos de 1 año
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -101,3 +149,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Muerte de 28 días a menor de 1 año | 6.0.0 (2021) |
 | 2022-2023 | 302a | Muerte de 28 días a menor de 1 año | 6.0.1 (2022) |
 | 2024-2025 | 302a | 7. Muerte de 28 días a menor de 1 año | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Muerte de 28 días a menos de 1 año (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

@@ -1,25 +1,81 @@
 ---
-type: dataset
+type: Dataset
 title: "Violencia física"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/violencia_fisica/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/violencia_fisica/datapackage.json"
+    title: "Data Package de Violencia física"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Violencia física"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/violencia_fisica/datapackage.json
+      sha256: 6877743c401172c5856b75b35a39e065cee283dabe032f550e015c5f3446fe96
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/violencia_fisica/datapackage.json
+      sha256: 6877743c401172c5856b75b35a39e065cee283dabe032f550e015c5f3446fe96
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/violencia_fisica/datos.parquet
+      sha256: d37eedd2837beca1570506f45e780e5f24f0d82855af3601ac4c4cd3fe5714d1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 26644
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_intrafamiliar/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2015_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_negligencia/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2024_2025/readme.md
 ---
 # Violencia física
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -107,3 +163,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | 1. Violencia Fisica Familiar; 2. Violencia Fisica en otros contextos | 7.0.1 (2026) | R45 T74 Y04 Y07 Z61 |
 | 2025 | 302a | 01. Violencia Fisica Familiar; 02. Violencia Fisica en otros contextos | 7.0.1 (2026) | R45 T74 Y04 Y07 Z61 |
+
+[^datapackage]: Data Package de Violencia física (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

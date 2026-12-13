@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Desastres y emergencias"
 description: "Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/emergencias/emergencia_2004/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "emergencias"
   - "emergencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/emergencias/emergencia_2004/datapackage.json"
+    title: "Data Package de Desastres y emergencias"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Desastres y emergencias"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2004-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/emergencias/emergencia_2004/datapackage.json
+      sha256: 16620acc452c1ecfa0c23ada5985049f2d4b184a210d22f935e32b8a0ac3ff3a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/emergencias/emergencia_2004/datapackage.json
+      sha256: 16620acc452c1ecfa0c23ada5985049f2d4b184a210d22f935e32b8a0ac3ff3a
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/emergencias/emergencia_2004/datos.parquet
+      sha256: ecc54d016bc105307771a646c4d8c22f8ba753d8106e97414259ed4aa9f0ab95
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1791
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Desastres y emergencias
 
-Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004. Fuente: SNIS, formularios 302.
+Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -72,3 +117,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2004 | 302 | 1.16 Desastres y emergencias |  |
+
+[^datapackage]: Data Package de Desastres y emergencias (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

@@ -1,26 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Talla para la edad (2008-2025)"
 description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2008-2009, 2015-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b."
-status: active
+resource: "/datos/vigilancia/estado_nutricional/talla_2008_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "estado_nutricional"
   - "Talla para la edad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/estado_nutricional/talla_2008_2025/datapackage.json"
+    title: "Data Package de Talla para la edad (2008-2025)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Talla para la edad (2008-2025)"
+  coverage:
+    temporal:
+      start: "2008-01-01"
+      end: "2025-12-31"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/estado_nutricional/talla_2008_2025/datapackage.json
+      sha256: 13a1989a0d1039cf874e5dc27aef2eac9f6664599ea421fde9b610b60279fbe2
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/estado_nutricional/talla_2008_2025/datapackage.json
+      sha256: 13a1989a0d1039cf874e5dc27aef2eac9f6664599ea421fde9b610b60279fbe2
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/estado_nutricional/talla_2008_2025/datos.parquet
+      sha256: ce3bd9b7f6f2d77c92c0e2fc5011d50410387d077990a3bbc911e82300090afa
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1322773
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/talla_2005_2006/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/talla_2007/readme.md
 ---
 # Talla para la edad (2008-2025)
 
-Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2008-2009, 2015-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b.
+Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2008-2009, 2015-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b.[^datapackage][^snis-form-302][^snis-form-302b]
 
 ## Qué es
 
@@ -143,3 +196,7 @@ Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus 
 
 - 302b, grupos 01, 05, 06, 07 y 10: el segundo nivel dice NUEVO/REPETIDO, pero las reglas de SOAPS dividen estas variables por sexo. Las muertes por cáncer de mama y de cuello uterino están en REPETIDO en todas las gestiones 2016-2025, y el tabaco y el alcohol (grupo 01, 2024-2025) están sobre todo en NUEVO: REPETIDO es mujer y NUEVO es hombre.
 - 302 (grupos 11 y 14, 2008-2014) y 302b (grupos 06 y 07): SOAPS cuenta la columna "Menor de 1 año" desde los 2 meses (reglas de 2 a 11 meses).
+
+[^datapackage]: Data Package de Talla para la edad (2008-2025) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2009.aspx).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

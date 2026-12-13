@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Tratamientos iniciados de tuberculosis y lepra (2001-2009)"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2001_2009/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2001_2009/datapackage.json"
+    title: "Data Package de Tratamientos iniciados de tuberculosis y lepra (2001-2009)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tratamientos iniciados de tuberculosis y lepra (2001-2009)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2001_2009/datapackage.json
+      sha256: e350ae3a40059fda0e063ef5b98bd7d71aac02bf69c11cf5657abc5dbc76c8d7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2001_2009/datapackage.json
+      sha256: e350ae3a40059fda0e063ef5b98bd7d71aac02bf69c11cf5657abc5dbc76c8d7
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2001_2009/datos.parquet
+      sha256: d635d1bd7b2e43778d4c97d3ce6f7ab2b592f7c2c393001901eea4616bf1b1b4
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 54622
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2010_2023/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/tratamiento_tuberculosis_lepra_2024_2025/readme.md
 ---
 # Tratamientos iniciados de tuberculosis y lepra (2001-2009)
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2009. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -114,3 +166,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2001-2007 | 301 | Tratamientos iniciados con esquema l; Tratamientos iniciados con esquema ll; Tratamientos iniciados con esquema lll |  |
 | 2008-2009 | 301 | Tratamientos iniciados con esquema l; Tratamientos iniciados con esquema ll; Tratamientos iniciados con esquema lll | 1.0.4 (2013) |
+
+[^datapackage]: Data Package de Tratamientos iniciados de tuberculosis y lepra (2001-2009) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

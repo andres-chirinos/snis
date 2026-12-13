@@ -1,26 +1,80 @@
 ---
-type: dataset
+type: Dataset
 title: "Sarampión o rubéola (2005-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2005-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/sarampion_rubeola_2005_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/sarampion_rubeola_2005_2025/datapackage.json"
+    title: "Data Package de Sarampión o rubéola (2005-2025)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Sarampión o rubéola (2005-2025)"
+  coverage:
+    temporal:
+      start: "2005-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/sarampion_rubeola_2005_2025/datapackage.json
+      sha256: e136e9d5c7f1d14b05aed61f7827b79b7ce7940ab36b8bab21541289a2de1901
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/sarampion_rubeola_2005_2025/datapackage.json
+      sha256: e136e9d5c7f1d14b05aed61f7827b79b7ce7940ab36b8bab21541289a2de1901
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/sarampion_rubeola_2005_2025/datos.parquet
+      sha256: 73c69feff1318d13b49015b98984d179a8230c4c913da8be28a1b70a0db4aa04
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 23304
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/sarampion_rubeola_2001_2003/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/sarampion_rubeola_2004/readme.md
 ---
 # Sarampión o rubéola (2005-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2005-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2005-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -154,3 +208,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Sarampión / Rubéola | 6.0.1 (2022) | B05 B06 |
 | 2024 | 302a | Sarampión / Rubéola | 7.0.1 (2026) | B05 B06 |
 | 2025 | 302a | 01. Sarampión / Rubéola | 7.0.1 (2026) | B05 B06 |
+
+[^datapackage]: Data Package de Sarampión o rubéola (2005-2025) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

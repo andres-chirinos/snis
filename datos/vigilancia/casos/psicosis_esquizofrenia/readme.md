@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Episodios psicóticos o esquizofrenia"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/psicosis_esquizofrenia/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud mental"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/psicosis_esquizofrenia/datapackage.json"
+    title: "Data Package de Episodios psicóticos o esquizofrenia"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Episodios psicóticos o esquizofrenia"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/psicosis_esquizofrenia/datapackage.json
+      sha256: f1cbb7f77118159a08bb068b7691c6848a62ae09166f0c0fbf1ca327d18cd461
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/psicosis_esquizofrenia/datapackage.json
+      sha256: f1cbb7f77118159a08bb068b7691c6848a62ae09166f0c0fbf1ca327d18cd461
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/psicosis_esquizofrenia/datos.parquet
+      sha256: fccfffff51bec52df632714aeb8a9deeab4486d97783aa8bf8cc6ca9fecc0ba5
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 80024
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Episodios psicóticos o esquizofrenia
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Episodios psicóticos/esquizofrenia | 6.0.0 (2021) | F20 F21 F22 F23 F24 F25 F28 F29 |
 | 2022-2023 | 302b | Episodios psicóticos/esquizofrenia | 6.0.1 (2022) | F20 F21 F22 F23 F24 F25 F28 F29 |
 | 2024-2025 | 302b | Episodios psicóticos/esquizofrenia | 7.0.1 (2026) | F05 F20 F21 F22 F23 F24 F25 F28 F29 F30 F60 |
+
+[^datapackage]: Data Package de Episodios psicóticos o esquizofrenia (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

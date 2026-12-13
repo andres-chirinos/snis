@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Otras violencias (causas externas)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007-2014. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/otras_violencias/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/otras_violencias/datapackage.json"
+    title: "Data Package de Otras violencias (causas externas)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Otras violencias (causas externas)"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/otras_violencias/datapackage.json
+      sha256: 5c3d03e090bf6ca88973ac245f064abf0832dd2edcf8e28556284082d4eb0d1f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/otras_violencias/datapackage.json
+      sha256: 5c3d03e090bf6ca88973ac245f064abf0832dd2edcf8e28556284082d4eb0d1f
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/otras_violencias/datos.parquet
+      sha256: 0e9ecf9bb25e0d7ea63afccc7738f0f387be5cc52e2af607af2367dd2f0926d3
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 184777
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Otras violencias (causas externas)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007-2014. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007-2014. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -98,3 +146,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2008-2009 | 302 | 34 Otras violencias (accidentes, agresiones, leer instructivo) | 1.0.4 (2013) | Y04 Y05 Y06 Y07 |
 | 2010-2013 | 302 | Otras violencias (accidentes, agresiones, leer in | 1.0.4 (2013) | Y04 Y05 Y06 Y07 |
 | 2014 | 302 | Otras violencias (accidentes, agresiones, leer in | 2.0.0 (2014) | Y04 Y05 Y06 Y07 |
+
+[^datapackage]: Data Package de Otras violencias (causas externas) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).

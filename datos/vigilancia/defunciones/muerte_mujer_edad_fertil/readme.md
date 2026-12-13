@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte de mujer de 10 a 59 años"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2019. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_mujer_edad_fertil/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "salud materna"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2019_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_mujer_edad_fertil/datapackage.json"
+    title: "Data Package de Muerte de mujer de 10 a 59 años"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2019_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte de mujer de 10 a 59 años"
+  coverage:
+    temporal:
+      start: "2019-01-01"
+      end: "2019-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_mujer_edad_fertil/datapackage.json
+      sha256: 0ceb29c8b5df57ef6b5bdddf853805900f157952c82554af2c803878ab45f9e7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_mujer_edad_fertil/datapackage.json
+      sha256: 0ceb29c8b5df57ef6b5bdddf853805900f157952c82554af2c803878ab45f9e7
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_mujer_edad_fertil/datos.parquet
+      sha256: 575f6ba35f9b57273f1ec73b0b9051bd60156815b6e323ee6bd8814f1e730f4a
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5365
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte de mujer de 10 a 59 años
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2019. Fuente: SNIS, formularios 302a.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2019. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -108,3 +153,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2019 | 302a | Muerte de Mujer 10-59 años |  |
+
+[^datapackage]: Data Package de Muerte de mujer de 10 a 59 años (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2019_302a.aspx).

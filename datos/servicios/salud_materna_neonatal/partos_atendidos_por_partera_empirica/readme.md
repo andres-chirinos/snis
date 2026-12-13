@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Partos atendidos por partera empirica"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/partos_atendidos_por_partera_empirica/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/partos_atendidos_por_partera_empirica/datapackage.json"
+    title: "Data Package de Partos atendidos por partera empirica"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Partos atendidos por partera empirica"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_partera_empirica/datapackage.json
+      sha256: 96df71d5007b5593df697148c4d5e2db819fb95c43ecf8eb0115f1fe019a915d
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_partera_empirica/datapackage.json
+      sha256: 96df71d5007b5593df697148c4d5e2db819fb95c43ecf8eb0115f1fe019a915d
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_partera_empirica/datos.parquet
+      sha256: acd585daaaa31f9f1f92be156e6231fe5ddca0f3881d27bc68fb78aad1db38ed
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 15640
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Partos atendidos por partera empirica
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -109,3 +157,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Partos atendidos por partera empírica | 6.0.0 (2021) |
 | 2022-2023 | 301a | Partos atendidos por partera empírica | 6.0.1 (2022) |
 | 2024-2025 | 301a | Partos atendidos por partera empirica | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Partos atendidos por partera empirica (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

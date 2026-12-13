@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Enfermedad pulmonar obstructiva crónica (EPOC)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/epoc/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "enfermedad no transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/epoc/datapackage.json"
+    title: "Data Package de Enfermedad pulmonar obstructiva crónica (EPOC)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Enfermedad pulmonar obstructiva crónica (EPOC)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/epoc/datapackage.json
+      sha256: 10c4b958e11ac752cf72de52654586685c258d48041ab7a027ce2e8b99e19503
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/epoc/datapackage.json
+      sha256: 10c4b958e11ac752cf72de52654586685c258d48041ab7a027ce2e8b99e19503
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/epoc/datos.parquet
+      sha256: 7c873649de50cb2a54949b50f26015f35204cf6fa41c48d12ce7cc8724245f25
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 80568
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Enfermedad pulmonar obstructiva crónica (EPOC)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Enfermedad Pulmonar Obstructiva Cronica (EPOC) | 6.0.0 (2021) | J44 |
 | 2022-2023 | 302b | Enfermedad Pulmonar Obstructiva Cronica (EPOC) | 6.0.1 (2022) | J44 |
 | 2024-2025 | 302b | Enfermedad Pulmonar Obstructiva Cronica (EPOC) | 7.0.1 (2026) | J44 |
+
+[^datapackage]: Data Package de Enfermedad pulmonar obstructiva crónica (EPOC) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "VIH: mujeres embarazadas con prueba para sifilis (1ra prueba)"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/control_enfermedades/vih_mujeres_embarazadas_con_prueba_para_sifilis_1ra_prueba/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/vih_mujeres_embarazadas_con_prueba_para_sifilis_1ra_prueba/datapackage.json"
+    title: "Data Package de VIH: mujeres embarazadas con prueba para sifilis (1ra prueba)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "VIH: mujeres embarazadas con prueba para sifilis (1ra prueba)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/vih_mujeres_embarazadas_con_prueba_para_sifilis_1ra_prueba/datapackage.json
+      sha256: 808fb2f04579e4c435de264523e7f5c2d47ee38117deede3bb66273f5096540b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/vih_mujeres_embarazadas_con_prueba_para_sifilis_1ra_prueba/datapackage.json
+      sha256: 808fb2f04579e4c435de264523e7f5c2d47ee38117deede3bb66273f5096540b
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/vih_mujeres_embarazadas_con_prueba_para_sifilis_1ra_prueba/datos.parquet
+      sha256: fe3c4a578153351f14d18d8bf0a14af54af55bf53757eedb677e7b66ad9b1d94
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 13412
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # VIH: mujeres embarazadas con prueba para sifilis (1ra prueba)
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -78,3 +126,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | 4. Nº de Mujeres Embarazadas con Prueba para Sifilis (1ra Prueba) | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de VIH: mujeres embarazadas con prueba para sifilis (1ra prueba) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

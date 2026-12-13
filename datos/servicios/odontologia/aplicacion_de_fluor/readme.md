@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Aplicación de fluor"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/odontologia/aplicacion_de_fluor/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "odontologia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/odontologia/aplicacion_de_fluor/datapackage.json"
+    title: "Data Package de Aplicación de fluor"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Aplicación de fluor"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2020-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/odontologia/aplicacion_de_fluor/datapackage.json
+      sha256: 27ed5c724f22405e052c26ca9c138a0e62745f010caa854879a9c9f5b1289ffe
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/odontologia/aplicacion_de_fluor/datapackage.json
+      sha256: 27ed5c724f22405e052c26ca9c138a0e62745f010caa854879a9c9f5b1289ffe
+      format: parquet
+  distributions:
+    - path: /datos/servicios/odontologia/aplicacion_de_fluor/datos.parquet
+      sha256: 7ba6821166c8b3f2e90c77d959a606edbb35f0e8f13e051ab84b977476e2520d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 242800
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Aplicación de fluor
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -95,3 +143,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2017 | 301a | Aplicación de Fluor | 4.0.0 (2018) |
 | 2018 | 301a | Aplicación de Fluor | 4.0.1 (2018) |
 | 2019-2020 | 301a | Aplicación de Fluor | 5.0.1 (2020) |
+
+[^datapackage]: Data Package de Aplicación de fluor (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx).
