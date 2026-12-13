@@ -1,25 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Tifus exantemático"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2003. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/tifus_exantematico/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "otra transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/tifus_exantematico/datapackage.json"
+    title: "Data Package de Tifus exantemático"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tifus exantemático"
+  coverage:
+    temporal:
+      start: "2003-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/tifus_exantematico/datapackage.json
+      sha256: 962b3d5a18724117683fa96a3a92973169eb9cab06604f9078dfb0db6acdefb6
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/tifus_exantematico/datapackage.json
+      sha256: 962b3d5a18724117683fa96a3a92973169eb9cab06604f9078dfb0db6acdefb6
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/tifus_exantematico/datos.parquet
+      sha256: 55f538f86925174260d2100c0e44ac43eb7a95b133d0a0a52c94a313b8775488
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1402
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/tifus_exantematico_seccion_otras_infecciones/readme.md
 ---
 # Tifus exantemático
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2003. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2003. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -95,3 +142,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2003 | 302 | 27.- Tifus exantemático |  |
+
+[^datapackage]: Data Package de Tifus exantemático (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

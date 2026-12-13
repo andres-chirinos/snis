@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Egresos por diagnóstico (2008-2009)"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/internacion/egresos_por_diagnostico_2008_2009/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/egresos_por_diagnostico_2008_2009/datapackage.json"
+    title: "Data Package de Egresos por diagnóstico (2008-2009)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Egresos por diagnóstico (2008-2009)"
+  coverage:
+    temporal:
+      start: "2008-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2008_2009/datapackage.json
+      sha256: 0916caa0e31d5c269c860a92aef1e32b818ca5f09e2f31e1b3a58059dc550bbb
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2008_2009/datapackage.json
+      sha256: 0916caa0e31d5c269c860a92aef1e32b818ca5f09e2f31e1b3a58059dc550bbb
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/egresos_por_diagnostico_2008_2009/datos.parquet
+      sha256: 4e8b431a18318edc0fca6ae879331a7027f7f496b3dcbd3955dc5f421dc04419
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 22601
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2001_2007/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2010_2014/readme.md
 ---
 # Egresos por diagnóstico (2008-2009)
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -109,3 +161,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2008-2009 | 301 | Diabetes en mayores de 5 años; Diarreas en menores de 5 años; Discapacitados; Hipertensión Arterial en mayores de 5 años; Neumonías en menores de 5 años; Otros en menores de 5 años | 1.0.4 (2013) |
+
+[^datapackage]: Data Package de Egresos por diagnóstico (2008-2009) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

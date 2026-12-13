@@ -1,25 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna dT (difteria y tétanos) (2008-2025)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/vacunas/dt_2008_2025/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/dt_2008_2025/datapackage.json"
+    title: "Data Package de Vacuna dT (difteria y tétanos) (2008-2025)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna dT (difteria y tétanos) (2008-2025)"
+  coverage:
+    temporal:
+      start: "2008-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/dt_2008_2025/datapackage.json
+      sha256: a67f49afeb0087de4437bfe83d72cbac23cf0f22c980de4d94f0457fb6f59bda
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/dt_2008_2025/datapackage.json
+      sha256: a67f49afeb0087de4437bfe83d72cbac23cf0f22c980de4d94f0457fb6f59bda
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/dt_2008_2025/datos.parquet
+      sha256: 5b24309f9118e3f07098f43a0fae0e2e3211890f070cb008615808f698d461df
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1541551
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/dt_2001_2003/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/dt_2004_2007/readme.md
 ---
 # Vacuna dT (difteria y tétanos) (2008-2025)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2025. Fuente: SNIS, formularios 301, 301a.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -162,3 +216,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Vacuna dT (difteria y tétanos) (2008-2025) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

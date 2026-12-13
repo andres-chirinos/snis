@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Tratamientos de chagas (2008-2009)"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/tratamiento_chagas_2008_2009/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/tratamiento_chagas_2008_2009/datapackage.json"
+    title: "Data Package de Tratamientos de chagas (2008-2009)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tratamientos de chagas (2008-2009)"
+  coverage:
+    temporal:
+      start: "2008-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/tratamiento_chagas_2008_2009/datapackage.json
+      sha256: 6201b9b2dccf2c8ee3503a5036ffa7d30e41ce07bc10086da9a8075c3aa013d5
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/tratamiento_chagas_2008_2009/datapackage.json
+      sha256: 6201b9b2dccf2c8ee3503a5036ffa7d30e41ce07bc10086da9a8075c3aa013d5
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/tratamiento_chagas_2008_2009/datos.parquet
+      sha256: 93623712c4d37863433f2a717927c69b803956b58a9a8f1579e90727923c8576
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 6642
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/tratamiento_chagas_2001_2006/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/tratamiento_chagas_2010_2025/readme.md
 ---
 # Tratamientos de chagas (2008-2009)
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -115,3 +164,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2008 | 301 | Tratamientos iniciados en el mes, de recien nacid; Tratamientos iniciados en el mes, en niños(as) de; Tratamientos terminados en el mes, del recien nac; Tratamientos terminados en el mes, en niños(as) d |  |
 | 2009 | 301 | Tratamientos iniciados en el mes, de recien nacido a menores de 1 año; Tratamientos iniciados en el mes, en niños (as) de 1 año a 14 años de edad; Tratamientos terminados en el mes, de recién nacidos a menores de 1 año; Tratamientos terminados en el mes, en niños (as) de 1 año a 14 años de edad |  |
+
+[^datapackage]: Data Package de Tratamientos de chagas (2008-2009) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

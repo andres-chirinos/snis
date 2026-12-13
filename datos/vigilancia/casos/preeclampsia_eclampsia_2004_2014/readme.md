@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Preeclampsia severa o eclampsia (2004-2014)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2014. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/preeclampsia_eclampsia_2004_2014/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud materna"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/preeclampsia_eclampsia_2004_2014/datapackage.json"
+    title: "Data Package de Preeclampsia severa o eclampsia (2004-2014)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Preeclampsia severa o eclampsia (2004-2014)"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/preeclampsia_eclampsia_2004_2014/datapackage.json
+      sha256: b50a1797bc8c777ec0b5f767413efbb43b6d8c2c6dae1cc9b3232529a184d66f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/preeclampsia_eclampsia_2004_2014/datapackage.json
+      sha256: b50a1797bc8c777ec0b5f767413efbb43b6d8c2c6dae1cc9b3232529a184d66f
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/preeclampsia_eclampsia_2004_2014/datos.parquet
+      sha256: 36fa7887d4d66dddaaa64ad666bf991d0560fd52bc9e88e8b262acb3cd08ef1c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 39121
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/preeclampsia_eclampsia_2015_2025/readme.md
 ---
 # Preeclampsia severa o eclampsia (2004-2014)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2014. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2014. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -113,3 +163,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2008-2009 | 302 | 46 Preeclampsia severa/eclampsia | 1.0.4 (2013) |
 | 2010-2013 | 302 | Preeclampsia severa/eclampsia | 1.0.4 (2013) |
 | 2014 | 302 | Preeclampsia severa/eclampsia | 2.0.0 (2014) |
+
+[^datapackage]: Data Package de Preeclampsia severa o eclampsia (2004-2014) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).

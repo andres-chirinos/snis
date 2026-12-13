@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Síndrome de Guillain-Barré (vigilancia de zika)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2017-2018. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/guillain_barre_zika/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "vectorial"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/guillain_barre_zika/datapackage.json"
+    title: "Data Package de Síndrome de Guillain-Barré (vigilancia de zika)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Síndrome de Guillain-Barré (vigilancia de zika)"
+  coverage:
+    temporal:
+      start: "2017-01-01"
+      end: "2018-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/guillain_barre_zika/datapackage.json
+      sha256: 8b0a2b775e40a9951c99ef4586c8e93a4f595d5728dc13fde79b1ae1c63cdbd2
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/guillain_barre_zika/datapackage.json
+      sha256: 8b0a2b775e40a9951c99ef4586c8e93a4f595d5728dc13fde79b1ae1c63cdbd2
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/guillain_barre_zika/datos.parquet
+      sha256: 1c17eeb53d5d4d676042233a0f6b6208afbb211a39a20bbb3f6b39df22eddeb0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2831
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Síndrome de Guillain-Barré (vigilancia de zika)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2017-2018. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2017-2018. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -90,3 +138,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2017 | 302a | Sind. Guillain Barré | 4.0.0 (2018) | G61 |
 | 2018 | 302a | Sind. Guillain Barré Asociado al Zika | 4.0.1 (2018) | U06 |
+
+[^datapackage]: Data Package de Síndrome de Guillain-Barré (vigilancia de zika) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx).

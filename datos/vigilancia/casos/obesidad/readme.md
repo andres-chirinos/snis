@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Obesidad"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/obesidad/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "enfermedad no transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/obesidad/datapackage.json"
+    title: "Data Package de Obesidad"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Obesidad"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/obesidad/datapackage.json
+      sha256: 925c47e9873bd310038a6d287381f7ecb1e799197a55e9aaed3572183d3a23e2
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/obesidad/datapackage.json
+      sha256: 925c47e9873bd310038a6d287381f7ecb1e799197a55e9aaed3572183d3a23e2
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/obesidad/datos.parquet
+      sha256: 9adeedb96d974eb45d6730d5f670e09b6f25899efecf4066b5174a175a5c8ad3
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 414848
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Obesidad
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -111,3 +159,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Obesidad | 6.0.0 (2021) | E65 E66 E67 E68 |
 | 2022-2023 | 302b | Obesidad | 6.0.1 (2022) | E65 E66 E67 E68 |
 | 2024-2025 | 302b | Obesidad | 7.0.1 (2026) | E66 |
+
+[^datapackage]: Data Package de Obesidad (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

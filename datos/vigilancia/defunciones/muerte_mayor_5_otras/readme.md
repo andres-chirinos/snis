@@ -1,26 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Otras muertes en mayores de 5 años"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_mayor_5_otras/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "otras causas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_mayor_5_otras/datapackage.json"
+    title: "Data Package de Otras muertes en mayores de 5 años"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Otras muertes en mayores de 5 años"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_mayor_5_otras/datapackage.json
+      sha256: 159c7a49a52a5a88b821da0bfa334000418dd8041397b8d2f6d72cb3d7ae0c39
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_mayor_5_otras/datapackage.json
+      sha256: 159c7a49a52a5a88b821da0bfa334000418dd8041397b8d2f6d72cb3d7ae0c39
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_mayor_5_otras/datos.parquet
+      sha256: f5e52d774f4c2344c601417e6180bfbefafe9a78b638277e0b9eed9c02c1f50f
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 609475
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Otras muertes en mayores de 5 años
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 302, 302a.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -138,3 +188,7 @@ Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus 
 - 302, 2001-2007: en las variables cuyas columnas "-M" siempre valen 0, "TOTAL-H" es igual a "TOTAL": "-H" contiene a ambos sexos. Esas variables no tienen sexo. En 2004 el grupo 09 (mortalidad) tampoco tiene sexo: hay 79 muertes maternas en "-H" y 94 en "-M".
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
 - 302a, grupo 09, 2021-2025: el encabezado repite "f. 15 - 19 años - F" (pandas lo marca con ".1") y desplaza una posición a todas las columnas siguientes. La columna repetida es "g. 20 - 39 años - D" y cada etiqueta siguiente corresponde a la posición que le sigue. La última etiqueta ("j. 60 años y más - F") no tiene columna propia: en los 15 archivos del grupo 09 de 2021-2025 repite, fila por fila, la primera columna ("a. Menor de 6 meses - D").
+
+[^datapackage]: Data Package de Otras muertes en mayores de 5 años (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

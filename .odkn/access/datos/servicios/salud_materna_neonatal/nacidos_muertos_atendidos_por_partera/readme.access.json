@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/salud_materna_neonatal/nacidos_muertos_atendidos_por_partera/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/salud_materna_neonatal/nacidos_muertos_atendidos_por_partera/datos.parquet",
+      "contract_ref": "datos/servicios/salud_materna_neonatal/nacidos_muertos_atendidos_por_partera/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

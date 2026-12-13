@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Síndrome de rubéola congénita"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/rubeola_congenita/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/rubeola_congenita/datapackage.json"
+    title: "Data Package de Síndrome de rubéola congénita"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Síndrome de rubéola congénita"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/rubeola_congenita/datapackage.json
+      sha256: 24cc091c4bf73f034c69e682c6b394507058a6490cff52a842230933ad74f65b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/rubeola_congenita/datapackage.json
+      sha256: 24cc091c4bf73f034c69e682c6b394507058a6490cff52a842230933ad74f65b
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/rubeola_congenita/datos.parquet
+      sha256: 73d516bfcbaae85cb299bda3425867fda8c9598ffa0f554bf3d469d6a9a30a23
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 4571
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Síndrome de rubéola congénita
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -109,3 +157,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Sindrome de Rubeola congénita | 6.0.1 (2022) | P35 |
 | 2024 | 302a | Sindrome de Rubeola congénita | 7.0.1 (2026) | P35 |
 | 2025 | 302a | 02. Sindrome de Rubeola congénita | 7.0.1 (2026) | P35 |
+
+[^datapackage]: Data Package de Síndrome de rubéola congénita (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

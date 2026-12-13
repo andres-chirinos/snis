@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Intoxicación por alimentos (brotes)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/intoxicacion_alimentos_brotes/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "intoxicación"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/intoxicacion_alimentos_brotes/datapackage.json"
+    title: "Data Package de Intoxicación por alimentos (brotes)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Intoxicación por alimentos (brotes)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/intoxicacion_alimentos_brotes/datapackage.json
+      sha256: a83a65268fed0daed32a60ad1061337c2d63e11d66b44bbc4ca19b4803a3351a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/intoxicacion_alimentos_brotes/datapackage.json
+      sha256: a83a65268fed0daed32a60ad1061337c2d63e11d66b44bbc4ca19b4803a3351a
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/intoxicacion_alimentos_brotes/datos.parquet
+      sha256: 3804126c842a63da793ad75c616a34cc35d1501b49e6c3a69526cd1ee37e655c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 12045
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Intoxicación por alimentos (brotes)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -78,3 +123,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 302, grupo 13 (intoxicaciones), 2001-2003: la variable tiene una sola columna, "TOTAL-M". Se publica sin sexo, como total. Evidencia: la magnitud es la de un total de ambos sexos. Organofosforados suma de 1.700 a 2.208 por gestión en 2001-2003, y plaguicidas, sin sexo, suma 2.170 en 2004 y 2.077 en 2005.
+
+[^datapackage]: Data Package de Intoxicación por alimentos (brotes) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

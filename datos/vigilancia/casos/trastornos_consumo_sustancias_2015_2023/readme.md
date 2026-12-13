@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Trastornos del comportamiento por consumo de sustancias (2015-2023)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2023. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/trastornos_consumo_sustancias_2015_2023/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud mental"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/trastornos_consumo_sustancias_2015_2023/datapackage.json"
+    title: "Data Package de Trastornos del comportamiento por consumo de sustancias (2015-2023)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Trastornos del comportamiento por consumo de sustancias (2015-2023)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2015_2023/datapackage.json
+      sha256: 8e5f35c1fbc4cfc913ea8266baff51036ca06ab48e41b8a9ed5df04c717814e0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2015_2023/datapackage.json
+      sha256: 8e5f35c1fbc4cfc913ea8266baff51036ca06ab48e41b8a9ed5df04c717814e0
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2015_2023/datos.parquet
+      sha256: d525f9534f60d4cc6b39abf01302ef81c9dd651ffc04b26118f82ea3cc01392c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 40999
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/trastornos_consumo_sustancias_2024_2025/readme.md
 ---
 # Trastornos del comportamiento por consumo de sustancias (2015-2023)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2023. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2023. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -131,3 +181,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2020 | 302b | Transtornos de comportamiento por consumo de susta | 5.0.1 (2020) | F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 |
 | 2021 | 302b | Transtornos de comportamiento por consumo de susta | 6.0.0 (2021) | F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 |
 | 2022-2023 | 302b | Transtornos de comportamiento por consumo de susta | 6.0.1 (2022) | F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 |
+
+[^datapackage]: Data Package de Trastornos del comportamiento por consumo de sustancias (2015-2023) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302b.aspx).

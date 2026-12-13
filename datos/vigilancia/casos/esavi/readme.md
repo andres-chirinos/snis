@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Eventos supuestamente atribuidos a la vacunación (ESAVI)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/esavi/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/esavi/datapackage.json"
+    title: "Data Package de Eventos supuestamente atribuidos a la vacunación (ESAVI)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Eventos supuestamente atribuidos a la vacunación (ESAVI)"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/esavi/datapackage.json
+      sha256: 1ff4960be9b23090cd33b99e6952119bbd5edf519eea4a9e084c59b949b87194
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/esavi/datapackage.json
+      sha256: 1ff4960be9b23090cd33b99e6952119bbd5edf519eea4a9e084c59b949b87194
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/esavi/datos.parquet
+      sha256: 432d6fe22756bd8a517b4913021b47fae8dc6587d44a380bdf85672f19b626d7
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 12895
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Eventos supuestamente atribuidos a la vacunación (ESAVI)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -94,3 +142,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | ESAVI (Eventos supuestamente atribuidos a la Vacunación y/o Inmunización) | 6.0.1 (2022) | T88 U12 |
 | 2024 | 302a | ESAVI (Eventos supuestamente atribuidos a la Vacunación y/o Inmunización) | 7.0.1 (2026) | T88 U12 |
 | 2025 | 302a | 25. ESAVI (Eventos supuestamente atribuidos a la Vacunación y/o Inmunización) | 7.0.1 (2026) | T88 U12 |
+
+[^datapackage]: Data Package de Eventos supuestamente atribuidos a la vacunación (ESAVI) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

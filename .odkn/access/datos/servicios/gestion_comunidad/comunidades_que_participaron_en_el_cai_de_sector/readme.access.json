@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/comunidades_que_participaron_en_el_cai_de_sector/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

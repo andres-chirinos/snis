@@ -1,24 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Visitas familiares realizadas"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/visitas_familiares_realizadas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/visitas_familiares_realizadas/datapackage.json"
+    title: "Data Package de Visitas familiares realizadas"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Visitas familiares realizadas"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/visitas_familiares_realizadas/datapackage.json
+      sha256: d5fbf09de3041a23468e94b6077104a1e968628e9d7cc6e049325464f5e7e193
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/visitas_familiares_realizadas/datapackage.json
+      sha256: d5fbf09de3041a23468e94b6077104a1e968628e9d7cc6e049325464f5e7e193
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/visitas_familiares_realizadas/datos.parquet
+      sha256: 4d33633273c482abff18dad2724e69ab5965c5633ba7d29d2cfba9b8e2a0ad3d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 79391
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/primeras_visitas_familares_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/terceras_visitas_familiares/readme.md
 ---
 # Visitas familiares realizadas
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2023. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -109,3 +163,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2019-2020 | 301a | Nº de visitas familiares realizadas | 5.0.1 (2020) |
 | 2021 | 301a | Nº de visitas familiares realizadas | 6.0.0 (2021) |
 | 2022-2023 | 301a | Nº de visitas familiares realizadas | 6.0.1 (2022) |
+
+[^datapackage]: Data Package de Visitas familiares realizadas (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2023.aspx).

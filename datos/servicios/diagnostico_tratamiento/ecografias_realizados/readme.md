@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Ecografias realizados"
 description: "Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/diagnostico_tratamiento/ecografias_realizados/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "diagnostico_tratamiento"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/diagnostico_tratamiento/ecografias_realizados/datapackage.json"
+    title: "Data Package de Ecografias realizados"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Ecografias realizados"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/diagnostico_tratamiento/ecografias_realizados/datapackage.json
+      sha256: 6ddde65a0e413207ceab15d5131879789b5ab4d2ef74b269455f282a0e0ecfc6
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/diagnostico_tratamiento/ecografias_realizados/datapackage.json
+      sha256: 6ddde65a0e413207ceab15d5131879789b5ab4d2ef74b269455f282a0e0ecfc6
+      format: parquet
+  distributions:
+    - path: /datos/servicios/diagnostico_tratamiento/ecografias_realizados/datos.parquet
+      sha256: 2f6b39eeda32766182621a658c203f9fa8a28efb4ff9c931dd99e7e6b6d0fb45
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 62978
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Ecografias realizados
 
-Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b.
+Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -95,3 +140,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2015-2025 | 301b | N° de ecografias realizados |  |
+
+[^datapackage]: Data Package de Ecografias realizados (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

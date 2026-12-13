@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Cáncer de otras localizaciones (2015-2023)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2023. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/cancer_otros_2015_2023/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "cáncer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/cancer_otros_2015_2023/datapackage.json"
+    title: "Data Package de Cáncer de otras localizaciones (2015-2023)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Cáncer de otras localizaciones (2015-2023)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/cancer_otros_2015_2023/datapackage.json
+      sha256: e478042b80d98c3f0eeb22f75c91c4d08867e52912e5374530c897a6d797a1e1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/cancer_otros_2015_2023/datapackage.json
+      sha256: e478042b80d98c3f0eeb22f75c91c4d08867e52912e5374530c897a6d797a1e1
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/cancer_otros_2015_2023/datos.parquet
+      sha256: 0d4a8245cd6f4ef1aafc555bf346e4e181735b606ff081e5d307531ed637a480
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 100683
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/cancer_otros_2024_2025/readme.md
 ---
 # Cáncer de otras localizaciones (2015-2023)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2023. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2023. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -131,3 +181,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2020 | 302b | Cancer en sus distintas formas | 5.0.1 (2020) | C00 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C30 C31 C32 C33 C34 C37 C38 C39 C40 C41 C43 C44 C45 C46 C47 C48 C49 C51 C52 C56 C57 C58 C60 C96 C97 |
 | 2021 | 302b | Cancer en sus distintas formas | 6.0.0 (2021) | C00 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C30 C31 C32 C33 C34 C37 C38 C39 C40 C41 C43 C44 C45 C46 C47 C48 C49 C51 C52 C56 C57 C58 C60 C96 C97 |
 | 2022-2023 | 302b | Cancer en sus distintas formas | 6.0.1 (2022) | C00 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C30 C31 C32 C33 C34 C37 C38 C39 C40 C41 C43 C44 C45 C46 C47 C48 C49 C51 C52 C56 C57 C58 C60 C96 C97 |
+
+[^datapackage]: Data Package de Cáncer de otras localizaciones (2015-2023) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302b.aspx).

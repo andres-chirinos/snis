@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/odontologia/trat_odontologico_integral_terminado/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/odontologia/trat_odontologico_integral_terminado/datos.parquet",
+      "contract_ref": "datos/servicios/odontologia/trat_odontologico_integral_terminado/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

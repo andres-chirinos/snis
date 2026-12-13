@@ -1,25 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Peso para la edad (2015-2025)"
 description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/estado_nutricional/peso_2015_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "estado_nutricional"
   - "Peso"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/estado_nutricional/peso_2015_2025/datapackage.json"
+    title: "Data Package de Peso para la edad (2015-2025)"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Peso para la edad (2015-2025)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/estado_nutricional/peso_2015_2025/datapackage.json
+      sha256: 787a139978b866594e852a395661cf74fd9d9df4d049f276843d8a2d2a1f7915
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/estado_nutricional/peso_2015_2025/datapackage.json
+      sha256: 787a139978b866594e852a395661cf74fd9d9df4d049f276843d8a2d2a1f7915
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/estado_nutricional/peso_2015_2025/datos.parquet
+      sha256: 4bd564196107419579272ec3548facc43ef003b0bd7c3c36aa290d5ec7e2adc2
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1735328
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/peso_2005_2006/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/peso_2007/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/peso_2008_2014/readme.md
 ---
 # Peso para la edad (2015-2025)
 
-Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -144,3 +198,6 @@ Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus 
 - 302b, grupos 01, 05, 06, 07 y 10: el segundo nivel dice NUEVO/REPETIDO, pero las reglas de SOAPS dividen estas variables por sexo. Las muertes por cáncer de mama y de cuello uterino están en REPETIDO en todas las gestiones 2016-2025, y el tabaco y el alcohol (grupo 01, 2024-2025) están sobre todo en NUEVO: REPETIDO es mujer y NUEVO es hombre.
 - 302b, grupo 06: la columna Embarazada se divide en 10-19 y 20-59 años (reglas de SOAPS para el código 3050604). La columna menor es 10-19: NUEVO o MASCULINO es 10-19; REPETIDO o FEMENINO es 20-59.
 - 302 (grupos 11 y 14, 2008-2014) y 302b (grupos 06 y 07): SOAPS cuenta la columna "Menor de 1 año" desde los 2 meses (reglas de 2 a 11 meses).
+
+[^datapackage]: Data Package de Peso para la edad (2015-2025) (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

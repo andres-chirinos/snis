@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Leucemias"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/leucemias/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "cáncer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/leucemias/datapackage.json"
+    title: "Data Package de Leucemias"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Leucemias"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/leucemias/datapackage.json
+      sha256: 45364fa3495264c17885a5f6b5caba4dd64c1ac17e52c085127fadee3b23ec83
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/leucemias/datapackage.json
+      sha256: 45364fa3495264c17885a5f6b5caba4dd64c1ac17e52c085127fadee3b23ec83
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/leucemias/datos.parquet
+      sha256: 31d127aaed90fa7b631ba9b3c8f744d39302fb83ddbe61527050000804ef6ecf
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 42215
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Leucemias
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Leucemias | 6.0.0 (2021) | C90 C91 C92 C93 C94 C95 |
 | 2022-2023 | 302b | Leucemias | 6.0.1 (2022) | C90 C91 C92 C93 C94 C95 |
 | 2024-2025 | 302b | Leucemias | 7.0.1 (2026) | C90 C91 C92 C93 C94 C95 C96 D47 |
+
+[^datapackage]: Data Package de Leucemias (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

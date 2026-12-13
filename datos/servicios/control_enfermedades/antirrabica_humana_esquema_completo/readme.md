@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Antirrábica humana esquema completo"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/antirrabica_humana_esquema_completo/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/antirrabica_humana_esquema_completo/datapackage.json"
+    title: "Data Package de Antirrábica humana esquema completo"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Antirrábica humana esquema completo"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/antirrabica_humana_esquema_completo/datapackage.json
+      sha256: 49902eb3e81ac5b100fe9c63a4208cf0a04159e91bff147979ebfb3f9e459fd3
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/antirrabica_humana_esquema_completo/datapackage.json
+      sha256: 49902eb3e81ac5b100fe9c63a4208cf0a04159e91bff147979ebfb3f9e459fd3
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/antirrabica_humana_esquema_completo/datos.parquet
+      sha256: 78c625d0d13b8c76cd3f51494b8851fd0e0e4b2662c0aa3d84717774a42b1817
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 26561
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Antirrábica humana esquema completo
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -98,3 +146,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Antirrábica humana esquema completo (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).

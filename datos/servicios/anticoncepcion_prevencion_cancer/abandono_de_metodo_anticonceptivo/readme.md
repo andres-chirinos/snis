@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Abandono de método anticonceptivo"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/anticoncepcion_prevencion_cancer/abandono_de_metodo_anticonceptivo/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "anticoncepcion_prevencion_cancer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/anticoncepcion_prevencion_cancer/abandono_de_metodo_anticonceptivo/datapackage.json"
+    title: "Data Package de Abandono de método anticonceptivo"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Abandono de método anticonceptivo"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/abandono_de_metodo_anticonceptivo/datapackage.json
+      sha256: e6efcd65e29517db34891a2cf8516e4f242dd87530c6d7c0baad3e9f9cb9ccdd
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/abandono_de_metodo_anticonceptivo/datapackage.json
+      sha256: e6efcd65e29517db34891a2cf8516e4f242dd87530c6d7c0baad3e9f9cb9ccdd
+      format: parquet
+  distributions:
+    - path: /datos/servicios/anticoncepcion_prevencion_cancer/abandono_de_metodo_anticonceptivo/datos.parquet
+      sha256: 1fdbb70d5eb4256eb16817e0fbe8615dea7193a570a01bfbf05845d82339de83
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 24893
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Abandono de método anticonceptivo
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -93,3 +141,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Abandono de Método Anticonceptivo | 6.0.0 (2021) |
 | 2022-2023 | 301a | Abandono de Método Anticonceptivo | 6.0.1 (2022) |
 | 2024-2025 | 301a | Abandono de Método Anticonceptivo | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Abandono de método anticonceptivo (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

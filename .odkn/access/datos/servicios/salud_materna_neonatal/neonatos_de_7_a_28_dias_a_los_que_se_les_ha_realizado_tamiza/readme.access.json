@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datos.parquet",
+      "contract_ref": "datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

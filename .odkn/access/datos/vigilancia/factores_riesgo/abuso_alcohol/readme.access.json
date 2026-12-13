@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/vigilancia/factores_riesgo/abuso_alcohol/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/vigilancia/factores_riesgo/abuso_alcohol/datos.parquet",
+      "contract_ref": "datos/vigilancia/factores_riesgo/abuso_alcohol/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

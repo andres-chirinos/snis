@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Sífilis"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/sifilis/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "transmisión sexual"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/sifilis/datapackage.json"
+    title: "Data Package de Sífilis"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Sífilis"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/sifilis/datapackage.json
+      sha256: 9033e111d98e9d5400f6c8d82700b16104c17fc9272cb636e052e4c297fe05d7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/sifilis/datapackage.json
+      sha256: 9033e111d98e9d5400f6c8d82700b16104c17fc9272cb636e052e4c297fe05d7
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/sifilis/datos.parquet
+      sha256: 4c7de5a902d6b00956ad6efcc3639abc30b34b7127619c636510d9663a684a2b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 8388
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Sífilis
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -89,3 +134,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2003 | 302 | 34.- Sífilis |  |
+
+[^datapackage]: Data Package de Sífilis (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2001.aspx).

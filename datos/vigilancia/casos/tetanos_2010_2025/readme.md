@@ -1,26 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Tétanos (neonatal y del adulto) (2010-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/tetanos_2010_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/tetanos_2010_2025/datapackage.json"
+    title: "Data Package de Tétanos (neonatal y del adulto) (2010-2025)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tétanos (neonatal y del adulto) (2010-2025)"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/tetanos_2010_2025/datapackage.json
+      sha256: c6ecc79d1aa7c7073e6c2d280b4d5588fe8c5d1d1a97de52c7a22755035ec365
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/tetanos_2010_2025/datapackage.json
+      sha256: c6ecc79d1aa7c7073e6c2d280b4d5588fe8c5d1d1a97de52c7a22755035ec365
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/tetanos_2010_2025/datos.parquet
+      sha256: 12d0e5cca741a993e494da94988c6da0a478f39b4387d67bc7201aedcc4d92a0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 9521
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/tetanos_2001_2009/readme.md
 ---
 # Tétanos (neonatal y del adulto) (2010-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -141,3 +193,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Tétanos neonatal / adulto | 6.0.0 (2021) | A33 A34 A35 |
 | 2022-2023 | 302a | Tétanos neonatal / adulto | 6.0.1 (2022) | A33 A34 A35 |
 | 2024-2025 | 302a | 1. Tétanos neonatal / adulto | 7.0.1 (2026) | A33 A34 A35 |
+
+[^datapackage]: Data Package de Tétanos (neonatal y del adulto) (2010-2025) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

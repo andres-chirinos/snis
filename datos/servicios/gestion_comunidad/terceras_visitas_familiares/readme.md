@@ -1,24 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Terceras visitas familiares"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/terceras_visitas_familiares/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/terceras_visitas_familiares/datapackage.json"
+    title: "Data Package de Terceras visitas familiares"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Terceras visitas familiares"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/terceras_visitas_familiares/datapackage.json
+      sha256: 858d05158afd039711ad13f3c3f158c9eeef4f676a0cbb6e3283944447a5901c
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/terceras_visitas_familiares/datapackage.json
+      sha256: 858d05158afd039711ad13f3c3f158c9eeef4f676a0cbb6e3283944447a5901c
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/terceras_visitas_familiares/datos.parquet
+      sha256: dc0dc8ef6f853d7f9bb74928d813ec97078f97a7caaa4d00e025211500ef9eda
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 19023
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/visitas_familiares_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/primeras_visitas_familares_realizadas/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/gestion_comunidad/segundas_visitas_familiares_realizadas/readme.md
 ---
 # Terceras visitas familiares
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -96,3 +150,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | 9.25 Nro de Terceras visitas Familiares | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Terceras visitas familiares (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

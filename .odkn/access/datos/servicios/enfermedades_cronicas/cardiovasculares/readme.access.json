@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/enfermedades_cronicas/cardiovasculares/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/enfermedades_cronicas/cardiovasculares/datos.parquet",
+      "contract_ref": "datos/servicios/enfermedades_cronicas/cardiovasculares/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

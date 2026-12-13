@@ -1,25 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Tuberculosis por forma (2004-2007)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/tuberculosis_por_forma_2004_2007/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "tuberculosis y lepra"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/tuberculosis_por_forma_2004_2007/datapackage.json"
+    title: "Data Package de Tuberculosis por forma (2004-2007)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tuberculosis por forma (2004-2007)"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2007-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/tuberculosis_por_forma_2004_2007/datapackage.json
+      sha256: 2650ce3dd481d0df663732145b09831e5674313cde2ac84a083c101648f79218
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/tuberculosis_por_forma_2004_2007/datapackage.json
+      sha256: 2650ce3dd481d0df663732145b09831e5674313cde2ac84a083c101648f79218
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/tuberculosis_por_forma_2004_2007/datos.parquet
+      sha256: 39146daa97ebb3b2db50dbba7538a7745d9b9f1ef78dadcdb756b91274658826
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 61979
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/tuberculosis_por_forma_2001_2003/readme.md
 ---
 # Tuberculosis por forma (2004-2007)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2007. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -123,3 +170,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 302, 2001-2007: en las variables cuyas columnas "-M" siempre valen 0, "TOTAL-H" es igual a "TOTAL": "-H" contiene a ambos sexos. Esas variables no tienen sexo. En 2004 el grupo 09 (mortalidad) tampoco tiene sexo: hay 79 muertes maternas en "-H" y 94 en "-M".
+
+[^datapackage]: Data Package de Tuberculosis por forma (2004-2007) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx).

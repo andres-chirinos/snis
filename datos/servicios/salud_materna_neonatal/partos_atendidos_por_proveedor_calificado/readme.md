@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Partos atendidos por proveedor calificado"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/partos_atendidos_por_proveedor_calificado/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/partos_atendidos_por_proveedor_calificado/datapackage.json"
+    title: "Data Package de Partos atendidos por proveedor calificado"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Partos atendidos por proveedor calificado"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_proveedor_calificado/datapackage.json
+      sha256: c866ab151977f350389980dc14c74e23ef452eef426dd4524c1f5d773d2abbf9
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_proveedor_calificado/datapackage.json
+      sha256: c866ab151977f350389980dc14c74e23ef452eef426dd4524c1f5d773d2abbf9
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_proveedor_calificado/datos.parquet
+      sha256: ab874f52ca7077ba80fdaabd57a135b851b47b8a64d5d9ba6e3239aa7c49a999
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 141825
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_personal_de_salud/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/salud_materna_neonatal/partos_atendidos_por_personal_de_salud_calificado/readme.md
 ---
 # Partos atendidos por proveedor calificado
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -130,3 +182,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Partos atendidos por proveedor calificado | 6.0.0 (2021) |
 | 2022-2023 | 301a | Partos atendidos por proveedor calificado | 6.0.1 (2022) |
 | 2024-2025 | 301a | Partos atendidos por proveedor calificado | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Partos atendidos por proveedor calificado (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

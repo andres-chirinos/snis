@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: tratamientos terminados en el mes"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes/datapackage.json"
+    title: "Data Package de Malaria: tratamientos terminados en el mes"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: tratamientos terminados en el mes"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2003-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes/datapackage.json
+      sha256: 3d15b98e53df2665ed1e133a05f3c95b5380c5f316d18b440a1b6f53fb77173d
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes/datapackage.json
+      sha256: 3d15b98e53df2665ed1e133a05f3c95b5380c5f316d18b440a1b6f53fb77173d
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes/datos.parquet
+      sha256: e8b83226ac4045eb00788921fab534f5ccf5958d2cc1e05f4330a295197ab610
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 10214
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_falcipar/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_vivax/readme.md
 ---
 # Malaria: tratamientos terminados en el mes
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2003. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -95,3 +144,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2003 | 301 | Tratamientos terminados en el mes |  |
+
+[^datapackage]: Data Package de Malaria: tratamientos terminados en el mes (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx).

@@ -1,24 +1,71 @@
 ---
-type: dataset
+type: Dataset
 title: "Sueros (formulario 301b)"
 description: "Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/diagnostico_tratamiento/sueros_301b/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "diagnostico_tratamiento"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/diagnostico_tratamiento/sueros_301b/datapackage.json"
+    title: "Data Package de Sueros (formulario 301b)"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Sueros (formulario 301b)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/diagnostico_tratamiento/sueros_301b/datapackage.json
+      sha256: 28c5dd0997f91979e7f44079ccd491ca592c90d54c3678df80965201f7a68e0a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/diagnostico_tratamiento/sueros_301b/datapackage.json
+      sha256: 28c5dd0997f91979e7f44079ccd491ca592c90d54c3678df80965201f7a68e0a
+      format: parquet
+  distributions:
+    - path: /datos/servicios/diagnostico_tratamiento/sueros_301b/datos.parquet
+      sha256: 6635b6da8b22fa688c166ef3d4ff274a3d3064b583ba0ee780544d2d97e46d7b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 15206
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/diagnostico_tratamiento/sueros/readme.md
 ---
 # Sueros (formulario 301b)
 
-Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.
+Estudios y procedimientos realizados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -103,3 +150,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 301b, actividades de enfermería, 2024-2025: cada variable tiene tres columnas sin rótulo ("Sueros", "Sueros1", "Sueros2") que suman el total. El formulario 301b de 2024 tiene, en ese orden, las columnas emergencias, consulta externa e internación, y el instructivo de 2024 nombra los mismos servicios: se publican como esos servicios.
+
+[^datapackage]: Data Package de Sueros (formulario 301b) (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

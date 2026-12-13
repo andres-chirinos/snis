@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Insumos anticonceptivos entregados o insertados (2001-2014)"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/anticoncepcion_prevencion_cancer/insumos_anticonceptivos_2001_2014/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "anticoncepcion_prevencion_cancer"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/anticoncepcion_prevencion_cancer/insumos_anticonceptivos_2001_2014/datapackage.json"
+    title: "Data Package de Insumos anticonceptivos entregados o insertados (2001-2014)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Insumos anticonceptivos entregados o insertados (2001-2014)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/insumos_anticonceptivos_2001_2014/datapackage.json
+      sha256: 6b3782d19c30d01a7f9a70ca20b1b90199c371439a316116644927421dd719b1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/insumos_anticonceptivos_2001_2014/datapackage.json
+      sha256: 6b3782d19c30d01a7f9a70ca20b1b90199c371439a316116644927421dd719b1
+      format: parquet
+  distributions:
+    - path: /datos/servicios/anticoncepcion_prevencion_cancer/insumos_anticonceptivos_2001_2014/datos.parquet
+      sha256: e89bd26fbe8153ec43fcae503d3f063f261c8862da63829cf4a6db622fc6c9fa
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 246883
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/anticoncepcion_prevencion_cancer/insumos_anticonceptivos_2015_2025/readme.md
 ---
 # Insumos anticonceptivos entregados o insertados (2001-2014)
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -123,3 +173,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Insumos anticonceptivos entregados o insertados (2001-2014) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).

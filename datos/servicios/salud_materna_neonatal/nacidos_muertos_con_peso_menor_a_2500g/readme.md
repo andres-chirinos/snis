@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Nacidos muertos con peso menor a 2500 g"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/nacidos_muertos_con_peso_menor_a_2500g/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/nacidos_muertos_con_peso_menor_a_2500g/datapackage.json"
+    title: "Data Package de Nacidos muertos con peso menor a 2500 g"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Nacidos muertos con peso menor a 2500 g"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/nacidos_muertos_con_peso_menor_a_2500g/datapackage.json
+      sha256: b3f3940149734b46354397330ef620884030faf0a59210a26b901c88f3654bee
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/nacidos_muertos_con_peso_menor_a_2500g/datapackage.json
+      sha256: b3f3940149734b46354397330ef620884030faf0a59210a26b901c88f3654bee
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/nacidos_muertos_con_peso_menor_a_2500g/datos.parquet
+      sha256: 7e27a49b847e63559ac5f390491dcf9ad931503d2e0231a8399eb138ed39223a
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 35775
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Nacidos muertos con peso menor a 2500 g
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -117,3 +167,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Nacidos muertos con peso menor a 2500 g (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

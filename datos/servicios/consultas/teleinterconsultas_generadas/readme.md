@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Teleinterconsultas generadas"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/consultas/teleinterconsultas_generadas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "consultas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/consultas/teleinterconsultas_generadas/datapackage.json"
+    title: "Data Package de Teleinterconsultas generadas"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Teleinterconsultas generadas"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/consultas/teleinterconsultas_generadas/datapackage.json
+      sha256: 8537df654fbb92828ca5a863c4aae17855413418d81d3018653cdb2a7cf3fa52
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/consultas/teleinterconsultas_generadas/datapackage.json
+      sha256: 8537df654fbb92828ca5a863c4aae17855413418d81d3018653cdb2a7cf3fa52
+      format: parquet
+  distributions:
+    - path: /datos/servicios/consultas/teleinterconsultas_generadas/datos.parquet
+      sha256: f433ecb9d852baa768c061f07d07b0aaeeeaecc3bcfd7790e3ad041509b62f96
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 111029
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Teleinterconsultas generadas
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -93,3 +141,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | Nro de Teleinterconsultas generadas N; Nro de Teleinterconsultas generadas S | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Teleinterconsultas generadas (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

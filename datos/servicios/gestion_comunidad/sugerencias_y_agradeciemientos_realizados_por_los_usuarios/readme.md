@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Sugerencias y agradeciemientos realizados por los usuarios"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datapackage.json"
+    title: "Data Package de Sugerencias y agradeciemientos realizados por los usuarios"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Sugerencias y agradeciemientos realizados por los usuarios"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datapackage.json
+      sha256: cc77fd1b191ef40563612e05ec013097b49184be0dc586b2b0af3399373d70b3
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datapackage.json
+      sha256: cc77fd1b191ef40563612e05ec013097b49184be0dc586b2b0af3399373d70b3
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/sugerencias_y_agradeciemientos_realizados_por_los_usuarios/datos.parquet
+      sha256: eea18ab88012fbb5c84d0451dbe9d8272900c6796db2d9d55b31777a71bd7b20
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 35677
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Sugerencias y agradeciemientos realizados por los usuarios
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -88,3 +136,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Nº de sugerencias y agradeciemientos realizados por los usuarios | 6.0.0 (2021) |
 | 2022-2023 | 301a | Nº de sugerencias y agradeciemientos realizados por los usuarios | 6.0.1 (2022) |
 | 2024-2025 | 301a | Nº de sugerencias y agradeciemientos realizados por los usuarios | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Sugerencias y agradeciemientos realizados por los usuarios (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

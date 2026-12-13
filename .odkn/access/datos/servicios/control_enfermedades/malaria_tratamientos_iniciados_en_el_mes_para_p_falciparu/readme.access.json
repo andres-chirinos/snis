@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_falciparu/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_falciparu/datos.parquet",
+      "contract_ref": "datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_falciparu/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

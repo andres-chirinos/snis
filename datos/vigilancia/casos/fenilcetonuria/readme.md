@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Fenilcetonuria"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/fenilcetonuria/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "metabólica congénita"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/fenilcetonuria/datapackage.json"
+    title: "Data Package de Fenilcetonuria"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Fenilcetonuria"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/fenilcetonuria/datapackage.json
+      sha256: 7e114d857d1baaa8ccf70922abe7b90e70578eb393429cad76d369e822bc9257
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/fenilcetonuria/datapackage.json
+      sha256: 7e114d857d1baaa8ccf70922abe7b90e70578eb393429cad76d369e822bc9257
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/fenilcetonuria/datos.parquet
+      sha256: bf02ce8d4576d2200e478c95c1e4a2a26de40bee6ca1f2609be27301306efdb5
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 1755
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Fenilcetonuria
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -89,3 +137,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | Fenilcetonuria | 7.0.1 (2026) | E70 |
 | 2025 | 302a | 4. Fenilcetonuria | 7.0.1 (2026) | E70 |
+
+[^datapackage]: Data Package de Fenilcetonuria (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

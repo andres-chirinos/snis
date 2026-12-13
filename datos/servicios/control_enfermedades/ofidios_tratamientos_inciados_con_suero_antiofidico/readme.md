@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Ofidios: tratamientos inciados con suero antiofidico"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/control_enfermedades/ofidios_tratamientos_inciados_con_suero_antiofidico/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/ofidios_tratamientos_inciados_con_suero_antiofidico/datapackage.json"
+    title: "Data Package de Ofidios: tratamientos inciados con suero antiofidico"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Ofidios: tratamientos inciados con suero antiofidico"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/ofidios_tratamientos_inciados_con_suero_antiofidico/datapackage.json
+      sha256: ad3bc017d78dd04dc8259c4e73187effb5bb636332bc614364fa8be112928958
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/ofidios_tratamientos_inciados_con_suero_antiofidico/datapackage.json
+      sha256: ad3bc017d78dd04dc8259c4e73187effb5bb636332bc614364fa8be112928958
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/ofidios_tratamientos_inciados_con_suero_antiofidico/datos.parquet
+      sha256: 5c358d819ce04bde49d030038cd3c1fb7a93d9b5736c6f6fafa9b4ebe31ce5ac
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 4323
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Ofidios: tratamientos inciados con suero antiofidico
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -78,3 +123,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | Nro. De tratamientos inciados con suero antiofidico |  |
+
+[^datapackage]: Data Package de Ofidios: tratamientos inciados con suero antiofidico (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

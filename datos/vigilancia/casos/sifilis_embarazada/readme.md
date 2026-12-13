@@ -1,26 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Sífilis en la mujer embarazada"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/sifilis_embarazada/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "transmisión sexual"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/sifilis_embarazada/datapackage.json"
+    title: "Data Package de Sífilis en la mujer embarazada"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Sífilis en la mujer embarazada"
+  coverage:
+    temporal:
+      start: "2011-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/sifilis_embarazada/datapackage.json
+      sha256: 5b376705f09510e7a1046e75bda29a24c40372612d1ac17f1abaa524147ec0d6
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/sifilis_embarazada/datapackage.json
+      sha256: 5b376705f09510e7a1046e75bda29a24c40372612d1ac17f1abaa524147ec0d6
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/sifilis_embarazada/datos.parquet
+      sha256: 593c3792ba675f73215f97efd250e9403fa849e62d1a1a2a629d88adf6a11854
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 44570
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Sífilis en la mujer embarazada
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2011-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -133,3 +183,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Sífilis en la mujer embarazada* | 6.0.0 (2021) | O98 |
 | 2022-2023 | 302a | Sífilis en la mujer embarazada* | 6.0.1 (2022) | O98 |
 | 2024-2025 | 302a | 3. Sífilis en la mujer embarazada (confirmado por laboratorio)* | 7.0.1 (2026) | O98 |
+
+[^datapackage]: Data Package de Sífilis en la mujer embarazada (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

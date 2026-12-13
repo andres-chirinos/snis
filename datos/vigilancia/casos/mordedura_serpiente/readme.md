@@ -1,26 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Mordedura o envenenamiento por serpiente"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/mordedura_serpiente/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "lesiones por animales"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/mordedura_serpiente/datapackage.json"
+    title: "Data Package de Mordedura o envenenamiento por serpiente"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Mordedura o envenenamiento por serpiente"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/mordedura_serpiente/datapackage.json
+      sha256: 26c47cbab97912afd4e1ef5dac0b10a5df8cab13c7c8b2adcc52b0389d15cf87
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/mordedura_serpiente/datapackage.json
+      sha256: 26c47cbab97912afd4e1ef5dac0b10a5df8cab13c7c8b2adcc52b0389d15cf87
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/mordedura_serpiente/datos.parquet
+      sha256: 66a5bf56228f63d45e7d25bc3e6cc7b1198b0c8e96ed21d0a9883d7d8692dca4
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 64619
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Mordedura o envenenamiento por serpiente
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -118,3 +168,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | N° de personas con evenenamiento por mordedura de serpientes venenosas | 6.0.0 (2021) | T63 |
 | 2022-2023 | 302a | N° de personas con evenenamiento por mordedura de serpientes venenosas | 6.0.1 (2022) | T63 |
 | 2024-2025 | 302a | 5. N° de personas con envenenamiento por mordedura de serpientes venenosas | 7.0.1 (2026) | T63 |
+
+[^datapackage]: Data Package de Mordedura o envenenamiento por serpiente (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

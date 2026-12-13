@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: tratamientos terminados en el mes para p.vivax"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_vivax/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_vivax/datapackage.json"
+    title: "Data Package de Malaria: tratamientos terminados en el mes para p.vivax"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: tratamientos terminados en el mes para p.vivax"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2004-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_vivax/datapackage.json
+      sha256: 7ec707ae8c326754a00537eaf40c62d3406c5d527dbd81634b2c88634b8b3603
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_vivax/datapackage.json
+      sha256: 7ec707ae8c326754a00537eaf40c62d3406c5d527dbd81634b2c88634b8b3603
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_vivax/datos.parquet
+      sha256: 7d8eda2cdb51252adcb3329d213cbc5e4e7918b63c769b23e64031ebd50712c1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5846
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_terminados_en_el_mes_para_p_falcipar/readme.md
 ---
 # Malaria: tratamientos terminados en el mes para p.vivax
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2004. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -93,3 +142,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2004 | 301 | Tratamientos terminados en el mes para P.vivax |  |
+
+[^datapackage]: Data Package de Malaria: tratamientos terminados en el mes para p.vivax (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2001.aspx).

@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Microcefalia (vigilancia de zika)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2017-2018. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/microcefalia_zika/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "vectorial"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/microcefalia_zika/datapackage.json"
+    title: "Data Package de Microcefalia (vigilancia de zika)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Microcefalia (vigilancia de zika)"
+  coverage:
+    temporal:
+      start: "2017-01-01"
+      end: "2018-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/microcefalia_zika/datapackage.json
+      sha256: f3a80f56c530f7d63ec67d4667588abafbd6dd313af28abbff39ea90ef496f5e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/microcefalia_zika/datapackage.json
+      sha256: f3a80f56c530f7d63ec67d4667588abafbd6dd313af28abbff39ea90ef496f5e
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/microcefalia_zika/datos.parquet
+      sha256: 9a14e616e4a23b8483833b0ea40056eb98922fff800a7df4d1ee5d2dbe7da9f8
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2906
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Microcefalia (vigilancia de zika)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2017-2018. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2017-2018. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -89,3 +137,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2017 | 302a | Microcefalia | 4.0.0 (2018) | Q02 |
 | 2018 | 302a | Microcefalia Asociado al Zika | 4.0.1 (2018) | U06 |
+
+[^datapackage]: Data Package de Microcefalia (vigilancia de zika) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2018_302a.aspx).

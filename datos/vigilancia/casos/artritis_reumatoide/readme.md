@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Artritis reumatoide"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/artritis_reumatoide/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "enfermedad no transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/artritis_reumatoide/datapackage.json"
+    title: "Data Package de Artritis reumatoide"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Artritis reumatoide"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/artritis_reumatoide/datapackage.json
+      sha256: 286360072a8be410f33cf5bde70951f60c37a5d60ad895005edc4df2e0e7d740
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/artritis_reumatoide/datapackage.json
+      sha256: 286360072a8be410f33cf5bde70951f60c37a5d60ad895005edc4df2e0e7d740
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/artritis_reumatoide/datos.parquet
+      sha256: 683aa1120bc39574f08d5212a47c6b21720bdd15a423295e86a52749c05d3e2a
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 563252
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Artritis reumatoide
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Artritis reumatoidea | 6.0.0 (2021) | M05 M06 |
 | 2022-2023 | 302b | Artritis reumatoidea | 6.0.1 (2022) | M05 M06 |
 | 2024-2025 | 302b | Artritis reumatoidea | 7.0.1 (2026) | M05 M06 |
+
+[^datapackage]: Data Package de Artritis reumatoide (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

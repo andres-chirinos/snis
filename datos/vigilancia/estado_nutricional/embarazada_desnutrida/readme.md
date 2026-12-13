@@ -1,26 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Embarazada desnutrida"
 description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2007-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b."
-status: active
+resource: "/datos/vigilancia/estado_nutricional/embarazada_desnutrida/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "estado_nutricional"
   - "Estado nutricional de la embarazada"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/estado_nutricional/embarazada_desnutrida/datapackage.json"
+    title: "Data Package de Embarazada desnutrida"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Embarazada desnutrida"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2025-12-31"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/estado_nutricional/embarazada_desnutrida/datapackage.json
+      sha256: 477254d2293afc2048e902b46e5a9dad32119c7bef46fb635a33d168342b9b51
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/estado_nutricional/embarazada_desnutrida/datapackage.json
+      sha256: 477254d2293afc2048e902b46e5a9dad32119c7bef46fb635a33d168342b9b51
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/estado_nutricional/embarazada_desnutrida/datos.parquet
+      sha256: 525bea36f25215f875ef1f90a7856b875f2e8f6333991c33422df8ddf16114e8
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 149461
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Embarazada desnutrida
 
-Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2007-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b.
+Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana o mes y municipio, en las gestiones 2007-2018, 2020-2025. Fuente: SNIS, formularios 302, 302b.[^datapackage][^snis-form-302][^snis-form-302b]
 
 ## Qué es
 
@@ -123,3 +172,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 302b, grupo 06: la columna Embarazada se divide en 10-19 y 20-59 años (reglas de SOAPS para el código 3050604). La columna menor es 10-19: NUEVO o MASCULINO es 10-19; REPETIDO o FEMENINO es 20-59.
+
+[^datapackage]: Data Package de Embarazada desnutrida (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

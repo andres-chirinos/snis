@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte neonatal temprana (menos de 7 días)"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_neonatal_temprana/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "perinatal e infantil"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_neonatal_temprana/datapackage.json"
+    title: "Data Package de Muerte neonatal temprana (menos de 7 días)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte neonatal temprana (menos de 7 días)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_neonatal_temprana/datapackage.json
+      sha256: 49220e4d2772ba5396bfe9c970ca0bab6f66d71b0323d81c00a90cd81d886ad4
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_neonatal_temprana/datapackage.json
+      sha256: 49220e4d2772ba5396bfe9c970ca0bab6f66d71b0323d81c00a90cd81d886ad4
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_neonatal_temprana/datos.parquet
+      sha256: 868a9c002a2f977de86557888e4ffdb8ce5a6a667f820b64ad5a5b8b679f2b02
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 43256
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte neonatal temprana (menos de 7 días)
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 302.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -107,3 +155,6 @@ Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus 
 
 - 302, 2001-2007: en las variables cuyas columnas "-M" siempre valen 0, "TOTAL-H" es igual a "TOTAL": "-H" contiene a ambos sexos. Esas variables no tienen sexo. En 2004 el grupo 09 (mortalidad) tampoco tiene sexo: hay 79 muertes maternas en "-H" y 94 en "-M".
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Muerte neonatal temprana (menos de 7 días) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).

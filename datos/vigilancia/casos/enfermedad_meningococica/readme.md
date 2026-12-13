@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Enfermedad meningocócica"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/enfermedad_meningococica/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "otra transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/enfermedad_meningococica/datapackage.json"
+    title: "Data Package de Enfermedad meningocócica"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Enfermedad meningocócica"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/enfermedad_meningococica/datapackage.json
+      sha256: 58ee67acd1fe0c7a732d4c81b82ea100151a9f827ff3870608750de14e4fb5a4
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/enfermedad_meningococica/datapackage.json
+      sha256: 58ee67acd1fe0c7a732d4c81b82ea100151a9f827ff3870608750de14e4fb5a4
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/enfermedad_meningococica/datos.parquet
+      sha256: 074806527bbc22e3afdd08bddfe14e9782a6242f7a05108ee58640c9ba181e45
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5237
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_meningococica/readme.md
 ---
 # Enfermedad meningocócica
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -135,3 +185,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Enfermedad Meningocócica | 6.0.1 (2022) | A39 G01 |
 | 2024 | 302a | Enfermedad Meningocócica | 7.0.1 (2026) | A39 G01 |
 | 2025 | 302a | 09. Enfermedad Meningocócica | 7.0.1 (2026) | A39 G01 |
+
+[^datapackage]: Data Package de Enfermedad meningocócica (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

@@ -1,17 +1,25 @@
 ---
-type: operations
+type: Pipeline
 title: "Descarga de tableros del SNIS"
 description: "Copia fiel de los tableros de estadísticas del SNIS (2001-2025) y programa extractor."
-status: active
+status: stable
 tags:
   - snis
   - descarga
   - extraccion
+  - "TLP:CLEAR"
+sources:
+  - id: portal-snis
+    resource: "https://estadisticas.minsalud.gob.bo/"
+    title: "Portal de estadísticas del SNIS (Ministerio de Salud y Deportes de Bolivia)"
+generated:
+  by: "antigravity/odkn-v0.4"
+  at: "2026-12-13T01:25:00Z"
 ---
 
 # Descarga
 
-Copia fiel de los tableros de estadísticas del SNIS (Ministerio de Salud y Deportes de Bolivia), 2001–2025, por municipio y por semana o mes. Es la primera etapa del repositorio. Las tablas para análisis están en [`../datos`](../datos).
+Copia fiel de los tableros de estadísticas del SNIS (Ministerio de Salud y Deportes de Bolivia), 2001–2025, por municipio y por semana o mes.[^portal-snis] Es la primera etapa del repositorio. Las tablas para análisis están en [`../datos`](../datos).
 
 ## Contenido
 
@@ -59,3 +67,5 @@ python extraer_snis.py
 ```
 
 `extraer_snis.py --help` muestra las opciones para limitar gestiones, formularios y número de procesos.
+
+[^portal-snis]: Portal de estadísticas del SNIS (https://estadisticas.minsalud.gob.bo/).

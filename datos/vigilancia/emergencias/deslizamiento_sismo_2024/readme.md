@@ -1,25 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Deslizamiento (2024)"
 description: "Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/emergencias/deslizamiento_sismo_2024/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "emergencias"
   - "emergencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2024_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/emergencias/deslizamiento_sismo_2024/datapackage.json"
+    title: "Data Package de Deslizamiento (2024)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2024_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Deslizamiento (2024)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2024-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/emergencias/deslizamiento_sismo_2024/datapackage.json
+      sha256: 71d822248f3d7af91d09ba237299d8e48bb5c5dd02dea9aa0d991caf6d6ffa4a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/emergencias/deslizamiento_sismo_2024/datapackage.json
+      sha256: 71d822248f3d7af91d09ba237299d8e48bb5c5dd02dea9aa0d991caf6d6ffa4a
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/emergencias/deslizamiento_sismo_2024/datos.parquet
+      sha256: b94cf5313de88264acc8a829de70b6f122e2ea99aa8ee26e04bbc132f2e5a02c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 2335
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/emergencias/deslizamiento_sismo_2010_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/emergencias/deslizamiento_sismo_2015_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/emergencias/deslizamiento_sismo_2025/readme.md
 ---
 # Deslizamiento (2024)
 
-Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024. Fuente: SNIS, formularios 302a.
+Eventos y personas afectadas en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -113,3 +164,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024 | 302a | Deslizamiento |  |
+
+[^datapackage]: Data Package de Deslizamiento (2024) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2024_302a.aspx).

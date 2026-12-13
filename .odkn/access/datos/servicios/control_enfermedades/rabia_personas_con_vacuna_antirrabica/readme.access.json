@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/control_enfermedades/rabia_personas_con_vacuna_antirrabica/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/control_enfermedades/rabia_personas_con_vacuna_antirrabica/datos.parquet",
+      "contract_ref": "datos/servicios/control_enfermedades/rabia_personas_con_vacuna_antirrabica/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

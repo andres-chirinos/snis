@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/consultas/consulta_externa_por_especialidad/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/consultas/consulta_externa_por_especialidad/datos.parquet",
+      "contract_ref": "datos/servicios/consultas/consulta_externa_por_especialidad/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6474967
+    }
+  ]
+}

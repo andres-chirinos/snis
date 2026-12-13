@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "PCD referidos a unidades de calificación de discapacidad"
 description: "Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 301, 301a."
-status: active
+resource: "/datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "referencias"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datapackage.json"
+    title: "Data Package de PCD referidos a unidades de calificación de discapacidad"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "PCD referidos a unidades de calificación de discapacidad"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datapackage.json
+      sha256: 03372395e157676916ed17e1a638d7418ee1b9e18bb0e9f52b6941d0fbb920d0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datapackage.json
+      sha256: 03372395e157676916ed17e1a638d7418ee1b9e18bb0e9f52b6941d0fbb920d0
+      format: parquet
+  distributions:
+    - path: /datos/servicios/referencias/pcd_referidos_a_unidades_de_calificacion_de_discapacidad/datos.parquet
+      sha256: 28f1a90a33bd38b54392749789c1c8c282f384c90c07d01dfcc3ef9c1fa6dc8f
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 17441
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # PCD referidos a unidades de calificación de discapacidad
 
-Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 301, 301a.
+Pacientes o referencias registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 301, 301a.[^datapackage][^snis-form-301][^snis-form-301a]
 
 ## Qué es
 
@@ -96,3 +146,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | PCD referidas a Unidades de Calificación de Discapacidad. | 6.0.0 (2021) |
 | 2022-2023 | 301a | PCD referidas a Unidades de Calificación de Discapacidad. | 6.0.1 (2022) |
 | 2024-2025 | 301a | PCD referidos a Unidades de Calificación de Discapacidad | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de PCD referidos a unidades de calificación de discapacidad (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

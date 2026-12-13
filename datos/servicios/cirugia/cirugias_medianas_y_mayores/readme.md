@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Cirugías medianas y mayores"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/cirugia/cirugias_medianas_y_mayores/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "cirugia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/cirugia/cirugias_medianas_y_mayores/datapackage.json"
+    title: "Data Package de Cirugías medianas y mayores"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Cirugías medianas y mayores"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2014-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/cirugia/cirugias_medianas_y_mayores/datapackage.json
+      sha256: 491c5add4a80f90e1187f37b80452dd1c42b83e6ff2afe8054aaf6af2e6feb5d
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/cirugia/cirugias_medianas_y_mayores/datapackage.json
+      sha256: 491c5add4a80f90e1187f37b80452dd1c42b83e6ff2afe8054aaf6af2e6feb5d
+      format: parquet
+  distributions:
+    - path: /datos/servicios/cirugia/cirugias_medianas_y_mayores/datos.parquet
+      sha256: 2232bcb0124a370b97da7dea4b0176ff2690400ec33ce777df8d01b0f0d147c5
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 41543
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/cirugia/cirugias_mayores/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/cirugia/cirugias_medianas/readme.md
 ---
 # Cirugías medianas y mayores
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2014. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -114,3 +166,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2001-2007 | 301 | Cirugías medianas y mayores |  |
 | 2008-2013 | 301 | Cirugías medianas y mayores | 1.0.4 (2013) |
 | 2014 | 301 | 15.1 Cirugías medianas y mayores | 2.0.0 (2014) |
+
+[^datapackage]: Data Package de Cirugías medianas y mayores (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2014_2.aspx).

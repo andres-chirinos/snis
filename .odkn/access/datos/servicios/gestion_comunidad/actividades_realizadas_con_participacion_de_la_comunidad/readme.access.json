@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/actividades_realizadas_con_participacion_de_la_comunidad/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

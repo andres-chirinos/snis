@@ -1,26 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Otros accidentes"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/otros_accidentes/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "accidentes"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/otros_accidentes/datapackage.json"
+    title: "Data Package de Otros accidentes"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Otros accidentes"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/otros_accidentes/datapackage.json
+      sha256: c44cf3ddda8e16007e6f50559b09ed350e2761406be00672fe76f560703d7529
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/otros_accidentes/datapackage.json
+      sha256: c44cf3ddda8e16007e6f50559b09ed350e2761406be00672fe76f560703d7529
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/otros_accidentes/datos.parquet
+      sha256: 19a6e21408cf7c967fe7495c030064329dc24005d86a33af5347abe0699644bf
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 749822
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Otros accidentes
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -113,3 +163,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Nº de casos presentados por otros Accidentes | 6.0.0 (2021) | W00 W01 W02 W03 W04 W05 W06 W07 W08 W09 W10 W11 W12 W13 W14 W15 W16 W17 W18 W19 W20 W21 W22 W23 W24 W25 W26 W27 W28 W29 W30 W31 W32 W33 W34 W35 W36 W37 W38 W39 W40 W41 W42 W43 W44 W45 W49 W50 W51 W52 W53 W56 W58 W59 W60 W64 W65 W66 W67 W68 W69 W70 W73 W74 W75 W76 W77 W78 W79 W80 W81 W83 W84 W85 W86 W87 W88 W89 W90 W91 W92 W93 W94 W99 |
 | 2022-2023 | 302a | Nº de casos presentados por otros Accidentes | 6.0.1 (2022) | W00 W01 W02 W03 W04 W05 W06 W07 W08 W09 W10 W11 W12 W13 W14 W15 W16 W17 W18 W19 W20 W21 W22 W23 W24 W25 W26 W27 W28 W29 W30 W31 W32 W33 W34 W35 W36 W37 W38 W39 W40 W41 W42 W43 W44 W45 W49 W50 W51 W52 W53 W56 W58 W59 W60 W64 W65 W66 W67 W68 W69 W70 W73 W74 W75 W76 W77 W78 W79 W80 W81 W83 W84 W85 W86 W87 W88 W89 W90 W91 W92 W93 W94 W99 |
 | 2024-2025 | 302a | 12. Nº de casos presentados por otros Accidentes | 7.0.1 (2026) | V01 V02 V03 V04 V05 V06 V09 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45 V46 V47 V48 V49 V50 V51 V52 V53 V54 V55 V56 V57 V58 V59 V60 V61 V62 V63 V64 V65 V66 V67 V68 V69 V70 V71 V72 V73 V74 V75 V76 V77 V78 V79 V81 V82 V83 V84 V85 V86 V88 V89 V90 V91 V92 V93 V94 V95 V96 V97 W00 W01 W02 W03 W04 W05 W06 W07 W08 W09 W10 W11 W12 W13 W14 W15 W16 W17 W18 W19 W20 W21 W22 W23 W24 W25 W26 W27 W28 W29 W30 W31 W32 W33 W34 W35 W36 W37 W38 W39 W40 W41 W42 W43 W44 W45 W49 W50 W51 W52 W56 W58 W60 W64 W65 W66 W67 W68 W69 W70 W73 W74 W75 W76 W77 W78 W79 W80 W81 W83 W84 W85 W86 W87 W88 W89 W90 W91 W92 W93 W94 W99 |
+
+[^datapackage]: Data Package de Otros accidentes (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

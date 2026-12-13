@@ -1,24 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna Hepatitis B (2015-2020)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/vacunas/hepatitis_b_2015_2020/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/hepatitis_b_2015_2020/datapackage.json"
+    title: "Data Package de Vacuna Hepatitis B (2015-2020)"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna Hepatitis B (2015-2020)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2020-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/hepatitis_b_2015_2020/datapackage.json
+      sha256: 832a5b90399a86736343dfbae25f44cd3ca3fd840bd1f78cf58f3967ef35aae0
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/hepatitis_b_2015_2020/datapackage.json
+      sha256: 832a5b90399a86736343dfbae25f44cd3ca3fd840bd1f78cf58f3967ef35aae0
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/hepatitis_b_2015_2020/datos.parquet
+      sha256: 392b37fce2dafda4c84f59da9b4e4e7be309e3157a100b421de7ccf83a1f103a
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 100666
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/hepatitis_b_2010_2014/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/hepatitis_b_2021_2025/readme.md
 ---
 # Vacuna Hepatitis B (2015-2020)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2020. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -127,3 +179,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2017 | 301a | Hepatitis B 1ra. dosis población vulnerable (VIH); Hepatitis B 1ra. dosis trabajadores de Salud; Hepatitis B 2da. dosis población vulnerable (VIH); Hepatitis B 2da. dosis trabajadores de Salud; Hepatitis B 3ra. dosis población vulnerable (VIH); Hepatitis B 3ra. dosis trabajadores de Salud | 4.0.0 (2018) |
 | 2018 | 301a | Hepatitis B 1ra. dosis población vulnerable (VIH); Hepatitis B 1ra. dosis trabajadores de Salud; Hepatitis B 2da. dosis población vulnerable (VIH); Hepatitis B 2da. dosis trabajadores de Salud; Hepatitis B 3ra. dosis población vulnerable (VIH); Hepatitis B 3ra. dosis trabajadores de Salud | 4.0.1 (2018) |
 | 2019-2020 | 301a | Hepatitis B 1ra. dosis población vulnerable (VIH); Hepatitis B 1ra. dosis trabajadores de Salud; Hepatitis B 2da. dosis población vulnerable (VIH); Hepatitis B 2da. dosis trabajadores de Salud; Hepatitis B 3ra. dosis población vulnerable (VIH); Hepatitis B 3ra. dosis trabajadores de Salud | 5.0.1 (2020) |
+
+[^datapackage]: Data Package de Vacuna Hepatitis B (2015-2020) (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2020.aspx).

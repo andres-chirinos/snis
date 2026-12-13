@@ -1,25 +1,77 @@
 ---
-type: dataset
+type: Dataset
 title: "Intoxicación por plaguicidas (2021-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/intoxicacion_plaguicidas_2021_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "intoxicación"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/intoxicacion_plaguicidas_2021_2025/datapackage.json"
+    title: "Data Package de Intoxicación por plaguicidas (2021-2025)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Intoxicación por plaguicidas (2021-2025)"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2021_2025/datapackage.json
+      sha256: ff1ab21054ccc7b51aab8dea4d4c699e718b5b2bde2ea9d40c1d95c9c85d6fa1
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2021_2025/datapackage.json
+      sha256: ff1ab21054ccc7b51aab8dea4d4c699e718b5b2bde2ea9d40c1d95c9c85d6fa1
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2021_2025/datos.parquet
+      sha256: 68b2ffefb3cf7d6b65009838f9bac573f2e4b0b0283dd392ce01953b672d893f
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 29042
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2001_2003/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/intoxicacion_plaguicidas_2004_2020/readme.md
 ---
 # Intoxicación por plaguicidas (2021-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -123,3 +175,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Halogenados; Herbicida y fungicida; Organofosforados , carbamatos; Otros plaguicidas/insecticidas | 6.0.0 (2021) | T60 X48 |
 | 2022-2023 | 302a | Halogenados; Herbicida y fungicida; Organofosforados , carbamatos; Otros plaguicidas/insecticidas | 6.0.1 (2022) | T60 X48 |
 | 2024-2025 | 302a | 1. Organofosforados , carbamatos; 2. Halogenados; 3. Herbicida y fungicida; 4. Otros plaguicidas/insecticidas | 7.0.1 (2026) | T60 X48 X68 Y18 |
+
+[^datapackage]: Data Package de Intoxicación por plaguicidas (2021-2025) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

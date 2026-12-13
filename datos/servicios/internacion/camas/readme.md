@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Camas"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2016-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/internacion/camas/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/camas/datapackage.json"
+    title: "Data Package de Camas"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Camas"
+  coverage:
+    temporal:
+      start: "2016-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/camas/datapackage.json
+      sha256: 32d92dd4be54ad8ebcc27e4d8179437edca2162ee74c95bffe2f8c0d67e9b10b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/camas/datapackage.json
+      sha256: 32d92dd4be54ad8ebcc27e4d8179437edca2162ee74c95bffe2f8c0d67e9b10b
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/camas/datos.parquet
+      sha256: 10482099de35016d551f0ae3a760018b9a58f5346c0c50f99e5ca0a1120ca3bd
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 140983
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Camas
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2016-2025. Fuente: SNIS, formularios 301b.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2016-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -134,3 +179,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2016-2025 | 301b | Camas |  |
+
+[^datapackage]: Data Package de Camas (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

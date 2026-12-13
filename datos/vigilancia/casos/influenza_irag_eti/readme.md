@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Influenza (IRAG, IRAGI y ETI)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/influenza_irag_eti/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "respiratoria"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/influenza_irag_eti/datapackage.json"
+    title: "Data Package de Influenza (IRAG, IRAGI y ETI)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Influenza (IRAG, IRAGI y ETI)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/influenza_irag_eti/datapackage.json
+      sha256: 6118f8863ce24020e8f1002ba97278abe7eba79cec8e46cc2895c018785ccbd7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/influenza_irag_eti/datapackage.json
+      sha256: 6118f8863ce24020e8f1002ba97278abe7eba79cec8e46cc2895c018785ccbd7
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/influenza_irag_eti/datos.parquet
+      sha256: d4b04ea75ffe7540fe779fc48362e1ebd5ac0d2fc6cc8ab5f88a17c2bd3851d3
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 80894
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Influenza (IRAG, IRAGI y ETI)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -105,3 +153,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Influenza (IRAG ,IRAGI y ETI) | 6.0.1 (2022) | J10 J11 |
 | 2024 | 302a | Influenza (IRAG ,IRAGI y ETI) | 7.0.1 (2026) | J10 J11 |
 | 2025 | 302a | 15. Influenza (IRAG ,IRAGI y ETI) | 7.0.1 (2026) | J10 J11 |
+
+[^datapackage]: Data Package de Influenza (IRAG, IRAGI y ETI) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

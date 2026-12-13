@@ -1,26 +1,80 @@
 ---
-type: dataset
+type: Dataset
 title: "Tuberculosis meníngea"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2016, 2018-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/tuberculosis_meningea/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "tuberculosis y lepra"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/tuberculosis_meningea/datapackage.json"
+    title: "Data Package de Tuberculosis meníngea"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Tuberculosis meníngea"
+  coverage:
+    temporal:
+      start: "2010-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/tuberculosis_meningea/datapackage.json
+      sha256: 459b4ff194b31e0386e5812a0a5c2b13ec2e5c4d8e26f73e593b4b9c9fd925f5
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/tuberculosis_meningea/datapackage.json
+      sha256: 459b4ff194b31e0386e5812a0a5c2b13ec2e5c4d8e26f73e593b4b9c9fd925f5
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/tuberculosis_meningea/datos.parquet
+      sha256: eee71567c70f6b0ded4a87e3a017bcae32971e2851c4747462876547020a352d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 5375
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_tb_menor_5/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/meningitis_tuberculosa/readme.md
 ---
 # Tuberculosis meníngea
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2016, 2018-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2010-2016, 2018-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -142,3 +196,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Tuberculosis Meningea | 6.0.0 (2021) | A17 |
 | 2022-2023 | 302a | Tuberculosis Meningea | 6.0.1 (2022) | A17 |
 | 2024-2025 | 302a | 1. Tuberculosis Meningea | 7.0.1 (2026) | A17 |
+
+[^datapackage]: Data Package de Tuberculosis meníngea (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

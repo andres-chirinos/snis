@@ -1,25 +1,76 @@
 ---
-type: dataset
+type: Dataset
 title: "Peso para la edad (2007)"
 description: "Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/estado_nutricional/peso_2007/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "estado_nutricional"
   - "Peso para la edad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/estado_nutricional/peso_2007/datapackage.json"
+    title: "Data Package de Peso para la edad (2007)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Peso para la edad (2007)"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2007-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/estado_nutricional/peso_2007/datapackage.json
+      sha256: 1a553fcf600a3db42f82a4635242f686b3212074e839ab8c9379cd452d3ece48
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/estado_nutricional/peso_2007/datapackage.json
+      sha256: 1a553fcf600a3db42f82a4635242f686b3212074e839ab8c9379cd452d3ece48
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/estado_nutricional/peso_2007/datos.parquet
+      sha256: fe24f7a7728781aa964adeab0e6989e8f599293682b3d5795e9c948f664cfb3e
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 294034
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/peso_2005_2006/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/peso_2008_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/estado_nutricional/peso_2015_2025/readme.md
 ---
 # Peso para la edad (2007)
 
-Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007. Fuente: SNIS, formularios 302.
+Personas evaluadas, por resultado en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -125,3 +176,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2007 | 302 | 49 Nutrición Superior (NS); 50 Nutrición Normal (N); 51 Desnutrición leve (L); 52 Desnutrición moderada (M); 53 Desnutrición grave (G); 54 Global Peso bajo (M + G)) |  |
+
+[^datapackage]: Data Package de Peso para la edad (2007) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx).

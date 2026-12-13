@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Beneficiarios(as) con educación en salud oral"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/beneficiarios_as_con_educacion_en_salud_oral/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/beneficiarios_as_con_educacion_en_salud_oral/datapackage.json"
+    title: "Data Package de Beneficiarios(as) con educación en salud oral"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Beneficiarios(as) con educación en salud oral"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/beneficiarios_as_con_educacion_en_salud_oral/datapackage.json
+      sha256: ab7af9a9445ffa93010890d020336d107467b4bc0970fad0a31f77d1018dcfa7
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/beneficiarios_as_con_educacion_en_salud_oral/datapackage.json
+      sha256: ab7af9a9445ffa93010890d020336d107467b4bc0970fad0a31f77d1018dcfa7
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/beneficiarios_as_con_educacion_en_salud_oral/datos.parquet
+      sha256: 46e1c2c70850ed056df430017ef76165b1e148db0f76079f53e71f07e3bf3da8
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 22878
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Beneficiarios(as) con educación en salud oral
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -72,3 +120,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | N°de beneficiarios(as) con educación en Salud Oral | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Beneficiarios(as) con educación en salud oral (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

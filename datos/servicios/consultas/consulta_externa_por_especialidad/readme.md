@@ -1,24 +1,69 @@
 ---
-type: dataset
+type: Dataset
 title: "Consulta externa por especialidad"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/consultas/consulta_externa_por_especialidad/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "consultas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/consultas/consulta_externa_por_especialidad/datapackage.json"
+    title: "Data Package de Consulta externa por especialidad"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Consulta externa por especialidad"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/consultas/consulta_externa_por_especialidad/datapackage.json
+      sha256: 227c3b7e1d238767aa97b55ee123e42c1d8cded3c90d8696728f137dbe863cd4
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/consultas/consulta_externa_por_especialidad/datapackage.json
+      sha256: 227c3b7e1d238767aa97b55ee123e42c1d8cded3c90d8696728f137dbe863cd4
+      format: parquet
+  distributions:
+    - path: /datos/servicios/consultas/consulta_externa_por_especialidad/datos.parquet
+      sha256: 2a59e91eeaffc942e27423d7ea9400e4fd33164fdb432cd06d9a8e5cb7db44b0
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 6474967
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Consulta externa por especialidad
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -167,3 +212,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2015-2025 | 301b | 1 a 4 años; 10 a 14 años; 15 a 19 años; 20 a 39 años; 40 a 49 años; 5 a 9 años; 50 a 59 años; 6 meses a menor de 1 año; 60 y más; Menor de 6 meses |  |
+
+[^datapackage]: Data Package de Consulta externa por especialidad (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2025.aspx).

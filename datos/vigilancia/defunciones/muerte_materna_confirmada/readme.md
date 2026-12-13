@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Muerte materna confirmada"
 description: "Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2020, 2022-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/defunciones/muerte_materna_confirmada/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "defunciones"
   - "salud materna"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/defunciones/muerte_materna_confirmada/datapackage.json"
+    title: "Data Package de Muerte materna confirmada"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Muerte materna confirmada"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/defunciones/muerte_materna_confirmada/datapackage.json
+      sha256: 61fd9421cb9ae35e2dd83eb470a0709b865a915654e7e354ae2754f75821e78f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/defunciones/muerte_materna_confirmada/datapackage.json
+      sha256: 61fd9421cb9ae35e2dd83eb470a0709b865a915654e7e354ae2754f75821e78f
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/defunciones/muerte_materna_confirmada/datos.parquet
+      sha256: e720b9866b2c625dfba4c20e10ec5f601ed470f7309c543f98adcec537ca1ad8
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 8854
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Muerte materna confirmada
 
-Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2020, 2022-2025. Fuente: SNIS, formularios 302a.
+Muertes por esta causa en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2015-2020, 2022-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -112,3 +160,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - Algunas variables no tienen columnas de detalle con valores, sólo el total: se publica el total, sin desagregación.
+
+[^datapackage]: Data Package de Muerte materna confirmada (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

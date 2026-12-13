@@ -1,24 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Malaria: tratamientos iniciados en el mes por personal de"
 description: "Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_personal_de/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "control_enfermedades"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_personal_de/datapackage.json"
+    title: "Data Package de Malaria: tratamientos iniciados en el mes por personal de"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Malaria: tratamientos iniciados en el mes por personal de"
+  coverage:
+    temporal:
+      start: "2005-01-01"
+      end: "2006-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_personal_de/datapackage.json
+      sha256: 655f2e5c2835eebb360effef21f73802a0268559ab5193b8deca1aaaf334c70a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_personal_de/datapackage.json
+      sha256: 655f2e5c2835eebb360effef21f73802a0268559ab5193b8deca1aaaf334c70a
+      format: parquet
+  distributions:
+    - path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_personal_de/datos.parquet
+      sha256: 63667ccd7458d2f2f55a3d9870932035d7e47e95311af5c3ffd9982f4f199c04
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 7237
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_falciparu/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_para_p_vivax/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_en_el_mes_por_agente_comun/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/control_enfermedades/malaria_tratamientos_iniciados_por_sospecha/readme.md
 ---
 # Malaria: tratamientos iniciados en el mes por personal de
 
-Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301.
+Registros en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2005-2006. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -100,3 +155,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2005-2006 | 301 | Tratamientos iniciados en el mes por personal de |  |
+
+[^datapackage]: Data Package de Malaria: tratamientos iniciados en el mes por personal de (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

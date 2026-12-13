@@ -1,25 +1,81 @@
 ---
-type: dataset
+type: Dataset
 title: "Violencia por negligencia o abandono"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/violencia_negligencia/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/violencia_negligencia/datapackage.json"
+    title: "Data Package de Violencia por negligencia o abandono"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Violencia por negligencia o abandono"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/violencia_negligencia/datapackage.json
+      sha256: bf301166b8ee1d5ddf06123d1bfb17909e52a4da4e58d25092e5bf4627d7567c
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/violencia_negligencia/datapackage.json
+      sha256: bf301166b8ee1d5ddf06123d1bfb17909e52a4da4e58d25092e5bf4627d7567c
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/violencia_negligencia/datos.parquet
+      sha256: 9523ed6d7b4f7a5f5584a5ca220c8ba763ac28aa35240bb73eab5456852bc87d
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 4668
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_intrafamiliar/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2015_2023/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_fisica/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/violencia_sexual_2024_2025/readme.md
 ---
 # Violencia por negligencia o abandono
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -101,3 +157,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | 5. Violencia por negligencia o abandono | 7.0.1 (2026) | T74 Y06 |
 | 2025 | 302a | 05. Violencia por negligencia o abandono | 7.0.1 (2026) | T74 Y06 |
+
+[^datapackage]: Data Package de Violencia por negligencia o abandono (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

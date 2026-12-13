@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Reuniones realizadas con autoridades locales de salud"
 description: "Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/gestion_comunidad/reuniones_realizadas_con_autoridades_locales_de_salud/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "gestion_comunidad"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/gestion_comunidad/reuniones_realizadas_con_autoridades_locales_de_salud/datapackage.json"
+    title: "Data Package de Reuniones realizadas con autoridades locales de salud"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Reuniones realizadas con autoridades locales de salud"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/gestion_comunidad/reuniones_realizadas_con_autoridades_locales_de_salud/datapackage.json
+      sha256: cca3c47eeeabe0a7d7412c8b8c19578560ee04843745fb5da68212bab047b622
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/gestion_comunidad/reuniones_realizadas_con_autoridades_locales_de_salud/datapackage.json
+      sha256: cca3c47eeeabe0a7d7412c8b8c19578560ee04843745fb5da68212bab047b622
+      format: parquet
+  distributions:
+    - path: /datos/servicios/gestion_comunidad/reuniones_realizadas_con_autoridades_locales_de_salud/datos.parquet
+      sha256: 154629ac9d8d03689dd9519a756229f7b6233f51d74f179437c487099de5da7c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 61438
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Reuniones realizadas con autoridades locales de salud
 
-Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.
+Actividades registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -88,3 +136,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 301a | Nº de reuniones realizadas con autoridades locales de salud | 6.0.0 (2021) |
 | 2022-2023 | 301a | Nº de reuniones realizadas con autoridades locales de salud | 6.0.1 (2022) |
 | 2024-2025 | 301a | Nº de reuniones realizadas con autoridades locales de salud | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Reuniones realizadas con autoridades locales de salud (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

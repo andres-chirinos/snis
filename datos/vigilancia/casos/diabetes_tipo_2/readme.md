@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Diabetes tipo 2"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/diabetes_tipo_2/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "enfermedad no transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/diabetes_tipo_2/datapackage.json"
+    title: "Data Package de Diabetes tipo 2"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Diabetes tipo 2"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/diabetes_tipo_2/datapackage.json
+      sha256: b1e9cf72c9988e961149a616b255f1959fa4413b41e6068f9aa5ef610979bb79
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/diabetes_tipo_2/datapackage.json
+      sha256: b1e9cf72c9988e961149a616b255f1959fa4413b41e6068f9aa5ef610979bb79
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/diabetes_tipo_2/datos.parquet
+      sha256: 1d6c3744ffb3efbacb858d34865770a1a44b7cf224b4f77948be0252b1ac7540
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 667189
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Diabetes tipo 2
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -111,3 +159,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Diabetes Tipo 2 | 6.0.0 (2021) | E10 E11 E12 E13 E14 E15 |
 | 2022-2023 | 302b | Diabetes Tipo 2 | 6.0.1 (2022) | E10 E11 E12 E13 E14 E15 |
 | 2024-2025 | 302b | Diabetes Tipo 2 | 7.0.1 (2026) | E11 E12 E13 E14 O24 |
+
+[^datapackage]: Data Package de Diabetes tipo 2 (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

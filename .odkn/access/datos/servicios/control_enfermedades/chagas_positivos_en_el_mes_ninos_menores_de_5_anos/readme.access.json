@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/control_enfermedades/chagas_positivos_en_el_mes_ninos_menores_de_5_anos/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/control_enfermedades/chagas_positivos_en_el_mes_ninos_menores_de_5_anos/datos.parquet",
+      "contract_ref": "datos/servicios/control_enfermedades/chagas_positivos_en_el_mes_ninos_menores_de_5_anos/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

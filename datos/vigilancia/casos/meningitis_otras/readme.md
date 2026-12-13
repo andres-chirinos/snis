@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Otras meningitis"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2020-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/meningitis_otras/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "otra transmisible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/meningitis_otras/datapackage.json"
+    title: "Data Package de Otras meningitis"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Otras meningitis"
+  coverage:
+    temporal:
+      start: "2020-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/meningitis_otras/datapackage.json
+      sha256: 297ce60c82e5fc6c67c5d52c12c3f15cbc63c8139afe5ae4b3d9ef4042b1591e
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/meningitis_otras/datapackage.json
+      sha256: 297ce60c82e5fc6c67c5d52c12c3f15cbc63c8139afe5ae4b3d9ef4042b1591e
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/meningitis_otras/datos.parquet
+      sha256: 0992a9801536db01f0382775a54d1c247b4a0275c743d72a116461b877711e2e
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 9956
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Otras meningitis
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2020-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2020-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -97,3 +145,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Otras Meningitis | 6.0.1 (2022) | A20 A22 A32 A87 B00 B01 B02 B05 B06 G00 G03 |
 | 2024 | 302a | Otras Meningitis | 7.0.1 (2026) | A20 A22 A32 A87 B00 B01 B02 B05 B06 G00 G03 |
 | 2025 | 302a | 10. Otras Meningitis | 7.0.1 (2026) | A20 A22 A32 A87 B00 B01 B02 B05 B06 G00 G03 |
+
+[^datapackage]: Data Package de Otras meningitis (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

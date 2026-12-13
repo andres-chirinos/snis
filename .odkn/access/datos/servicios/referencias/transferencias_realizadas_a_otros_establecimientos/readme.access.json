@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/referencias/transferencias_realizadas_a_otros_establecimientos/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/referencias/transferencias_realizadas_a_otros_establecimientos/datos.parquet",
+      "contract_ref": "datos/servicios/referencias/transferencias_realizadas_a_otros_establecimientos/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

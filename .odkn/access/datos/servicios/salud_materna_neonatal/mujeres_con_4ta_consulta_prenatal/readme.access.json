@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/salud_materna_neonatal/mujeres_con_4ta_consulta_prenatal/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/salud_materna_neonatal/mujeres_con_4ta_consulta_prenatal/datos.parquet",
+      "contract_ref": "datos/servicios/salud_materna_neonatal/mujeres_con_4ta_consulta_prenatal/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

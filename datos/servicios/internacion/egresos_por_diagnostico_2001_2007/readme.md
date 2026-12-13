@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Egresos por diagnóstico (2001-2007)"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/internacion/egresos_por_diagnostico_2001_2007/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/egresos_por_diagnostico_2001_2007/datapackage.json"
+    title: "Data Package de Egresos por diagnóstico (2001-2007)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Egresos por diagnóstico (2001-2007)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2007-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2001_2007/datapackage.json
+      sha256: 6be8a00c3b408ac7b86b2cf77b46de502d32f3ef526c64842791531665dc0395
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2001_2007/datapackage.json
+      sha256: 6be8a00c3b408ac7b86b2cf77b46de502d32f3ef526c64842791531665dc0395
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/egresos_por_diagnostico_2001_2007/datos.parquet
+      sha256: 3baefc39758b784452f464b9cba6820bd8214a326d6c1926a5605fcbf61705fd
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 65051
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2008_2009/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/egresos_por_diagnostico_2010_2014/readme.md
 ---
 # Egresos por diagnóstico (2001-2007)
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2001-2007. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -120,3 +169,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2001-2007 | 301 | Diarreas; Neumonías; Otros |  |
+
+[^datapackage]: Data Package de Egresos por diagnóstico (2001-2007) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2007.aspx).

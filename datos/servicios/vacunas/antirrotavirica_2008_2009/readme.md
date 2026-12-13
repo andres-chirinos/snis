@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Vacuna Antirrotavírica (2008-2009)"
 description: "Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/vacunas/antirrotavirica_2008_2009/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "vacunas"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/vacunas/antirrotavirica_2008_2009/datapackage.json"
+    title: "Data Package de Vacuna Antirrotavírica (2008-2009)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Vacuna Antirrotavírica (2008-2009)"
+  coverage:
+    temporal:
+      start: "2008-01-01"
+      end: "2009-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/vacunas/antirrotavirica_2008_2009/datapackage.json
+      sha256: 2f9398e3efec653e609372f6c0d3c3af5e7a8fc23acae7c6e6f5e1c2bc5dfd8b
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/vacunas/antirrotavirica_2008_2009/datapackage.json
+      sha256: 2f9398e3efec653e609372f6c0d3c3af5e7a8fc23acae7c6e6f5e1c2bc5dfd8b
+      format: parquet
+  distributions:
+    - path: /datos/servicios/vacunas/antirrotavirica_2008_2009/datos.parquet
+      sha256: cfb28b807475706fb503a7a230868083fd46612188ec1c2c5aeb6c06b92c304c
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 51933
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/vacunas/antirrotavirica_2010_2025/readme.md
 ---
 # Vacuna Antirrotavírica (2008-2009)
 
-Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.
+Dosis aplicadas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2008-2009. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -119,3 +169,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2008-2009 | 301 | 0 Antirotavirus 3ra. dosis; Antirotavirus 1ra. dosis; Antirotavirus 2ra. dosis | 1.0.4 (2013) |
+
+[^datapackage]: Data Package de Vacuna Antirrotavírica (2008-2009) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2009.aspx).

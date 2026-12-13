@@ -1,25 +1,70 @@
 ---
-type: dataset
+type: Dataset
 title: "Hemorragia del parto o puerperio"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2006. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/hemorragia_parto_puerperio/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "salud materna"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/hemorragia_parto_puerperio/datapackage.json"
+    title: "Data Package de Hemorragia del parto o puerperio"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Hemorragia del parto o puerperio"
+  coverage:
+    temporal:
+      start: "2004-01-01"
+      end: "2006-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/hemorragia_parto_puerperio/datapackage.json
+      sha256: 46a3e9578929fdac70e5923e497746059a5d3e9f4b75daace7e2c4ee3fd9c87f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/hemorragia_parto_puerperio/datapackage.json
+      sha256: 46a3e9578929fdac70e5923e497746059a5d3e9f4b75daace7e2c4ee3fd9c87f
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/hemorragia_parto_puerperio/datos.parquet
+      sha256: d0425c962914a858ad266c51b9ed3908505493e9f1259243358b6471bca5e9e1
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 13914
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Hemorragia del parto o puerperio
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2006. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2004-2006. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -81,3 +126,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2004 | 302 | 50 Hemorragia del parto o puerperio |  |
 | 2005-2006 | 302 | 46 Hemorragia del parto o puerperio |  |
+
+[^datapackage]: Data Package de Hemorragia del parto o puerperio (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx).

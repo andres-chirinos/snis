@@ -1,24 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Neonatos (de 7 a 28 días) a los que se les ha realizado tamizaje neonatal temprano"
 description: "Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a."
-status: active
+resource: "/datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "salud_materna_neonatal"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datapackage.json"
+    title: "Data Package de Neonatos (de 7 a 28 días) a los que se les ha realizado tamizaje neonatal temprano"
+  - id: "snis-form-301a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Neonatos (de 7 a 28 días) a los que se les ha realizado tamizaje neonatal temprano"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datapackage.json
+      sha256: fe30a1bdb44080e4cc552115732e748ca4703c8bd49556aabeaabda589dc4ab5
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datapackage.json
+      sha256: fe30a1bdb44080e4cc552115732e748ca4703c8bd49556aabeaabda589dc4ab5
+      format: parquet
+  distributions:
+    - path: /datos/servicios/salud_materna_neonatal/neonatos_de_7_a_28_dias_a_los_que_se_les_ha_realizado_tamiza/datos.parquet
+      sha256: c0465a46b402fdd622e6ddbc030e817f4562370ade8d58c2d5f471f59c628efa
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 8961
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Neonatos (de 7 a 28 días) a los que se les ha realizado tamizaje neonatal temprano
 
-Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.
+Atenciones y nacimientos registrados en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 301a.[^datapackage][^snis-form-301a]
 
 ## Qué es
 
@@ -78,3 +126,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2024-2025 | 301a | 2. Nro de Neonatos (de 7 a 28 días) a los que se les ha realizado Tamizaje Neonatal Temprano | 7.0.1 (2026) |
+
+[^datapackage]: Data Package de Neonatos (de 7 a 28 días) a los que se les ha realizado tamizaje neonatal temprano (`datapackage.json`).
+[^snis-form-301a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301a (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2025.aspx).

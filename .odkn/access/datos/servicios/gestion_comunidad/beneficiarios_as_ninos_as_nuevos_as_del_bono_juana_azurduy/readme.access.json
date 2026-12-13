@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/beneficiarios_as_ninos_as_nuevos_as_del_bono_juana_azurduy/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/beneficiarios_as_ninos_as_nuevos_as_del_bono_juana_azurduy/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/beneficiarios_as_ninos_as_nuevos_as_del_bono_juana_azurduy/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

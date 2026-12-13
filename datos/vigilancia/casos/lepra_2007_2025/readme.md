@@ -1,26 +1,78 @@
 ---
-type: dataset
+type: Dataset
 title: "Lepra (2007-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007-2025. Fuente: SNIS, formularios 302, 302a."
-status: active
+resource: "/datos/vigilancia/casos/lepra_2007_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "tuberculosis y lepra"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/lepra_2007_2025/datapackage.json"
+    title: "Data Package de Lepra (2007-2025)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Lepra (2007-2025)"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/lepra_2007_2025/datapackage.json
+      sha256: 5eca60e1f3fe78d8b8f671454e665b436fa1e763ba528980f1bb355f2f0f4449
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/lepra_2007_2025/datapackage.json
+      sha256: 5eca60e1f3fe78d8b8f671454e665b436fa1e763ba528980f1bb355f2f0f4449
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/lepra_2007_2025/datos.parquet
+      sha256: ae96fc9ef41fda7ec2e0627698b12498d0b7f555b4eb19f87f17fdb6db2073bb
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 14382
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/lepra_2001_2006/readme.md
 ---
 # Lepra (2007-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007-2025. Fuente: SNIS, formularios 302, 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2007-2025. Fuente: SNIS, formularios 302, 302a.[^datapackage][^snis-form-302][^snis-form-302a]
 
 ## Qué es
 
@@ -154,3 +206,7 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302a | Lepra Multibacilar; Lepra Paucibacilar | 6.0.0 (2021) | A30 |
 | 2022-2023 | 302a | Lepra Multibacilar; Lepra Paucibacilar | 6.0.1 (2022) | A30 |
 | 2024-2025 | 302a | 3. Lepra Paucibacilar; 4. Lepra Multibacilar | 7.0.1 (2026) | A30 |
+
+[^datapackage]: Data Package de Lepra (2007-2025) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2014_2.aspx).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

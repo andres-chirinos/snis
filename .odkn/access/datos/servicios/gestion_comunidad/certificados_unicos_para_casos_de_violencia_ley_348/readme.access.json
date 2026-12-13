@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/servicios/gestion_comunidad/certificados_unicos_para_casos_de_violencia_ley_348/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/servicios/gestion_comunidad/certificados_unicos_para_casos_de_violencia_ley_348/datos.parquet",
+      "contract_ref": "datos/servicios/gestion_comunidad/certificados_unicos_para_casos_de_violencia_ley_348/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    }
+  ]
+}

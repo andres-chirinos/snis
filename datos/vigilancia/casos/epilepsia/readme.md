@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Epilepsia"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b."
-status: active
+resource: "/datos/vigilancia/casos/epilepsia/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "neurológica"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/epilepsia/datapackage.json"
+    title: "Data Package de Epilepsia"
+  - id: "snis-form-302b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Epilepsia"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/epilepsia/datapackage.json
+      sha256: 56d9a3f7df51f09eb78894cc79dba6e3531b9471f79690f6289923d070de372a
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/epilepsia/datapackage.json
+      sha256: 56d9a3f7df51f09eb78894cc79dba6e3531b9471f79690f6289923d070de372a
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/epilepsia/datos.parquet
+      sha256: 38caac39f0c883452e79b1d3bd63c8a72ef7dc71d0296212904539061864b200
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 357399
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Epilepsia
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015-2018, 2020-2025. Fuente: SNIS, formularios 302b.[^datapackage][^snis-form-302b]
 
 ## Qué es
 
@@ -110,3 +158,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2021 | 302b | Epilepsia (convulsiones/ataques) | 6.0.0 (2021) | G40 |
 | 2022-2023 | 302b | Epilepsia (convulsiones/ataques) | 6.0.1 (2022) | G40 |
 | 2024-2025 | 302b | Epilepsia (convulsiones/ataques) | 7.0.1 (2026) | F44 G40 G41 P90 R56 |
+
+[^datapackage]: Data Package de Epilepsia (`datapackage.json`).
+[^snis-form-302b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302b (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302b.aspx).

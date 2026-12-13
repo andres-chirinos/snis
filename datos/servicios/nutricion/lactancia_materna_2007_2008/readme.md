@@ -1,24 +1,74 @@
 ---
-type: dataset
+type: Dataset
 title: "Lactancia materna (2007-2008)"
 description: "Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2008. Fuente: SNIS, formularios 301."
-status: active
+resource: "/datos/servicios/nutricion/lactancia_materna_2007_2008/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "nutricion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2008.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/nutricion/lactancia_materna_2007_2008/datapackage.json"
+    title: "Data Package de Lactancia materna (2007-2008)"
+  - id: "snis-form-301"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2008.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Lactancia materna (2007-2008)"
+  coverage:
+    temporal:
+      start: "2007-01-01"
+      end: "2008-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/nutricion/lactancia_materna_2007_2008/datapackage.json
+      sha256: 2824dfbeee5e9f2b10ec3897ce2f98b420349bf739da180a700313097a1a39af
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/nutricion/lactancia_materna_2007_2008/datapackage.json
+      sha256: 2824dfbeee5e9f2b10ec3897ce2f98b420349bf739da180a700313097a1a39af
+      format: parquet
+  distributions:
+    - path: /datos/servicios/nutricion/lactancia_materna_2007_2008/datos.parquet
+      sha256: 85dd28a5eb1319e49f019cdea582d203c709bf6ed55012fcf0a0eaee176ec882
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 23142
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/nutricion/lactancia_materna_2015_2025/readme.md
 ---
 # Lactancia materna (2007-2008)
 
-Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2008. Fuente: SNIS, formularios 301.
+Atenciones registradas en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2007-2008. Fuente: SNIS, formularios 301.[^datapackage][^snis-form-301]
 
 ## Qué es
 
@@ -113,3 +163,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- |
 | 2007 | 301 | Niños de 0 a 6 meses que reciben Lactancia Mat. Ex |  |
 | 2008 | 301 | Niños (as) 6 a 23 meses que reciben Alimento compl | 1.0.4 (2013) |
+
+[^datapackage]: Data Package de Lactancia materna (2007-2008) (`datapackage.json`).
+[^snis-form-301]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301 (https://estadisticas.minsalud.gob.bo/Reportes/Form_301_2008.aspx).

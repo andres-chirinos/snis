@@ -1,25 +1,79 @@
 ---
-type: dataset
+type: Dataset
 title: "Hepatitis viral (2021-2023)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2023. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/hepatitis_viral_2021_2023/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "inmunoprevenible"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/hepatitis_viral_2021_2023/datapackage.json"
+    title: "Data Package de Hepatitis viral (2021-2023)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Hepatitis viral (2021-2023)"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2023-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/hepatitis_viral_2021_2023/datapackage.json
+      sha256: ac6cc2eac3bb17a7bbde21347d9f862a4989871516e14c85664274149196cbe9
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/hepatitis_viral_2021_2023/datapackage.json
+      sha256: ac6cc2eac3bb17a7bbde21347d9f862a4989871516e14c85664274149196cbe9
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/hepatitis_viral_2021_2023/datos.parquet
+      sha256: 54df2b0f08e3fb4723447c71859ac68f671477f09b7ba6ebef7b40ec96783498
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 35987
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hepatitis_viral_2001_2014/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hepatitis_viral_2015_2020/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/hepatitis_viral_2024_2025/readme.md
 ---
 # Hepatitis viral (2021-2023)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2023. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2023. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -125,3 +179,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2021 | 302a | Hepatitis viral A*; Hepatitis viral B o C*; Otras hepatitis virales | 6.0.0 (2021) | B15 B16 B17 B18 B19 I71 |
 | 2022-2023 | 302a | Hepatitis viral A*; Hepatitis viral B o C*; Otras hepatitis virales | 6.0.1 (2022) | B15 B16 B17 B18 B19 I71 |
+
+[^datapackage]: Data Package de Hepatitis viral (2021-2023) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2023_302a.aspx).

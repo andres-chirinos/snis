@@ -1,25 +1,72 @@
 ---
-type: dataset
+type: Dataset
 title: "Lepra (2001-2006)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2006. Fuente: SNIS, formularios 302."
-status: active
+resource: "/datos/vigilancia/casos/lepra_2001_2006/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "tuberculosis y lepra"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/lepra_2001_2006/datapackage.json"
+    title: "Data Package de Lepra (2001-2006)"
+  - id: "snis-form-302"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Lepra (2001-2006)"
+  coverage:
+    temporal:
+      start: "2001-01-01"
+      end: "2006-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/lepra_2001_2006/datapackage.json
+      sha256: df75d53ecfcb781b7263117d745e637287cb5a0f101c1c68720b47cdbaab2cb2
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/lepra_2001_2006/datapackage.json
+      sha256: df75d53ecfcb781b7263117d745e637287cb5a0f101c1c68720b47cdbaab2cb2
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/lepra_2001_2006/datos.parquet
+      sha256: 97b781f69b035879fcaab09e47f9fd20aa4bef162347c3a672ce7d44c43cae6b
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 4417
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/lepra_2007_2025/readme.md
 ---
 # Lepra (2001-2006)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2006. Fuente: SNIS, formularios 302.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2001-2006. Fuente: SNIS, formularios 302.[^datapackage][^snis-form-302]
 
 ## Qué es
 
@@ -122,3 +169,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 Correcciones de rótulos aplicadas (el encabezado del tablero no describía sus columnas):
 
 - 302, 2001-2007: en las variables cuyas columnas "-M" siempre valen 0, "TOTAL-H" es igual a "TOTAL": "-H" contiene a ambos sexos. Esas variables no tienen sexo. En 2004 el grupo 09 (mortalidad) tampoco tiene sexo: hay 79 muertes maternas en "-H" y 94 en "-M".
+
+[^datapackage]: Data Package de Lepra (2001-2006) (`datapackage.json`).
+[^snis-form-302]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302 (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2007.aspx).

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datos/vigilancia/casos/neumonia/readme",
+  "resources": [
+    {
+      "id": "datos-parquet-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datos/vigilancia/casos/neumonia/datos.parquet",
+      "contract_ref": "datos/vigilancia/casos/neumonia/datapackage.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 2582014
+    }
+  ]
+}

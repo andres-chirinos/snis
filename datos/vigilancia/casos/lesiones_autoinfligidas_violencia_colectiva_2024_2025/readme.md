@@ -1,25 +1,75 @@
 ---
-type: dataset
+type: Dataset
 title: "Lesiones autoinfligidas y violencia colectiva (2024-2025)"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/lesiones_autoinfligidas_violencia_colectiva_2024_2025/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "violencia"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/lesiones_autoinfligidas_violencia_colectiva_2024_2025/datapackage.json"
+    title: "Data Package de Lesiones autoinfligidas y violencia colectiva (2024-2025)"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Lesiones autoinfligidas y violencia colectiva (2024-2025)"
+  coverage:
+    temporal:
+      start: "2024-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/lesiones_autoinfligidas_violencia_colectiva_2024_2025/datapackage.json
+      sha256: 8eca281d7876a1d06756e23fb55e5d32051700b57ff77c54df9a4445b9e0ea14
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/lesiones_autoinfligidas_violencia_colectiva_2024_2025/datapackage.json
+      sha256: 8eca281d7876a1d06756e23fb55e5d32051700b57ff77c54df9a4445b9e0ea14
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/lesiones_autoinfligidas_violencia_colectiva_2024_2025/datos.parquet
+      sha256: 6c0a9c0604c949a4db51844a92f329894d7ef1148e460bf928767f8d3dd341f6
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 29263
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/vigilancia/casos/lesiones_autoinfligidas_violencia_colectiva_2015_2023/readme.md
 ---
 # Lesiones autoinfligidas y violencia colectiva (2024-2025)
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2024-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -115,3 +165,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | --- | --- | --- | --- | --- |
 | 2024 | 302a | 8. Otras violencias por lesiones autoinflingidas; 9. Otras violencias por lesiones colectivas | 7.0.1 (2026) | X60 X61 X62 X63 X64 X65 X66 X67 X68 X69 X70 X71 X72 X73 X74 X75 X76 X77 X78 X79 X80 X81 X82 X83 X84 X85 X86 X87 X88 X89 X90 X91 X92 X93 X94 X95 X96 X97 X98 X99 Y00 Y01 Y02 Y03 Y07 Y08 Y09 |
 | 2025 | 302a | 08. Otras violencias por lesiones autoinflingidas; 09. Otras violencias por lesiones colectivas | 7.0.1 (2026) | X60 X61 X62 X63 X64 X65 X66 X67 X68 X69 X70 X71 X72 X73 X74 X75 X76 X77 X78 X79 X80 X81 X82 X83 X84 X85 X86 X87 X88 X89 X90 X91 X92 X93 X94 X95 X96 X97 X98 X99 Y00 Y01 Y02 Y03 Y07 Y08 Y09 |
+
+[^datapackage]: Data Package de Lesiones autoinfligidas y violencia colectiva (2024-2025) (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

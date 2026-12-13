@@ -1,25 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Síndrome inflamatorio multisistémico asociado a COVID-19"
 description: "Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a."
-status: active
+resource: "/datos/vigilancia/casos/sim_covid19/datos.parquet"
+status: stable
 tags:
   - "vigilancia"
   - "casos"
   - "respiratoria"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+  - id: "datapackage"
+    resource: "/datos/vigilancia/casos/sim_covid19/datapackage.json"
+    title: "Data Package de Síndrome inflamatorio multisistémico asociado a COVID-19"
+  - id: "snis-form-302a"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Síndrome inflamatorio multisistémico asociado a COVID-19"
+  coverage:
+    temporal:
+      start: "2021-01-01"
+      end: "2025-12-31"
+      accrual_periodicity: "P1W"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/vigilancia/casos/sim_covid19/datapackage.json
+      sha256: 02723c28d41b13038b8e9ee14723385d7c0cc303533a8a8535b07d02185aeca6
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/vigilancia/casos/sim_covid19/datapackage.json
+      sha256: 02723c28d41b13038b8e9ee14723385d7c0cc303533a8a8535b07d02185aeca6
+      format: parquet
+  distributions:
+    - path: /datos/vigilancia/casos/sim_covid19/datos.parquet
+      sha256: be3e4c4e60bfde5ebb55e7998974f81eea05c0dcbd2d33ab7b0e572b08658a95
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 16618
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+    - relation: prov:used
+      path: /contexto/sistemas/soaps/README.md
+      title: "Reglas de SOAPS"
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
 ---
 # Síndrome inflamatorio multisistémico asociado a COVID-19
 
-Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a.
+Personas atendidas con este diagnóstico en los establecimientos de salud de Bolivia, por semana y municipio, en las gestiones 2021-2025. Fuente: SNIS, formularios 302a.[^datapackage][^snis-form-302a]
 
 ## Qué es
 
@@ -94,3 +142,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | 2022-2023 | 302a | Síndrome inflamatorio multisistémico asociado con COVID-19 | 6.0.1 (2022) | U10 |
 | 2024 | 302a | Síndrome inflamatorio multisistémico asociado con COVID-19 | 7.0.1 (2026) | U10 |
 | 2025 | 302a | 24. Síndrome inflamatorio multisistémico asociado con COVID-19 | 7.0.1 (2026) | U10 |
+
+[^datapackage]: Data Package de Síndrome inflamatorio multisistémico asociado a COVID-19 (`datapackage.json`).
+[^snis-form-302a]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 302a (https://estadisticas.minsalud.gob.bo/Reportes_Vigilancia/Form_Vigi_2025_302a.aspx).

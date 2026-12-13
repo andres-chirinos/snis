@@ -1,24 +1,73 @@
 ---
-type: dataset
+type: Dataset
 title: "Ingresos y egresos por servicio de internación (2015)"
 description: "Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015. Fuente: SNIS, formularios 301b."
-status: active
+resource: "/datos/servicios/internacion/ingresos_egresos_hospital_2015/datos.parquet"
+status: stable
 tags:
   - "servicios"
   - "internacion"
-skos:
-  - http://www.wikidata.org/entity/Q12147
-contracts:
-  - type: frictionless
-    path: datapackage.json
+  - "TLP:CLEAR"
 sources:
-  - "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2015.aspx"
+  - id: "datapackage"
+    resource: "/datos/servicios/internacion/ingresos_egresos_hospital_2015/datapackage.json"
+    title: "Data Package de Ingresos y egresos por servicio de internación (2015)"
+  - id: "snis-form-301b"
+    resource: "https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2015.aspx"
+    title: "SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b"
 generated:
   by: "process:construccion/p05_documentacion.py"
+  at: "2026-12-13T01:25:00Z"
+x-odkn:
+  labels:
+    pref_label:
+      es: "Ingresos y egresos por servicio de internación (2015)"
+  coverage:
+    temporal:
+      start: "2015-01-01"
+      end: "2015-12-31"
+      accrual_periodicity: "P1M"
+  metadata:
+    - standard: datapackage/2.0
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2015/datapackage.json
+      sha256: a6e3a23b3b2486bd84c4623e0965c26c87e56716fb3f3021dc4d26d9e25e7e7f
+      publisher:
+        name: "Ministerio de Salud y Deportes de Bolivia (SNIS)"
+        ref: "https://snis.minsalud.gob.bo/"
+  contracts:
+    - standard: tableschema/datapackage
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2015/datapackage.json
+      sha256: a6e3a23b3b2486bd84c4623e0965c26c87e56716fb3f3021dc4d26d9e25e7e7f
+      format: parquet
+  distributions:
+    - path: /datos/servicios/internacion/ingresos_egresos_hospital_2015/datos.parquet
+      sha256: 01d5cc1f11b013249a3646d49816677e4afba0c636a63613dd98850834b8ec14
+      format: parquet
+      media_type: application/vnd.apache.parquet
+      byte_size: 20117
+  lineage:
+    - relation: prov:wasDerivedFrom
+      path: /descarga/README.md
+      title: "Descarga de tableros del SNIS"
+    - relation: prov:wasGeneratedBy
+      path: /construccion/README.md
+      engine: duckdb
+      job: construccion/p04_datasets.py
+  relations:
+    - predicate: dct:spatial
+      ref: wd:Q750
+    - predicate: dcat:theme
+      ref: wd:Q12147
+    - predicate: skos:related
+      path: /referencias/municipios/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2016_2023/readme.md
+    - predicate: skos:related
+      path: /datos/servicios/internacion/ingresos_egresos_hospital_2024_2025/readme.md
 ---
 # Ingresos y egresos por servicio de internación (2015)
 
-Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015. Fuente: SNIS, formularios 301b.
+Registros de internación en los establecimientos de salud de Bolivia, por mes y municipio, en las gestiones 2015. Fuente: SNIS, formularios 301b.[^datapackage][^snis-form-301b]
 
 ## Qué es
 
@@ -156,3 +205,6 @@ Los datos vienen de los tableros del Sistema Nacional de Información en Salud (
 | Gestiones | Formulario | Variable del tablero | SOAPS |
 | --- | --- | --- | --- |
 | 2015 | 301b | Contrareferidos; Defunción antes de 48 Hrs.; Defunción despues de 48 Hrs.; Ingresos y egresos del mismo dia; Traslado Interno - Egresos; Traslado Interno - Ingresos |  |
+
+[^datapackage]: Data Package de Ingresos y egresos por servicio de internación (2015) (`datapackage.json`).
+[^snis-form-301b]: SNIS, Ministerio de Salud y Deportes de Bolivia, formulario 301b (https://estadisticas.minsalud.gob.bo/Reportes/Form_301b_2015.aspx).
